@@ -119,6 +119,7 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
         </p>
         <button
           v-if="progression?.termine && estObsolete && questionsQuiz.length && quizDisponible"
+          type="button"
           class="valider"
           @click="quizOuvert = true"
         >
