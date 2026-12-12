@@ -52,32 +52,32 @@ L'exigence est **l'isolation vérifiable au niveau du moteur** : RLS PostgreSQL,
 
 ## 4. Exemple de déclinaison : plateforme PHP/Laravel
 
-Vérification du **12 décembre 2026** contre les sources officielles des éditeurs (pages de versions supportées, notes de version, registres de paquets). Une ligne sans version vérifiée l'indique explicitement.
+Vérification du **12 décembre 2026** contre les sources officielles des éditeurs (pages de versions supportées, notes de version, registres de paquets). Une brique non revérifiée l'indique explicitement. Les outils de développement et de pipeline (formatage, analyse statique, tests, supply chain, charge) suivent la règle « dernière version publiée ».
 
 | Fonction | Outil retenu | Version minimale de sécurité | État du support (source officielle) |
 |---|---|---|---|
 | Langage | PHP | **8.4** pour tout nouveau projet ; 8.3 admis pour un projet existant, avec plan de migration daté | 8.4 : correctifs jusqu'au 31/12/2026, sécurité jusqu'au 31/12/2028 ; 8.3 : sécurité seule, fin le 31/12/2027 ; 8.2 : fin le 31/12/2026, proscrit (php.net, versions supportées) |
 | Framework | Laravel | **13.x**, dernière version corrective ; Laravel 12 uniquement avec migration achevée avant le 24/02/2027 | 13 : publié le 17/03/2026, sécurité jusqu'au 1er trimestre 2028 ; 12 : sécurité jusqu'au 24/02/2027 (laravel.com, politique de support) |
-| Interface réactive | Livewire | **4.x**, dernière version corrective (4.3.1 au minimum) | Branche 4 active ; la branche 3 ne reçoit plus que des correctifs ponctuels (livewire.laravel.com, packagist) |
+| Interface réactive | Livewire | **4.4.12** (branche 4) | 4.4.12 publiée le 07/12/2026 ; la branche 3 reçoit encore des correctifs (3.8.14 le même jour), à quitter pour la branche 4 (packagist) |
 | Base de données | PostgreSQL (scram-sha-256 exclusivement) | **16.16** (ou branche majeure plus récente, à sa dernière version mineure) | 16.16 publiée le 12/11/2026 avec des correctifs de sécurité ; branche 16 supportée jusqu'au 09/11/2028 ; branche 14 en fin de vie depuis le 12/11/2026 (postgresql.org, politique de versions) |
 | Cache / files / bus | **Valkey** (BSD-3-Clause) | **9.x**, dernière version corrective ; 8.1.x admis | Valkey 9.2 disponible depuis le 20/11/2026 ; 8.1.9 et 7.2.14 maintenues au 21/07/2026 (valkey.io). Redis 7.2 n'est plus une cible : fin de vie annoncée par l'éditeur au 28/02/2026 |
 | Formatage / analyse statique | Pint / PHPStan + Larastan (niveau max) | Dernière version publiée | Outils de développement, hors exposition |
 | Tests / architecture | Pest + PHPUnit / Deptrac | Dernière version publiée | Outils de développement, hors exposition |
-| RBAC / MFA / audit | spatie/laravel-permission / pragmarx/google2fa / owen-it/laravel-auditing | Branches **8** / **9** / **14**, dernière version corrective ; planchers 8.0.0 / 9.0.0 / 14.0.4 | Branches maintenues constatées (documentation spatie v8, registre packagist) ; version corrective exacte non revérifiée le 12/12/2026 — à consigner par projet après `composer audit` |
-| Exports | PhpWord / maatwebsite-excel / dompdf | Dernière version corrective de la branche majeure courante | Non revérifié le 12/12/2026 — à consigner par projet après `composer audit` |
-| Antivirus uploads | ClamAV (définitions quotidiennes) | Branche maintenue par l'éditeur | Non revérifié le 12/12/2026 |
+| RBAC / MFA / audit | spatie/laravel-permission / pragmarx/google2fa / owen-it/laravel-auditing | **8.6.1** / **9.1.0** / **14.0.7** | Publiées respectivement le 09/12/2026, le 15/08/2026 et le 28/10/2026 ; à recontrôler par `composer audit` à chaque build (packagist) |
+| Exports | PhpWord / maatwebsite-excel / dompdf | **1.4.0** / **4.0.7** / **3.1.6** | Publiées respectivement le 05/06/2025, le 17/11/2026 et le 20/07/2026 ; PhpWord sans nouvelle version depuis juin 2025, santé du projet à surveiller (§7) (packagist) |
+| Antivirus uploads | ClamAV (définitions quotidiennes) | **1.5.5**, ou **1.4.7** sur la branche LTS | Correctifs de sécurité 1.5.5 et 1.4.7 publiés le 18/11/2026 ; branche 1.3 en fin de vie depuis le 07/02/2026 (clamav.net) |
 | Bordure | NGINX (TLS 1.3, CSP à nonce, HSTS) | **1.30.9** (branche stable 1.30) | 1.30.9 publiée le 09/12/2026 avec six correctifs de sécurité (nginx.org) |
-| Supervision | Uptime Kuma + Sentry [tous niveaux] ; + SigNoz [C2+] ; + Wazuh [C3] | Branche maintenue par l'éditeur | Non revérifié le 12/12/2026 |
+| Supervision | Uptime Kuma + Sentry [tous niveaux] ; + SigNoz [C2+] ; + Wazuh [C3] | Uptime Kuma **2.5.12** (branche 2 ; la 3.0 est en bêta, hors production) ; SigNoz **0.153.0** ; Wazuh **4.14.11** ; Sentry auto-hébergé : non revérifié | Uptime Kuma 2.5.12 (18/11/2026, correctif de sécurité), SigNoz 0.153.0 (02/12/2026), Wazuh 4.14.11 (25/11/2026) — sources éditeurs ; Sentry à confirmer à la revue suivante |
 | Supply chain | composer audit + npm audit, Trivy, Syft, cosign | Dernière version publiée | Outils de pipeline |
-| Secrets | SOPS + age ou secrets de la plateforme CI [C1] ; OpenBao [C2+] | Branche maintenue par l'éditeur | Non revérifié le 12/12/2026 |
+| Secrets | SOPS + age ou secrets de la plateforme CI [C1] ; OpenBao [C2+] | SOPS **3.13.3** ; OpenBao **2.7.x**, dernière version corrective (2.7.2 au minimum) ; age : non revérifié | OpenBao ne maintient que la dernière branche ; 2.7.2 publiée le 26/10/2026 (openbao.org) ; SOPS 3.13.3 (getsops) |
 | Charge | k6 (usage interne — AGPL sans incidence) | Dernière version publiée | Outil interne |
-| Orchestration | Docker Compose sur hôte unique [C1] ; production et pré-production séparées [C2] ; Kubernetes en haute disponibilité (référence), durci CIS, PgBouncer [C3] | Branche maintenue par l'éditeur | Non revérifié le 12/12/2026 |
+| Orchestration | Docker Compose sur hôte unique [C1] ; production et pré-production séparées [C2] ; Kubernetes en haute disponibilité (référence), durci CIS, PgBouncer [C3] | Docker Engine **29.10.1** ; Kubernetes **1.36** ou **1.37** | Docker Engine 29.10.1 publié le 24/11/2026 (docs.docker.com) ; Kubernetes 1.35 entre en maintenance le 28/12/2026, fin de vie le 28/02/2027 (kubernetes.io) |
 
 ### Règle de version minimale de sécurité
 
 - Une brique exposée ou structurante utilise une **branche maintenue par son éditeur**, au **niveau de correctifs validé contre les avis de sécurité applicables** à sa configuration (modules activés, fonctionnalités exposées). Un numéro de version figé dans ce tableau est un point de repère daté, jamais une garantie : il est dépassé dès le correctif suivant.
 - Chaque projet consigne dans son `/docs/toolchain.md`, pour chaque brique exposée : la **version exacte déployée**, sa **source** (dépôt officiel, registre d'images), la **date de vérification** contre les avis de sécurité et, pour une image de conteneur, son **empreinte** (digest).
-- **Revue trimestrielle** de ce tableau, et **revue intermédiaire** à chaque avis de sécurité affectant une brique listée, dans les délais de `06-securite-developpeur.md` §4 ; chaque revue est datée dans `CHANGELOG.md`. Revue du **12 décembre 2026** : PHP, Laravel, Livewire, PostgreSQL, Valkey et NGINX vérifiés contre les sources officielles ; les lignes marquées « non revérifié » sont à confirmer à la revue suivante, au plus tard en mars 2027.
+- **Revue trimestrielle** de ce tableau, et **revue intermédiaire** à chaque avis de sécurité affectant une brique listée, dans les délais de `06-securite-developpeur.md` §4 ; chaque revue est datée dans `CHANGELOG.md`. Revue du **12 décembre 2026** : toutes les briques du tableau vérifiées contre les sources officielles de leurs éditeurs (pages de versions supportées, notes de version, registre packagist), sauf Sentry auto-hébergé et age, à confirmer à la revue suivante, au plus tard en mars 2027.
 - Une version minimale ne désigne jamais une branche dont l'éditeur a cessé la maintenance : la branche 1.25 de NGINX, citée jusqu'à la v1.2.1, n'est plus maintenue.
 - Le contrôleur **ingress-nginx** (contrôleur communautaire Kubernetes) : projet retiré par Kubernetes en mars 2026, plus aucun correctif de sécurité — proscrit ; utiliser le contrôleur NGINX maintenu par F5 ou une implémentation de Gateway API.
 
