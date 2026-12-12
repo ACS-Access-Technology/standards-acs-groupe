@@ -1,0 +1,5 @@
+# Faux positif vérifié le 12/12/2026 : la règle generic-api-key se déclenche sur le nom de fichier
+# « 11-conception-api.md » suivi d'un autre nom de fichier dans une liste du commit 58e56f1.
+# Aucun secret n'est en cause ; la liste a été réécrite dans le commit suivant. Empreinte unique,
+# limitée à ce commit, ce fichier, cette règle et cette ligne.
+58e56f1a29a68e4300d67d1ca6e2a2557e182747:parcours-acs/scripts/sync-docs.mjs:generic-api-key:15

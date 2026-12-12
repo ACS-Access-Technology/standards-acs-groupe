@@ -8,15 +8,17 @@ import { fileURLToPath } from 'node:url'
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const cible = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'docs')
 
-const CORPUS = [
-  '00-classification-plateformes.md', '01-onboarding-developpeur.md', '02-standards-de-code.md',
-  '03-workflow-git-revues.md', '04-regles-architecture.md', '05-strategie-tests.md',
-  '06-securite-developpeur.md', '07-cicd-supply-chain.md', '08-exploitation-observabilite.md',
-  '09-toolchain.md', '10-gabarits.md', '11-conception-api.md', '12-cycle-de-vie-projet.md',
-  '13-vie-du-produit-mco.md', '14-auto-audit.md', '15-gouvernance-des-donnees.md',
-  '16-cartographie-controles-internationaux.md', '17-registre-risques-derogations.md',
-  '18-platform-engineering.md', '19-gouvernance-ia-et-agents.md',
-]
+// Les 20 documents numérotés du corpus (00 à 19), nommés comme dans scripts/sync-references.mjs.
+const NOMS = {
+  '00': 'classification-plateformes', '01': 'onboarding-developpeur', '02': 'standards-de-code',
+  '03': 'workflow-git-revues', '04': 'regles-architecture', '05': 'strategie-tests',
+  '06': 'securite-developpeur', '07': 'cicd-supply-chain', '08': 'exploitation-observabilite',
+  '09': 'toolchain', '10': 'gabarits', '11': 'conception-api', '12': 'cycle-de-vie-projet',
+  '13': 'vie-du-produit-mco', '14': 'auto-audit', '15': 'gouvernance-des-donnees',
+  '16': 'cartographie-controles-internationaux', '17': 'registre-risques-derogations',
+  '18': 'platform-engineering', '19': 'gouvernance-ia-et-agents',
+}
+const CORPUS = Object.entries(NOMS).map(([n, nom]) => `${n}-${nom}.md`)
 const ANNEXES = [
   'README.md', 'CHANGELOG.md', 'LEXIQUE.md', 'MATRICE-ADOPTION.md', 'GUIDE-MIGRATION-V2.md',
   'PROPOSITIONS-ENRICHISSEMENT-AUDIT-INTERNATIONAL.md',
