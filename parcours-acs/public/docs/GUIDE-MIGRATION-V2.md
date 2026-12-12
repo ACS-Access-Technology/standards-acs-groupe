@@ -1,0 +1,29 @@
+# Guide de migration — passage à la v2.0 du standard
+
+> Ce guide s'adresse aux projets ouverts sous la v1.x. La migration se fait **à la prochaine porte** du projet (`12-cycle-de-vie-projet.md`) ; elle ne justifie ni arrêt de projet ni refonte d'infrastructure en cours d'incrément.
+
+## 1. Ce qui change pour un projet existant
+
+- La v1.x appliquait toutes les règles à toutes les plateformes. La v2.0 les applique **selon le niveau de criticité (C1, C2, C3) et le profil** de la plateforme (`00-classification-plateformes.md`).
+- Pour une plateforme **C3**, aucune exigence n'est retirée : la migration se limite à la classification, au nouveau format de matrice, à la règle des runners auto-hébergés et à la version de NGINX.
+- Pour une plateforme **C1 ou C2**, des exigences deviennent non applicables (site de reprise, Kubernetes, quatre environnements, write-ahead généralisé…). Les dérogations ouvertes sous la v1.x sur ces exigences sont **closes** : elles deviennent `non applicable (niveau)`.
+
+## 2. Étapes, dans l'ordre
+
+1. **Classer la plateforme** avec la grille de `00-classification-plateformes.md` §3 ; consigner le résultat dans `/docs/classification.md` (gabarit §8) ; le faire approuver par le sponsor.
+2. **Vérifier la capacité** : l'équipe minimale du niveau (§6) est-elle disponible ? Si non, inscrire le risque au registre avec un plan daté.
+3. **Mettre à jour la matrice d'adoption** au format v2.0 : ajouter la ligne `ACS-PRJ-001`, la colonne Niveaux, et requalifier chaque contrôle — `non applicable (niveau)`, `non applicable (profil)`, ou statut de conformité au seuil du niveau.
+4. **Revoir le registre des dérogations** (`17-registre-risques-derogations.md`) :
+   - dérogation portant sur une exigence désormais hors niveau ou hors profil : statut `résorbée`, motif « non applicable en v2.0 », date ;
+   - dérogation temporaire de moins de 30 jours sur un [MUST] : peut être convertie en écart léger ;
+   - toute autre dérogation : inchangée.
+5. **Contrôler les nouvelles exigences applicables à tous** :
+   - runners auto-hébergés conformes à `07-cicd-supply-chain.md` §1 bis (éphémères, dépôts privés uniquement) ;
+   - secrets hors du code (invariant), y compris pour les plateformes C1 ;
+   - copie des sauvegardes hors de l'hôte de production ;
+   - NGINX en branche stable maintenue (`09-toolchain.md` §4) ; aucun contrôleur ingress-nginx communautaire.
+6. **Mettre à jour le dépôt** : copier la nouvelle `MATRICE-ADOPTION.md`, ajouter `/docs/classification.md`, mettre à jour la copie locale du skill `acs-dev-guard` (il lit désormais le niveau du projet).
+
+## 3. Preuve de migration
+
+À la porte où la migration est faite, l'evidence log du projet contient : `/docs/classification.md` approuvé, la matrice au format v2.0 revalidée, et le registre des dérogations mis à jour avec ses clôtures motivées.

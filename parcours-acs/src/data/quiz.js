@@ -96,17 +96,17 @@ export const quiz = {
   ],
   archi: [
     {
-      q: "Un événement métier doit être publié :",
+      q: "Sur une plateforme qui publie des événements, un événement métier doit être publié :",
       options: ["Directement sur le bus dès qu'il se produit", "Via un transactional outbox, écrit dans la transaction métier", "Par un cron nocturne", "Seulement si l'event bus est disponible"],
       correct: 1,
     },
     {
-      q: "L'autorisation dans le standard est vérifiée :",
+      q: "Sur une plateforme de niveau C3, l'autorisation est vérifiée :",
       options: ["Une seule fois, côté API gateway", "À trois niveaux indépendants : bordure, application, base de données", "Uniquement côté frontend", "Seulement pour les rôles admin"],
       correct: 1,
     },
     {
-      q: "Une action d'administration doit être journalisée :",
+      q: "Sur une plateforme de niveau C3, une action d'administration doit être journalisée :",
       options: ["Après exécution, si elle réussit", "Avant l'action (write-ahead) ; l'indisponibilité de l'audit refuse la requête", "Seulement en cas d'incident", "Uniquement pour les suppressions"],
       correct: 1,
     },
@@ -208,8 +208,8 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "Le standard exige combien d'environnements, au minimum ?",
-      options: ["Deux (dev, prod)", "Trois", "Quatre, jamais moins", "Un seul avec des feature flags"],
+      q: "Pour une plateforme de niveau C3, combien d'environnements le standard exige-t-il ?",
+      options: ["Deux (dev, prod)", "Trois", "Quatre, dont le site de reprise", "Un seul avec des feature flags"],
       correct: 2,
     },
     {

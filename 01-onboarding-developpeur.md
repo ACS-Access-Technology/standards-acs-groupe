@@ -41,7 +41,8 @@ Une violation d'interdiction absolue est un incident de sécurité, pas une erre
 ## T3 — Autonomie
 
 - [ ] A livré des PR sur au moins deux modules différents, dont une touchant un test de permission (accès accordé ET refusé).
-- [ ] Sait écrire une migration expand/contract et un événement outbox conformes (`04-regles-architecture.md`).
+- [ ] Connaît le niveau de criticité et le profil de sa plateforme, et sait où les lire (`/docs/classification.md`, `00-classification-plateformes.md`).
+- [ ] Sait écrire une migration expand/contract et, si la plateforme publie des événements, un événement outbox conformes (`04-regles-architecture.md`).
 - [ ] A participé à une revue de code en tant que relecteur.
 - [ ] A lu les runbooks d'exploitation du projet et sait où ils vivent.
 - [ ] Connaît la matrice d'arbitrage entre rôles (`08-exploitation-observabilite.md`, §6).

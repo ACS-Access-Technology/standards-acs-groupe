@@ -12,15 +12,15 @@ export const profils = [
 export const lectures = {
   accueil: {
     junior: {
-      simple: "Le corpus, c'est le règlement du jeu : 7 règles jamais négociables et des documents qui expliquent comment on travaille ici. Tu n'as pas à tout retenir d'un coup — le parcours te les fait découvrir dans le bon ordre.",
+      simple: "Le corpus, c'est le règlement du jeu : 6 règles jamais négociables et des documents qui expliquent comment on travaille ici. Chaque plateforme reçoit un niveau (C1 outil interne, C2 client ou public, C3 critique) qui dit quelles règles s'appliquent à elle. Tu n'as pas à tout retenir d'un coup — le parcours te les fait découvrir dans le bon ordre.",
       analogie: "C'est le code de la route avant de conduire : tu n'apprends pas toutes les routes par cœur, tu apprends les règles qui évitent l'accident.",
       exemple: "Avant ta première PR, tu sauras déjà pourquoi on ne pousse jamais sur main et pourquoi un secret ne va jamais dans le code.",
     },
     intermediaire: {
-      resume: "Les 7 invariants (Zero Trust, défense en profondeur, journalisation totale, outbox, sauvegardes immuables, supervision hors production, supply chain maîtrisée), la convention [MUST]/[SHOULD] et la gouvernance du standard vivant.",
+      resume: "Les 6 invariants (Zero Trust, journalisation, supply chain maîtrisée, sauvegardes immuables, secrets hors du code, supervision hors production), les niveaux de criticité C1/C2/C3 et les profils de plateforme (doc 00), la convention [MUST]/[SHOULD] et la gouvernance du standard vivant.",
       piege: "Traiter le standard comme de la documentation indicative — il est contractuel : une Definition of Done non satisfaite = travail non terminé.",
     },
-    senior: { regle: "Tout est [MUST] sauf marquage contraire ; dérogation = ADR approuvée ; 7 invariants non négociables. Le README est la table d'orientation du corpus." },
+    senior: { regle: "Tout est [MUST] sauf marquage contraire, au niveau [C2+]/[C3] indiqué ; hors niveau = non applicable, pas une dérogation ; dérogation = écart léger ≤ 30 j ou ADR ; 6 invariants non négociables. Le README est la table d'orientation du corpus." },
   },
   onboarding: {
     junior: {
@@ -80,7 +80,7 @@ export const lectures = {
       resume: "Couches strictes vérifiées en CI, frontières de modules par contrat/événement, transactional outbox, migrations expand/contract, contract-first, audit write-ahead, défense en profondeur, doctrines de résilience et de cache, corrélation.",
       piege: "Publier un événement directement sur le bus — tout passe par la table outbox, écrite dans la même transaction que la donnée métier.",
     },
-    senior: { regle: "Couches + frontières vérifiées CI (refus souverain), outbox obligatoire, expand/contract, write-ahead 503, 3 niveaux d'autorisation, timeouts partout, retries idempotents, cache jamais source de vérité." },
+    senior: { regle: "Couches + frontières vérifiées CI (refus souverain), outbox dès qu'il y a événements, expand/contract, audit append-only (write-ahead C2+, 503 en C3), niveau base de l'autorisation en C3 et multi-tenant, timeouts partout, retries idempotents, cache jamais source de vérité." },
   },
   api: {
     junior: {
@@ -164,7 +164,7 @@ export const lectures = {
       resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables restauration mensuelle réelle, rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
       piege: "Croire la sauvegarde « faite » parce que le fichier existe — seule la restauration testée (démarrage + intégrité applicative) compte.",
     },
-    senior: { regle: "Supervision hors prod non négociable, error budget appliqué, 3-2-1 object-lock + restau mensuelle consignée, DR semestrielle chronométrée vs RTO, actions postmortem prioritaires backlog." },
+    senior: { regle: "Supervision hors prod non négociable (pile graduée C1→C3), error budget en C2+, 3-2-1 object-lock + restau consignée (mensuelle C2+, trimestrielle C1), DR semestrielle en C3, reconstruction IaC annuelle en C1/C2, actions postmortem prioritaires backlog." },
   },
   projet: {
     junior: {

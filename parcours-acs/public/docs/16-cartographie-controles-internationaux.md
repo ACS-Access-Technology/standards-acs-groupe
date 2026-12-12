@@ -22,6 +22,14 @@ Format : `ACS-<DOMAINE>-NNN`. Domaines : `SOC` (socle/onboarding), `COD` (code),
 
 ## 3. Registre des contrôles (les exigences majeures du corpus)
 
+Un contrôle s'applique à tous les niveaux sauf marquage **[C2+]** ou **[C3]** dans sa colonne Exigence ; l'applicabilité par profil suit `00-classification-plateformes.md` §4. Le seuil d'un contrôle gradué est celui du niveau de la plateforme (`00-classification-plateformes.md` §5).
+
+### Projet
+
+| ID | Exigence [MUST] | Source | Référentiels | Preuve attendue | Responsable | Fréquence | Seuil |
+|---|---|---|---|---|---|---|---|
+| ACS-PRJ-001 | Plateforme classée (niveau C1/C2/C3 et profils) à J0, revalidée à chaque porte ; équipe minimale vérifiée | 00 §3, §6 | ISO 27001 A.5.9 · CSF ID.AM | `/docs/classification.md` daté et approuvé | Responsable technique | À chaque porte | Classement présent et à jour |
+
 ### Socle et accès
 
 | ID | Exigence [MUST] | Source | Référentiels | Preuve attendue | Responsable | Fréquence | Seuil |
@@ -45,10 +53,10 @@ Format : `ACS-<DOMAINE>-NNN`. Domaines : `SOC` (socle/onboarding), `COD` (code),
 | ID | Exigence | Source | Référentiels | Preuve attendue | Responsable | Fréquence | Seuil |
 |---|---|---|---|---|---|---|---|
 | ACS-ARC-001 | Tests d'architecture (couches/frontières) bloquants en CI | 04 §pré | SAMM D-SA | Log CI Deptrac/équivalent | Tech Lead | PR | 0 violation |
-| ACS-ARC-002 | Événements via outbox uniquement, schémas versionnés additifs | 04 §3 | patterns éprouvés | Test de contrat en CI | Dev | PR | 0 publication directe |
+| ACS-ARC-002 | Dès que la plateforme publie des événements : outbox uniquement, schémas versionnés additifs | 04 §3 | patterns éprouvés | Test de contrat en CI | Dev | PR | 0 publication directe |
 | ACS-ARC-003 | Migrations expand/contract, testées sur dump anonymisé | 04 §4 | SSDF PW.9 | Log du test de migration | Dev | Release | 0 drop/rename destructif |
-| ACS-ARC-004 | Audit write-ahead sur les actions d'administration, copie WORM | 04 §6 | ISO A.8.15 · SOC 2 CC7 | Test rejoué + config WORM | Sécurité | Trimestriel | Refus 503 si journal indisponible |
-| ACS-ARC-005 | Défense en profondeur : 3 niveaux d'autorisation indépendants actifs | 04 §7 | ASVS V4 · CSF PR | Preuves par niveau (config bordure, policies, RLS) | Sécurité | Trimestriel | 3/3 actifs |
+| ACS-ARC-004 | Audit append-only de toute écriture ; write-ahead sur l'administration et copie WORM [C2+] ; refus 503 si journal indisponible [C3] | 04 §6 | ISO A.8.15 · SOC 2 CC7 | Test rejoué + config WORM | Sécurité | Trimestriel | Refus 503 si journal indisponible |
+| ACS-ARC-005 | Défense en profondeur : bordure + application ; niveau base de données [C3] et pour toute plateforme multi-tenant | 04 §7 | ASVS V4 · CSF PR | Preuves par niveau (config bordure, policies, RLS) | Sécurité | Trimestriel | 3/3 actifs |
 | ACS-API-001 | Toute route : policy deny-by-default + tests de permission deux sens | 04 §5, 11 §8 | ASVS V4 · API Top 10 BOLA/BFLA | Inventaire routes↔policies + tests | Dev | PR | 100 % des routes |
 | ACS-API-002 | Erreurs RFC 9457, pagination systématique, idempotence des écritures sensibles | 11 | ASVS V13 | Tests de contrat | Dev | PR | 100 % des collections paginées |
 
@@ -77,13 +85,13 @@ Format : `ACS-<DOMAINE>-NNN`. Domaines : `SOC` (socle/onboarding), `COD` (code),
 
 | ID | Exigence | Source | Référentiels | Preuve attendue | Responsable | Fréquence | Seuil |
 |---|---|---|---|---|---|---|---|
-| ACS-CIC-001 | Pipeline 8 étapes bloquantes ; échec = arrêt, pas de re-run sans correction | 07 §1 | SSDF PO.4 | Config pipeline + historique | DevOps | Continu | 0 contournement |
+| ACS-CIC-001 | Pipeline 8 étapes bloquantes ; échec = arrêt, pas de re-run sans correction ; étapes 7-8 selon le niveau | 07 §1 | SSDF PO.4 | Config pipeline + historique | DevOps | Continu | 0 contournement |
 | ACS-CIC-002 | IaC exclusive ; modification manuelle en prod = incident ; drift nul | 07 §2 | CIS · SOC 2 CC8 | Rapport de drift mensuel | DevOps | Mensuel | Drift = 0 |
 | ACS-CIC-003 | Rollback une commande, testé à chaque release majeure | 07 §1 | SRE | Compte rendu du test | DevOps | Release majeure | Testé avant release |
-| ACS-EXP-001 | Sauvegardes 3-2-1 immuables ; restauration réelle testée mensuellement | 08 §4 | CSF RC · ISO A.8.13 | Compte rendu daté de restauration | DevOps | Mensuel | < 30 jours |
+| ACS-EXP-001 | Sauvegardes 3-2-1 immuables, copie hors de l'hôte ; restauration réelle testée mensuellement [C2+], trimestriellement [C1] | 08 §4 | CSF RC · ISO A.8.13 | Compte rendu daté de restauration | DevOps | Mensuel (trimestriel en C1) | < 30 jours (< 90 jours en C1) |
 | ACS-EXP-002 | Supervision hors production, alerting testé de bout en bout | 08 §1 | CSF DE | Preuve d'alerte de test reçue | DevOps | Semestriel | Testé |
 | ACS-EXP-003 | Chaque alerte a un runbook ; alerte non actionnable traitée ≤ 7 j | 08 §3 | SRE | Inventaire alertes↔runbooks | DevOps | Trimestriel | 100 % |
-| ACS-EXP-004 | Budget d'erreur : épuisé ⇒ gel des features | 08 §2 | SRE | Suivi SLO + décisions tracées | DevOps | Mensuel | Règle appliquée |
+| ACS-EXP-004 | [C2+] Budget d'erreur : épuisé ⇒ gel des features | 08 §2 | SRE | Suivi SLO + décisions tracées | DevOps | Mensuel | Règle appliquée |
 | ACS-EXP-005 | Postmortem sans blâme ≤ 5 j ouvrés, actions prioritaires suivies | 08 §5 | CSF RS/RC | Postmortems + suivi des actions | DevOps | Par incident majeur | 100 % |
 
 ### Données, MCO, IA
@@ -101,9 +109,9 @@ Format : `ACS-<DOMAINE>-NNN`. Domaines : `SOC` (socle/onboarding), `COD` (code),
 
 ## 4. Comment l'auditeur (interne ou externe) utilise ce registre
 
-1. Sélectionner les contrôles applicables au projet (tous, sauf non-applicabilité justifiée dans la matrice).
+1. Lire `/docs/classification.md` du projet, puis sélectionner les contrôles applicables à son niveau et à ses profils ; les autres sont `non applicable (niveau)` ou `non applicable (profil)` sans autre justification.
 2. Pour chaque contrôle : demander la **preuve attendue**, vérifier qu'elle est **datée, reproductible et dans le seuil**. Une preuve manquante = non conforme, pas « à vérifier plus tard ».
-3. Statuts : `conforme` / `partiel` / `non conforme` / `non applicable` / `dérogation ADR` — reportés dans la `MATRICE-ADOPTION.md` du projet.
+3. Statuts : `conforme` / `partiel` / `non conforme` / `non applicable (niveau)` / `non applicable (profil)` / `non applicable` (justifié) / `écart léger` / `dérogation ADR` — reportés dans la `MATRICE-ADOPTION.md` du projet.
 4. Les écarts alimentent `17-registre-risques-derogations.md` avec sévérité, propriétaire et échéance.
 
 ## 5. Évolution du registre

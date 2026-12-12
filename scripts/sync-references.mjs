@@ -1,4 +1,4 @@
-// Source unique du corpus : les 19 documents + MATRICE-ADOPTION.md à la racine
+// Source unique du corpus : les 20 documents (00 à 19) + MATRICE-ADOPTION.md à la racine
 // sont recopiés vers acs-dev-guard/references/ — jamais édités à la main aux deux endroits.
 // Usage : node scripts/sync-references.mjs        (recopie)
 //         node scripts/sync-references.mjs --check (échoue si la copie diverge — pour la CI)
@@ -11,6 +11,7 @@ const cible = join(racine, 'acs-dev-guard', 'references')
 const verifier = process.argv.includes('--check')
 
 const FICHIERS = [
+  '00-classification-plateformes.md',
   ...Array.from({ length: 19 }, (_, i) => i + 1)
     .map(n => String(n).padStart(2, '0'))
     .map(n => `${n}-${{

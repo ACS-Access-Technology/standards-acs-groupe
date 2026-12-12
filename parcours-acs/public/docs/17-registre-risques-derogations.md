@@ -9,7 +9,7 @@
 | **Nature** | Un événement **incertain** qui, s'il survient, dégrade le projet ou la plateforme (délai, sécurité, données, réputation) | Un écart **certain et volontaire** à un contrôle `ACS-*` ou à un [MUST] du corpus |
 | **Déclencheur** | Identification en atelier, auto-audit, postmortem, veille, changement de contexte | Impossibilité assumée de satisfaire un contrôle, ici et maintenant |
 | **Exige** | Un propriétaire + un plan de traitement daté | Une ADR approuvée + un contrôle compensatoire + une date de résorption + un approbateur humain |
-| **Vit dans** | Table des risques (§2) | Table des dérogations (§3) |
+| **Vit dans** | Table des risques (§2) | Écart léger : matrice d'adoption ; dérogation ADR : table des dérogations (§3 bis) |
 
 Une dérogation **génère toujours** une entrée de risque associée si l'écart expose la plateforme (le contrôle non tenu ne protège plus). L'inverse n'est pas vrai : un risque n'est pas une autorisation d'écart.
 
@@ -28,7 +28,21 @@ Règles de tenue :
 - Chaque risque a **un propriétaire nommé** (une personne, pas une équipe) et **une date de revue**. À la date de revue : réévaluer probabilité, impact et avancement du plan.
 - **Accepter** un risque de criticité ≥ 9 exige une validation au niveau COPROJ, tracée.
 
-## 3. Table des dérogations (gabarit)
+## 3. Deux circuits de dérogation
+
+Avant tout circuit : une règle **hors du niveau ou du profil** de la plateforme (`00-classification-plateformes.md`) est `non applicable`. Ce n'est pas une dérogation, aucun circuit ne s'ouvre.
+
+| | Écart léger | Dérogation ADR |
+|---|---|---|
+| **Couvre** | Une règle [SHOULD] non suivie, **ou** un écart temporaire à une règle [MUST] d'au plus **30 jours** (incident, dépendance en attente de correctif, migration en cours) | Tout écart à une règle [MUST] au-delà de 30 jours, et tout écart à un invariant (`README.md`) quelle que soit sa durée |
+| **Formalisme** | Une phrase de justification en revue ; si l'écart dure au-delà de la PR, une ligne dans la matrice d'adoption : contrôle, motif, date de fin, approbateur | ADR + contrôle compensatoire + date de résorption + approbateur humain (table ci-dessous) |
+| **Approbateur** | Tech lead | Responsable technique ou au-dessus |
+| **À échéance** | Résorbé, ou converti en dérogation ADR — jamais reconduit tacitement | Règles du §4 |
+
+- Un écart léger **sur un invariant** n'existe pas : un invariant ne se déroge que par ADR.
+- Deux écarts légers successifs sur le même contrôle valent une dérogation ADR.
+
+## 3 bis. Table des dérogations ADR (gabarit)
 
 | ID | Contrôle dérogé (`ACS-*`) | ADR (lien) | Motif (une phrase) | Contrôle compensatoire | Date de résorption | Approbateur humain | Statut |
 |---|---|---|---|---|---|---|---|

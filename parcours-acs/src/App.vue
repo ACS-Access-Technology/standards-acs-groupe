@@ -185,7 +185,7 @@ function reinitialiser() {
         />
         <span v-else class="logo-texte"><b class="a">A</b><b class="c">C</b><b class="s">S</b> <b class="c">GROUP</b></span>
         <div>
-          <h1>Parcours développeur <span>Standards ACS Groupe v1.2</span></h1>
+          <h1>Parcours développeur <span>Standards ACS Groupe v2.0</span></h1>
           <p>Suis le chemin, ouvre chaque module, coche les objectifs. Un module se débloque quand ses prérequis sont terminés.</p>
         </div>
       </div>

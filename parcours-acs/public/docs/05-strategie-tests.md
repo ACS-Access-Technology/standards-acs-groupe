@@ -87,6 +87,8 @@ Couvre au minimum : références directes non sécurisées (IDOR), contrôle d'a
 
 ## 13. Critères de sortie modulés par la criticité métier
 
+> La criticité métier d'un **module** (ci-dessous) est distincte du niveau de criticité de la **plateforme** (C1, C2, C3 — `00-classification-plateformes.md`). Le niveau de la plateforme fixe le plancher ; l'analyse de risques module par module le durcit à l'intérieur de la plateforme. Un module critique d'une plateforme C1 reçoit les exigences « Critique » ci-dessous. Le jalon de charge est bloquant **[C2+]** et recommandé **[SHOULD · C1]**.
+
 Les critères du §5 sont un **plancher commun** ; l'analyse de risques du §1 les durcit ou permet un allègement tracé — tester tout au même niveau gaspille l'effort là où le risque est faible et en manque là où il est critique.
 
 | Criticité (issue de l'analyse de risques) | Exigences de sortie |

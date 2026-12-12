@@ -8,10 +8,10 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 
 | Jalon | Livrable de sortie | Critère de passage |
 |---|---|---|
-| J0 — Lancement | Note de lancement (business case, gouvernance, périmètre) | Validée par le sponsor |
+| J0 — Lancement | Note de lancement (business case, gouvernance, périmètre) + classification de la plateforme (niveau C1/C2/C3, profils) | Validée par le sponsor |
 | J1 — Fonctionnel | Dossier d'architecture fonctionnelle | Validation métier client écrite |
 | J2 — Technique | Dossier d'architecture technique | Checklist passée ; veille sécurité fraîche ; validation responsable technique |
-| J3 — Fondations | Socle exécutable (CI/CD, environnements, squelette modulaire) | Pipeline 8 étapes vert ; règles d'architecture vérifiées au build |
+| J3 — Fondations | Socle exécutable (CI/CD, environnements du niveau, squelette modulaire) | Pipeline 8 étapes vert ; règles d'architecture vérifiées au build ; environnements et hébergement conformes au niveau |
 | J4..n — Incréments | Modules livrés par lots | Definition of Done ; démo client ; tests du lot verts |
 | J(n+1) — Recette | PV de recette signé | 0 anomalie bloquante/majeure ; critères de sortie atteints |
 | J(n+2) — Production | Plateforme en prod + SECURITY.md publié | Checklist de déploiement ; supervision active ; tests de charge tenus |
@@ -22,6 +22,7 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 - Pas de développement sans dossier technique validé (J2). Si on te demande de coder avant, signale le risque en une phrase, puis trace la décision.
 - **On ne franchit pas une porte avec des critères non tenus** — on documente l'écart et le sponsor décide en connaissance de cause (dérogation écrite avec plan de résorption), ou on ne passe pas.
 - Le périmètre validé d'une porte franchie est **gelé** : un changement qui rouvre une porte franchie repasse par elle.
+- **Le niveau de criticité est revalidé à chaque porte** (`00-classification-plateformes.md` §3) : un reclassement vers le haut s'applique à la porte suivante, avec un plan de mise en conformité daté.
 
 ## 2. Definition of Ready d'un ticket (avant de coder)
 
@@ -73,7 +74,7 @@ Franchir une porte produit un **paquet de preuves archivé** (evidence log du pr
 
 | Porte | Preuves minimales attendues |
 |---|---|
-| J0 | Note de lancement signée par le sponsor |
+| J0 | Note de lancement signée par le sponsor + `/docs/classification.md` approuvé (`ACS-PRJ-001`) |
 | J1 | Dossier fonctionnel + validation métier écrite (mail ou PV) |
 | J2 | Dossier technique + checklist passée + trace de la veille sécurité + validation du responsable technique |
 | J3 | Lien CI pipeline vert + rapport des règles d'architecture au build |

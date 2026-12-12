@@ -1,10 +1,10 @@
 # 14 — Auto-audit périodique
 
-> Déclinaison légère du manuel d'audit ACS : l'équipe s'audite elle-même chaque trimestre, avant que le client ou un tiers ne le fasse. Principe cardinal : **tu constates, tu ne supposes pas** — chaque affirmation s'appuie sur une preuve reproductible (requête, capture, extrait de log, sortie d'outil datée). « Je crois que c'est bon » n'est pas un constat.
+> Déclinaison légère du manuel d'audit ACS : l'équipe s'audite elle-même chaque trimestre **[C2+]** ou chaque semestre **[C1]**, avant que le client ou un tiers ne le fasse ; les plateformes **[C3]** ajoutent un audit externe annuel. La checklist ne porte que sur les contrôles applicables au niveau et au profil de la plateforme (`00-classification-plateformes.md` §5). Principe cardinal : **tu constates, tu ne supposes pas** — chaque affirmation s'appuie sur une preuve reproductible (requête, capture, extrait de log, sortie d'outil datée). « Je crois que c'est bon » n'est pas un constat.
 
 ## 1. Règles
 
-- L'auto-audit se fait sur **pré-production** (données anonymisées) ; jamais de test intrusif en production sans autorisation écrite.
+- L'auto-audit se fait sur **pré-production** (données anonymisées), ou sur l'environnement éphémère pour une plateforme C1 ; jamais de test intrusif en production sans autorisation écrite.
 - Chaque écart devient un **ticket avec sévérité et échéance** (grille : critique < 72 h · élevé ≤ 30 j · moyen ≤ 90 j · faible backlog).
 - Le constat est écrit même quand tout est conforme (« rien à signaler » daté vaut preuve de contrôle).
 - Les findings critiques sont signalés **immédiatement**, sans attendre la fin de l'audit.
@@ -45,9 +45,9 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 ### Sauvegardes et continuité
 
-- [ ] Dernière restauration **réelle** testée < 30 jours, résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
+- [ ] Dernière restauration **réelle** testée < 30 jours (< 90 jours en C1), résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
 - [ ] Immuabilité vérifiée : tentative de suppression d'une sauvegarde par un compte admin → refusée.
-- [ ] Dernier exercice de bascule DR < 6 mois, chronométré vs RTO.
+- [ ] **[C3]** Dernier exercice de bascule DR < 6 mois, chronométré vs RTO. **[C1, C2]** Dernière reconstruction de l'hôte par l'IaC avec restauration < 12 mois, chronométrée vs RTO.
 
 ### Chaîne d'approvisionnement
 
