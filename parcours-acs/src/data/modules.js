@@ -8,9 +8,9 @@ export const modules = [
     resume: "Pourquoi ce corpus existe, les 6 invariants non négociables, les niveaux C1/C2/C3 et les profils de plateforme, la convention [MUST]/[SHOULD] et le parcours de lecture.",
     objectifs: [
       'Connaître les 6 invariants non négociables',
-      'Savoir lire le niveau et le profil de sa plateforme (doc 00)',
       'Comprendre la convention [MUST]/[SHOULD]/[MAY]',
       'Savoir où vit chaque document du corpus',
+      'Savoir lire le niveau et le profil de sa plateforme (doc 00)',
     ],
   },
   {

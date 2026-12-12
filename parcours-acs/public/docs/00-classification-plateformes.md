@@ -81,7 +81,7 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 | **Pipeline** (07 §1) | 8 étapes ; l'étape 7 s'exécute sur un environnement éphémère créé par la CI | 8 étapes, étape 7 sur la pré-production | 8 étapes, étape 7 sur la pré-production |
 | **Déploiement en production** (07 §1) | Remplacement progressif des conteneurs + rollback en une commande, testé | Idem C1 ; fenêtre de déploiement annoncée au client si le contrat l'exige | Bleu/vert ou canary |
 | **Intégrité du build** (07 §1 bis) | SLSA Build L2 | SLSA Build L2 | SLSA Build L2, L3 en cible |
-| **Policy-as-code** (07 §1 bis) | Règles vérifiées dans le pipeline | Pipeline + vérification au déploiement | Contrôleur d'admission (Kyverno, OPA Gatekeeper ou équivalent) |
+| **Policy-as-code** (07 §1 bis) | Règles vérifiées dans le pipeline [MUST] | Pipeline + vérification au déploiement | Contrôleur d'admission (Kyverno, OPA Gatekeeper ou équivalent) |
 | **Secrets** (07 §4) | Gestionnaire de secrets de la plateforme CI, ou fichiers chiffrés (SOPS + age) dont la clé de déchiffrement n'est jamais versionnée ; injectés à l'exécution | Coffre-fort (OpenBao) | Coffre-fort (OpenBao), rotation automatisée |
 | **Outbox transactionnelle** (04 §3) | Obligatoire dès que la plateforme publie des événements asynchrones | Idem | Idem |
 | **Audit** (04 §6) | Journal append-only de toute action d'écriture ; write-ahead sur l'administration [SHOULD] | Write-ahead sur le périmètre d'administration et les actions sensibles ; copie WORM | Write-ahead sur toute action métier ; refus 503 si journal indisponible sur l'administration ; copie WORM |

@@ -101,7 +101,7 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "Sur une plateforme de niveau C3, l'autorisation est vérifiée :",
+      q: "Sur une application web de niveau C3 (profil P-WEB, avec base de données), l'autorisation est vérifiée :",
       options: ["Une seule fois, côté API gateway", "À trois niveaux indépendants : bordure, application, base de données", "Uniquement côté frontend", "Seulement pour les rôles admin"],
       correct: 1,
     },

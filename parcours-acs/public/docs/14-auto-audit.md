@@ -45,7 +45,7 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 ### Sauvegardes et continuité
 
-- [ ] Dernière restauration **réelle** testée < 30 jours (< 90 jours en C1), résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
+- [ ] Dernière restauration **réelle** testée < 30 jours (< 120 jours en C1 : une restauration par trimestre civil), résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
 - [ ] Immuabilité vérifiée : tentative de suppression d'une sauvegarde par un compte admin → refusée.
 - [ ] **[C3]** Dernier exercice de bascule DR < 6 mois, chronométré vs RTO. **[C1, C2]** Dernière reconstruction de l'hôte par l'IaC avec restauration < 12 mois, chronométrée vs RTO.
 
@@ -64,7 +64,7 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 ## 3. Restitution
 
-Une page : conformités, findings par sévérité (nombres recalculables), tickets créés avec échéances, **comparaison chiffrée avec le trimestre précédent** (contrôles passés de non conforme → conforme, écarts nouveaux, écarts récurrents). Présentée au comité sécurité trimestriel (`06-securite-developpeur.md` §6). Les leçons récurrentes remontent en amendement du corpus.
+Une page : conformités, findings par sévérité (nombres recalculables), tickets créés avec échéances, **comparaison chiffrée avec l'auto-audit précédent** (trimestre précédent en C2+, semestre précédent en C1) (contrôles passés de non conforme → conforme, écarts nouveaux, écarts récurrents). Présentée au comité sécurité suivant (`06-securite-developpeur.md` §6). Les leçons récurrentes remontent en amendement du corpus.
 
 ## 4. Dashboard de remédiation (tenu entre deux audits)
 

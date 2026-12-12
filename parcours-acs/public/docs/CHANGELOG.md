@@ -8,6 +8,8 @@
 >
 > **Entrée en vigueur** : immédiate pour tout nouveau projet. Projets existants : classification et mise à jour de la matrice d'adoption à la **prochaine porte** (`GUIDE-MIGRATION-V2.md`).
 >
+> **Décision** : `docs/adr/ADR-001-standard-v2-proportionnalite.md` — trace de chaque exigence [MUST] rendue non applicable à un niveau et de la mesure qui la remplace.
+>
 > **Preuve attendue** : `/docs/classification.md` approuvé (`ACS-PRJ-001`) et matrice d'adoption au format v2.0 (colonne Niveaux, statuts `non applicable (niveau)` / `non applicable (profil)` / `écart léger`).
 
 ### Added
@@ -38,6 +40,7 @@
 - **Écart léger** (`17` §3) : cinq éléments obligatoires (évaluation du risque, mesure compensatoire, propriétaire, échéance, approbation proportionnée) et exclusions (autorisation, secrets, isolation, audit, invariants).
 - **acs-dev-guard** : en l'absence de classification, analyse provisoire sans verdict global de conformité ; eval `classification-manquante`.
 - **Panneau de déploiement** (`07` §5) : ADR démontrant configuration versionnée, contrôles CI bloquants, maîtrise des secrets, traçabilité et reconstruction ; **C3** : Kubernetes HA comme architecture de référence, alternative admise par ADR, « trois nœuds » précisé (plan de contrôle, domaines de panne, stockage, entrée).
+- **Revue CodeRabbit** : seuils C1 alignés (restauration < 120 jours, comparaison avec l'auto-audit précédent, revue de service trimestrielle, game day semestriel réservé au C3), jalon de charge gradué dans `05`, policy-as-code [MUST] en C1, question de quiz précisée par profil, indices d'objectifs du parcours préservés, lexique ASVS aligné, ADR-001 du corpus.
 - **Propagation** : DoD de `02` et entrée en MCO de `13` alignées ; seuil de `ACS-ARC-005` gradué ; dérogations de `04` renvoyées aux deux circuits ; invariant des secrets précisé (fichier chiffré SOPS admis, clé jamais versionnée) ; onboarding `01` aligné.
 
 ### Security

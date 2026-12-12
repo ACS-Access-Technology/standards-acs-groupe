@@ -7,7 +7,7 @@
 |---|---|
 | **ADR** | Architecture Decision Record : une note de 10 lignes qui garde la trace d'une décision technique — le contexte, le choix, ce qu'on a écarté et pourquoi. |
 | **Analyse statique** | Un outil qui lit ton code sans l'exécuter et signale les erreurs probables (types, null, code mort) — comme un correcteur orthographique du code. |
-| **ASVS** | Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS, le niveau 2 est le défaut. |
+| **ASVS** | Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1, L2 en C2 et pour toute donnée personnelle ou métier sensible, L2 avec L3 sur l'authentification et le paiement en C3. |
 | **Audit write-ahead** | La trace d'audit est écrite AVANT d'exécuter l'action : sur l'administration à partir de C2 ; en C3, si le journal est indisponible, l'action est refusée. |
 | **BOLA / IDOR** | Accéder aux données de quelqu'un d'autre en changeant un identifiant dans l'URL ou l'API — la faille n° 1 des API, testée systématiquement chez nous. |
 | **Budget d'erreur (error budget)** | La marge d'indisponibilité qu'on s'autorise sur un SLO ; quand elle est consommée, on gèle les nouveautés et on répare la fiabilité. |
