@@ -76,7 +76,7 @@ Règles :
 
 | Niveau | Cible d'hébergement | Point d'entrée |
 |---|---|---|
-| **C1** | Hôte unique (VPS ou VM) ; conteneurs orchestrés par **Docker Compose** ; un réseau Docker interne par plateforme ; provisionnement et déploiement par Ansible depuis le job de déploiement du pipeline. Plusieurs plateformes C1 peuvent partager l'hôte de production (`00-classification-plateformes.md` §6) ; la CI s'exécute ailleurs (§1 bis). | Reverse proxy NGINX unique (TLS 1.3, en-têtes de sécurité, limitation de débit), certificats automatisés (ACME) |
+| **C1** | Hôte unique (VPS ou VM) ; conteneurs orchestrés par **Docker Compose** ; un réseau Docker interne par plateforme ; provisionnement et déploiement par Ansible depuis le job de déploiement du pipeline. Plusieurs plateformes C1 peuvent partager l'hôte de production (`00-classification-plateformes.md` §6) ; la CI s'exécute par défaut ailleurs, sauf exception C1 approuvée par ADR (§1 bis). | Reverse proxy NGINX unique (TLS 1.3, en-têtes de sécurité, limitation de débit), certificats automatisés (ACME) |
 | **C2** | Production et pré-production sur des hôtes ou comptes distincts ; conteneurs (Docker Compose ou Kubernetes [MAY]) | Idem C1 ; pare-feu applicatif (WAF) [SHOULD] |
 | **C3** | Architecture de référence : **Kubernetes en haute disponibilité**, durci CIS ; politiques de pods restrictives ; admission des seules images signées (§1 bis) ; pooling de connexions dimensionné avant tout changement d'auto-scaling. Une alternative est admise par ADR si elle démontre les mêmes objectifs (voir ci-dessous) | Contrôleur d'entrée maintenu ou Gateway API (`09-toolchain.md` §4) ; WAF |
 

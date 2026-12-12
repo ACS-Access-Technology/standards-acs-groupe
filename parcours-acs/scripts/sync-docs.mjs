@@ -23,12 +23,15 @@ const ANNEXES = [
   'README.md', 'CHANGELOG.md', 'LEXIQUE.md', 'MATRICE-ADOPTION.md', 'GUIDE-MIGRATION-V2.md',
   'PROPOSITIONS-ENRICHISSEMENT-AUDIT-INTERNATIONAL.md',
 ]
-const PUBLIES = [...CORPUS, ...ANNEXES]
+// Décisions sur le standard lui-même, publiées pour que le changelog reste vérifiable depuis le site.
+const DECISIONS = ['docs/adr/ADR-001-standard-v2-proportionnalite.md']
+const PUBLIES = [...CORPUS, ...ANNEXES, ...DECISIONS.map(d => d.split('/').pop())]
 
 mkdirSync(cible, { recursive: true })
 let copies = 0
-for (const f of PUBLIES) {
-  const source = join(racine, f)
+for (const chemin of [...CORPUS, ...ANNEXES, ...DECISIONS]) {
+  const f = chemin.split('/').pop()
+  const source = join(racine, chemin)
   if (!existsSync(source)) {
     console.error(`❌ document publié introuvable : ${f}`)
     process.exit(1)

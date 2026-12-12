@@ -49,7 +49,7 @@ Une violation d'interdiction absolue est un incident de sécurité, pas une erre
 
 ## Sources de vérité (à intérioriser dès le premier jour)
 
-- Le **dossier d'architecture technique** : toute dérogation exige une ADR approuvée, versionnée dans `/docs/adr/`.
+- Le **dossier d'architecture technique** : toute dérogation suit l'un des deux circuits de `17-registre-risques-derogations.md` §3 — l'écart léger, dans ses conditions strictes, ou une ADR approuvée, versionnée dans `/docs/adr/`.
 - Le **contrat OpenAPI** et les **schémas d'événements** : la source de vérité des interfaces. Le code s'y conforme, jamais l'inverse.
 - Les **consignes spécifiques du client** (mémoire projet, exclusions, vocabulaire imposé) : elles s'appliquent à tout livrable, y compris les messages de commit et la documentation.
 

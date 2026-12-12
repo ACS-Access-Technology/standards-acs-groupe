@@ -10,7 +10,7 @@
 
 **Colonne Niveaux** : niveaux auxquels le contrôle s'applique (`Tous`, `C2+`, `C3`) ; une mention entre parenthèses signale un seuil gradué par niveau (`00-classification-plateformes.md` §5).
 
-**Règle de passage de porte** : tout [MUST] applicable au niveau et au profil, en `non conforme` ou `partiel` sans dérogation ADR approuvée ni écart léger en cours de validité = critère de non-passage. Un écart sur un **invariant** ou sur une exclusion de l'écart léger (autorisation, secrets, isolation, audit) ne passe la porte qu'avec une **dérogation ADR approuvée**.
+**Règle de passage de porte** : tout [MUST] applicable au niveau et au profil, en `non conforme` ou `partiel` sans dérogation ADR approuvée ni écart léger en cours de validité = critère de non-passage. Un écart sur un **invariant** ou sur une exclusion de l'écart léger (autorisation, secrets, isolation, audit) ne passe la porte qu'avec une **dérogation ADR approuvée**. De même, quand un **reclassement vers le haut est constaté à la porte en cours**, chaque contrôle du nouveau niveau non tenu exige une dérogation ADR approuvée ; l'écart léger n'est pas admis (`00-classification-plateformes.md` §3).
 
 ## Projet
 
@@ -55,7 +55,7 @@
 | ACS-TST-001 | Suite sécurité bloquante (IDOR, RBAC, CSP, MFA) | Tous | | | | | |
 | ACS-TST-002 | Couverture ≥ objectif + quality-gate | Tous | | | | | |
 | ACS-TST-003 | Flaky réparé/supprimé ≤ 7 jours | Tous | | | | | |
-| ACS-TST-004 | Jalon de charge bloquant avant prod | C2+ | | | | | |
+| ACS-TST-004 | Jalon de charge bloquant avant prod | C2+ ; tout niveau si module critique | | | | | |
 
 ## Sécurité et supply chain
 

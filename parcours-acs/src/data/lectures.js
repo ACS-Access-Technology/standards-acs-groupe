@@ -24,12 +24,12 @@ export const lectures = {
   },
   classification: {
     junior: {
-      simple: "Toutes les plateformes ne courent pas les mêmes risques. Avant de coder, on classe la plateforme : C1 pour un outil interne, C2 pour une plateforme livrée à un client ou ouverte au public, C3 pour un système critique ou de l'État. Ce niveau, avec le profil (web, API, mobile, site…), dit quelles règles du corpus s'appliquent.",
+      simple: "Toutes les plateformes ne courent pas les mêmes risques. Avant de coder, on classe la plateforme : C1 pour un outil interne, C2 pour une plateforme livrée à un client ou ouverte à des utilisateurs avec un compte (un simple site vitrine public, sans compte ni paiement, reste C1), C3 pour un système critique ou de l'État. Ce niveau, avec le profil (web, API, mobile, site…), dit quelles règles du corpus s'appliquent.",
       analogie: "C'est le permis de conduire : la même route, mais on n'exige pas le même permis pour une voiture, un camion et un bus de passagers.",
       exemple: "Un outil interne de gestion de parc est C1. S'il traite un jour des données de santé, il devient C3, même avec trois utilisateurs : le critère le plus exigeant l'emporte.",
     },
     intermediaire: {
-      resume: "Grille à cinq critères et règle du maximum, données personnelles ordinaires admises en C1, toute donnée sensible en C3, profils P-WEB à P-SIG qui retirent ou activent des contrôles, matrice d'applicabilité par niveau, équipe minimale, reclassement à chaque porte, nouvel usage désactivé jusqu'à ses contrôles.",
+      resume: "Grille à cinq critères et règle du maximum, données personnelles ordinaires admises en C1, site public sans compte ni paiement admis en C1, toute donnée sensible en C3, profils P-WEB à P-SIG qui retirent ou activent des contrôles, matrice d'applicabilité par niveau, équipe minimale, reclassement à chaque porte, nouvel usage désactivé jusqu'à ses contrôles.",
       piege: "Croire qu'une règle hors niveau est une dérogation : elle est « non applicable », sans ADR. À l'inverse, classer en dessous de la grille est une dérogation, qui exige une ADR de la direction technique.",
     },
     senior: { regle: "Classement à J0 dans /docs/classification.md (ACS-PRJ-001), règle du maximum, revalidé à chaque porte ; reclassement constaté à une porte applicable à cette porte ; marquage [C2+]/[C3] limité à la clause qu'il suit ; la matrice du doc 00 §5 prévaut." },
@@ -137,10 +137,10 @@ export const lectures = {
       exemple: "Tu veux ajouter un package trouvé sur un forum ? Justification, santé du projet, licence, scan, puis 7 jours de quarantaine. Pas d'exception.",
     },
     intermediaire: {
-      resume: "Revue bloquante sur zones sensibles avec grille explicite, threat model STRIDE versionné avant développement, ASVS L2 par défaut, veille CVE quotidienne scorée (CVSS + EPSS + exposition SBOM), SLA 72 h/7 j/30 j, security champions.",
+      resume: "Revue bloquante sur zones sensibles avec grille explicite, threat model STRIDE versionné avant développement, ASVS par niveau (L1 en C1 avec l'exception C1, L2 en C2, L2 et L3 sur l'authentification, le paiement et les secrets en C3), veille CVE quotidienne scorée (CVSS + EPSS + exposition SBOM), SLA 72 h/7 j/30 j, security champions.",
       piege: "Valider le type MIME déclaré par le client — c'est la signature de contenu qui fait foi, jamais ce que déclare le navigateur.",
     },
-    senior: { regle: "ASVS L2 défaut (L3 auth/paiement), revue sécurité bloquante ≤ 24 h ouvrées, SLA 72 h/7 j/30 j, exposition CVE < 1 h via SBOM, threat models dans /docs/threat-models/ liés aux PR." },
+    senior: { regle: "ASVS L1 en C1 (+ L2 Authorization et Data Protection si données personnelles ordinaires), L2 en C2, L2 + L3 auth/paiement/secrets en C3, revue sécurité bloquante ≤ 24 h ouvrées, SLA 72 h/7 j/30 j, exposition CVE < 1 h via SBOM, threat models dans /docs/threat-models/ liés aux PR." },
   },
   donnees: {
     junior: {

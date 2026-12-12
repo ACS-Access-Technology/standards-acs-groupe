@@ -49,7 +49,7 @@
 
 ## 7. Défense en profondeur
 
-**Tous niveaux** : bordure et application (1 et 2 ci-dessous). **Niveau base (3)** : obligatoire **[C3]** et pour toute plateforme multi-tenant quel que soit son niveau (§14) ; [SHOULD] pour les autres plateformes C2 ; non applicable aux profils P-FRONT, P-MOB et P-SITE.
+**Tous niveaux** : bordure et application (1 et 2 ci-dessous). **Niveau base (3)** : obligatoire **[C3]** pour toute plateforme qui possède sa propre base de données (profil P-SITE compris), et pour toute plateforme multi-tenant quel que soit son niveau ou son profil (§14) ; [SHOULD] pour les autres plateformes C2 ; non applicable aux profils P-FRONT et P-MOB (portée par l'API consommée) et aux sites C1 et C2 mono-tenant.
 
 1. **Bordure** (reverse proxy) : TLS, en-têtes de sécurité, CSP à nonce par requête, limitation de débit, analyse antivirale des uploads avant stockage.
 2. **Application** : policies deny-by-default, middlewares de rôle/MFA/module.

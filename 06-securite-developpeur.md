@@ -69,7 +69,7 @@ Toujours : lockfiles commités ; scripts post-installation **désactivés par d�
 |---|---|
 | Quotidien | Triage CVE ; revue des alertes SIEM (intrusion, intégrité, comportements rançongiciel) |
 | Hebdomadaire | Revue des échecs d'authentification et accès hors horaires ; état des quarantaines ; revue des appels d'agents IA |
-| Mensuel | Vérification d'intégrité de la piste d'audit (chaînage) ; scan complet ; revue des exceptions/dérogations actives ; **test de restauration réel** |
+| Mensuel | Vérification d'intégrité de la piste d'audit (chaînage) ; scan complet ; revue des exceptions/dérogations actives ; **test de restauration réel** à la cadence du niveau (intervalle maximal 30 jours en C2+, 120 jours en C1 — `08-exploitation-observabilite.md` §4) |
 | Trimestriel | Revue des accès (tous rôles, comptes de service et jetons API inclus) — tout accès non justifié est révoqué ; comité sécurité |
 | Annuel | Pentest externe ; exercice rançongiciel + compromission d'un terminal/compte ; revue du modèle de menace ; DPIA mise à jour si données personnelles |
 

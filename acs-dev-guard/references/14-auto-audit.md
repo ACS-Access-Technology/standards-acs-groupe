@@ -8,8 +8,8 @@
 - Chaque écart devient un **ticket avec sévérité et échéance** (grille : critique < 72 h · élevé ≤ 30 j · moyen ≤ 90 j · faible backlog).
 - Le constat est écrit même quand tout est conforme (« rien à signaler » daté vaut preuve de contrôle).
 - Les findings critiques sont signalés **immédiatement**, sans attendre la fin de l'audit.
-- **Revue croisée par pair** : l'auditeur d'un domaine n'est jamais celui qui l'a construit ce trimestre (un dev audite l'exploitation, un DevOps audite le code…) — l'auto-validation complaisante est le mode d'échec n° 1 de l'auto-audit.
-- **Échantillonnage** : quand un contrôle porte sur une population (routes, comptes, actions d'audit), tirer un échantillon d'au moins 10 éléments ou 10 % (le plus grand des deux), en incluant systématiquement les éléments créés au trimestre. La méthode de tirage est notée dans la restitution.
+- **Revue croisée par pair** : l'auditeur d'un domaine n'est jamais celui qui l'a construit depuis l'audit précédent (un dev audite l'exploitation, un DevOps audite le code…) — l'auto-validation complaisante est le mode d'échec n° 1 de l'auto-audit.
+- **Échantillonnage** : quand un contrôle porte sur une population (routes, comptes, actions d'audit), tirer un échantillon d'au moins 10 éléments ou 10 % (le plus grand des deux), en incluant systématiquement les éléments créés depuis l'audit précédent. La méthode de tirage est notée dans la restitution.
 - **Scoring** : chaque contrôle reçoit un statut `conforme` / `partiel` / `non conforme` / `non applicable`, aligné sur les IDs de `16-cartographie-controles-internationaux.md`.
 
 ## 1 bis. Evidence log (obligatoire)
@@ -39,7 +39,7 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 ### Journalisation et audit trail
 
-- [ ] Échantillon d'actions sensibles rejouées : chacune a produit son entrée d'audit (qui/quoi/quand/IP) — l'échantillon couvre chaque module livré au trimestre.
+- [ ] Échantillon d'actions sensibles rejouées : chacune a produit son entrée d'audit (qui/quoi/quand/IP) — l'échantillon couvre chaque module livré depuis l'audit précédent.
 - [ ] Intégrité de la piste vérifiée (chaînage) ; copie WORM présente.
 - [ ] Reconstitution test : « qui a fait quoi » sur un incident simulé, reconstitué en < 30 minutes.
 
@@ -53,11 +53,11 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 - [ ] SBOM du dernier build présent ; question-test « sommes-nous exposés à <CVE récente> ? » répondue en < 1 heure.
 - [ ] Aucune dépendance en vulnérabilité critique/haute non traitée ; quarantaines à jour.
-- [ ] Dérive IaC nulle (aucune modification manuelle en production sur le trimestre).
+- [ ] Dérive IaC nulle (aucune modification manuelle en production depuis l'audit précédent).
 
 ### Qualité et dette
 
-- [ ] Couverture conforme à l'objectif contractuel ; quality-gate non contourné sur le trimestre.
+- [ ] Couverture conforme à l'objectif contractuel ; quality-gate non contourné depuis l'audit précédent.
 - [ ] Tests d'architecture verts ; liste des suppressions d'avertissements revue (chacune justifiée).
 - [ ] Feature flags : aucun flag au-delà de sa date de retrait.
 - [ ] Inventaire EOL : aucun composant à < 6 mois de fin de support sans plan.
@@ -73,4 +73,4 @@ Suivi permanent des écarts ouverts, revu au comité sécurité :
 | Écart (ID contrôle) | Sévérité | Âge (jours) | Propriétaire | Échéance | Statut |
 |---|---|---|---|---|---|
 
-Règles : un écart critique > 72 h ou élevé > 30 j passe automatiquement au registre des risques (`17-registre-risques-derogations.md`) avec signalement au responsable technique ; un écart qui réapparaît deux trimestres de suite déclenche une analyse de cause racine (le contrôle, l'outillage ou la règle elle-même est en cause).
+Règles : un écart critique > 72 h ou élevé > 30 j passe automatiquement au registre des risques (`17-registre-risques-derogations.md`) avec signalement au responsable technique ; un écart qui réapparaît à deux auto-audits consécutifs (deux trimestres en C2+, deux semestres en C1) déclenche une analyse de cause racine (le contrôle, l'outillage ou la règle elle-même est en cause).

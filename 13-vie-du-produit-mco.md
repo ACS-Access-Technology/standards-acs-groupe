@@ -64,7 +64,7 @@ Cartographie source→cible ; règles de transformation écrites et testées ; *
 ## 11. Plan de capacité et revue mensuelle de service
 
 - Chaque plateforme a un **plan de capacité écrit** : ressources actuelles (stockage, calcul, connexions, files), tendance de croissance mesurée, seuils d'alerte, et date estimée d'atteinte des limites — la saturation se planifie sur des courbes, elle ne se découvre pas en incident.
-- Une **revue de service** — **mensuelle [C2+]**, **trimestrielle [C1]** — examine : SLA/SLO tenus vs cibles, incidents et demandes du mois, capacité et tendance, dérogations et dettes en cours, coûts (jointe à la revue SRE/FinOps de même cadence, `08-exploitation-observabilite.md` §13) ; décisions consignées avec propriétaire et date.
+- Une **revue de service** — **mensuelle [C2+]**, **trimestrielle [C1]** — examine : SLA/SLO tenus vs cibles, incidents et demandes depuis la revue précédente, capacité et tendance, dérogations et dettes en cours, coûts (jointe à la revue SRE/FinOps de même cadence, `08-exploitation-observabilite.md` §13) ; décisions consignées avec propriétaire et date.
 - Le rapport de service mensuel au client (§6) est une **sortie** de cette revue, pas un document rédigé à part : mêmes chiffres, même source de supervision.
 
 ## 12. Communication incident au client

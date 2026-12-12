@@ -18,10 +18,10 @@
    - dérogation temporaire de moins de 30 jours sur un [MUST] : peut être convertie en écart léger, **sauf** si elle porte sur un invariant ou sur une exclusion de l'écart léger (autorisation, secrets, isolation, audit) — elle reste alors une dérogation ADR ;
    - toute autre dérogation : inchangée.
 5. **Contrôler les nouvelles exigences applicables à tous** :
-   - jobs de construction et de test **hors de l'hôte de production** (runner managé ou hôte de CI dédié), sans accès au socket Docker, aux volumes, aux identifiants ni au réseau d'administration de la production ; déploiement en job distinct, seul destinataire des secrets de production ; runners auto-hébergés éphémères et limités aux dépôts privés (`07-cicd-supply-chain.md` §1 bis) ;
+   - jobs de construction et de test **hors de l'hôte de production** (runner managé ou hôte de CI dédié) — ou, en C1 seulement, maintenus sur l'hôte de production par une ADR approuvée démontrant l'isolation (`07-cicd-supply-chain.md` §1 bis) — sans accès au socket Docker, aux volumes, aux identifiants ni au réseau d'administration de la production ; déploiement en job distinct, seul destinataire des secrets de production ; runners auto-hébergés éphémères et limités aux dépôts privés (`07-cicd-supply-chain.md` §1 bis) ;
    - secrets hors du code (invariant), y compris pour les plateformes C1 ;
-   - copie des sauvegardes hors de l'hôte de production ;
-   - NGINX en branche stable maintenue, au dernier niveau de correctifs, version exacte, source, date de vérification et empreinte consignées dans `/docs/toolchain.md` (`09-toolchain.md` §4) ; aucun contrôleur ingress-nginx communautaire ;
+   - copie des sauvegardes hors de l'hôte de production, et alerte sur tout échec de sauvegarde planifiée (`08` §4) ;
+   - pour les projets dont la bordure est NGINX (une implémentation de Gateway API est admise en C3, `07` §5) : NGINX en branche stable maintenue, au dernier niveau de correctifs, version exacte, source, date de vérification et empreinte consignées dans `/docs/toolchain.md` (`09-toolchain.md` §4) ; aucun contrôleur ingress-nginx communautaire ;
    - pour une plateforme C3 : contrôleur d'admission en place, haute disponibilité conforme à `07` §5 ;
    - écarts légers en cours requalifiés selon les cinq éléments obligatoires et les exclusions (`17-registre-risques-derogations.md` §3).
 6. **Mettre à jour le dépôt** : remplacer `/docs/matrice-adoption.md` par la version reportée à l'étape 3, ajouter `/docs/classification.md`, mettre à jour la copie locale du skill `acs-dev-guard` (il lit désormais le niveau du projet).

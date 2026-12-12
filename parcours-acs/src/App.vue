@@ -119,14 +119,22 @@ function fusionner(distante) {
     const fusionne = { ...base }
     const autreEstServeur = autre?.scoreSource === 'server'
     const baseEstServeur = fusionne?.scoreSource === 'server'
-    const autreGagne = autreEstServeur && !baseEstServeur
-      ? true
-      : (autreEstServeur === baseEstServeur && (autre?.quizScore ?? -1) > (fusionne.quizScore ?? -1))
+    // Revalidation sur une version plus récente du corpus : quand les deux scores portent sur
+    // des versions différentes, la tentative la plus récente l'emporte, avec sa provenance
+    // d'origine (un score client reste « client » et sera revalidé par le hook serveur à
+    // l'envoi de la file) — sinon l'ancien score serveur effacerait la revalidation.
+    const versionsDifferentes = !!(autre?.versionCorpus && fusionne?.versionCorpus && autre.versionCorpus !== fusionne.versionCorpus)
+    const autreGagne = versionsDifferentes
+      ? new Date(autre?.quizDate || 0).getTime() > new Date(fusionne?.quizDate || 0).getTime()
+      : autreEstServeur && !baseEstServeur
+        ? true
+        : (autreEstServeur === baseEstServeur && (autre?.quizScore ?? -1) > (fusionne.quizScore ?? -1))
     if (autreGagne) {
       fusionne.quizScore = autre.quizScore
       fusionne.quizDate = autre.quizDate
       fusionne.versionCorpus = autre.versionCorpus
       fusionne.scoreSource = autre.scoreSource
+      if (autre.reponses) fusionne.reponses = autre.reponses
     }
     locale[module] = fusionne
   }

@@ -8,7 +8,7 @@
 >
 > **Entrée en vigueur** : immédiate pour tout nouveau projet. Projets existants : classification et mise à jour de la matrice d'adoption à la **prochaine porte** (`GUIDE-MIGRATION-V2.md`).
 >
-> **Décision** : `docs/adr/ADR-001-standard-v2-proportionnalite.md` — trace de chaque exigence [MUST] rendue non applicable à un niveau et de la mesure qui la remplace.
+> **Décision** : `docs/adr/ADR-001-standard-v2-proportionnalite.md` (publiée aussi sur le site du parcours) — trace de chaque exigence [MUST] rendue non applicable à un niveau et de la mesure qui la remplace.
 >
 > **Preuve attendue** : `/docs/classification.md` approuvé (`ACS-PRJ-001`) et matrice d'adoption au format v2.0 (colonne Niveaux, statuts `non applicable (niveau)` / `non applicable (profil)` / `écart léger`).
 
@@ -46,6 +46,7 @@
 - **Toolchain** (`09` §4) : versions vérifiées le 12 décembre 2026 contre les sources officielles, avec état du support — PHP 8.4 (8.3 admis jusqu'au 31/12/2027), Laravel 13 (Laravel 12 en fin de sécurité le 24/02/2027), Livewire 4, PostgreSQL 16.16 (support jusqu'au 09/11/2028), **Valkey 9 en remplacement de Redis 7.2** (fin de vie annoncée au 28/02/2026), NGINX 1.30.9 ; lignes non revérifiées marquées comme telles.
 - **Parcours** : module **« Niveaux et profils »** (document 00) avec quatre objectifs et quatre questions de quiz ; le parcours compte 20 modules, l'attestation exige désormais ce module (progressions existantes conservées) ; publication par **liste explicite** des documents (`sync-docs.mjs`), copies non publiées retirées du site (fichier de consignes d'assistant, revue de complétude, directives d'implémentation).
 - **Édition Word** : `Standards-Developpement-ACS-Groupe.docx` régénérée en v2.0.0 par `scripts/gen-docx.py` (24 documents, contrôle documentaire avec version, empreinte des sources et visa d'approbation à apposer) ; le générateur est désormais versionné dans le dépôt.
+- **Relecture CodeRabbit (troisième passe)** : reclassement constaté à une porte appliqué à cette porte dans `12` et la matrice (dérogation ADR par écart) ; niveau base exigé en C3 pour tout profil avec base de données, et pour tout multi-tenant y compris P-SITE ; jalon de charge pour module critique reporté dans `00`, `16` et la matrice ; exception CI C1 par ADR reprise partout ; calendrier de sécurité de `06` aligné sur l'intervalle de restauration ; RTO C2 précisé (heures ouvrées sauf SLA étendu, alors astreinte) ; alerte obligatoire sur tout échec de sauvegarde planifiée ; auto-audit C1 couvrant toute la période depuis l'audit précédent ; revue de service C1 sur toute la période ; acs-dev-guard vérifie l'approbation de la classification ; guide de migration (exception CI C1, Gateway API) ; ADR-001 publiée sur le site ; parcours : ASVS, sites publics, quiz d'audit par niveau, focus clavier de la fiche, score de la tentative échouée, revalidation conservée lors de la fusion au login.
 - **Fichier de consignes d'assistant (CLAUDE.md)** : retiré du dépôt et du site ; le site ne publie plus que la liste explicite des documents du standard.
 - **Propagation** : DoD de `02` et entrée en MCO de `13` alignées ; seuil de `ACS-ARC-005` gradué ; dérogations de `04` renvoyées aux deux circuits ; invariant des secrets précisé (fichier chiffré SOPS admis, clé jamais versionnée) ; onboarding `01` aligné.
 

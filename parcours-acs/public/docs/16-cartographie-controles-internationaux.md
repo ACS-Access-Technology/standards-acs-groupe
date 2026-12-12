@@ -67,7 +67,7 @@ Un contrôle s'applique à tous les niveaux. Un marquage **[C2+]** ou **[C3]** d
 | ACS-TST-001 | Suite sécurité (IDOR, RBAC, CSP, MFA) bloquante, arrêt au premier échec | 05 §3 | ASVS · SAMM V-ST | Log CI | QA | PR | 0 échec mergé |
 | ACS-TST-002 | Couverture ≥ objectif contractuel, quality-gate actif | 05 §4 | SAMM V | Rapport de couverture + config gate | QA | Release | ≥ 60 % en prod, 70 % à 6 mois (par défaut) |
 | ACS-TST-003 | Test E2E flaky réparé ou supprimé ≤ 7 jours | 05 §2 | — | Suivi des flaky (tickets datés) | QA | Hebdo | Âge max 7 jours |
-| ACS-TST-004 | [C2+] Jalon de charge bloquant sur la concurrence totale avant prod (tout niveau pour un module critique) | 05 §2, 12 J(n+2) | SRE | Rapport k6/équivalent annexé au PV | DevOps | Release majeure | Objectifs SLO tenus |
+| ACS-TST-004 | Jalon de charge bloquant sur la concurrence totale avant prod [C2+] ; à tout niveau pour un module critique | 05 §2, 12 J(n+2) | SRE | Rapport k6/équivalent annexé au PV | DevOps | Release majeure | Objectifs SLO tenus |
 
 ### Sécurité et supply chain
 

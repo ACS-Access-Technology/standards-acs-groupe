@@ -297,7 +297,7 @@ export const quiz = {
   ],
   audit: [
     {
-      q: "L'auto-audit du corpus se fait à quelle fréquence ?",
+      q: "Pour une plateforme de niveau C2 ou C3, l'auto-audit se fait à quelle fréquence ?",
       options: ["Annuelle uniquement", "Trimestrielle", "Une seule fois, à la mise en production", "Mensuelle sur tous les contrôles"],
       correct: 1,
     },

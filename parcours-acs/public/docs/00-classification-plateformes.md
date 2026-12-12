@@ -55,7 +55,7 @@ Le profil décrit **la nature technique** de la plateforme ; il active ou retire
 | **P-API** — API ou service backend | Service exposé à d'autres systèmes, sans interface utilisateur propre | Accessibilité de l'interface (02 §11) ; tests E2E d'interface | Contract-first, BOLA/BFLA, limitation de débit, idempotence (11) renforcés ; tests de contrat obligatoires |
 | **P-FRONT** — Client riche (SPA) | Interface servie statiquement, consommant des API | Couches serveur, migrations, outbox, RLS (portés par l'API consommée) | CSP stricte, aucun secret embarqué, gestion des jetons côté client, budget de performance |
 | **P-MOB** — Application mobile | Application iOS, Android ou multiplateforme | Couches serveur, migrations, outbox, RLS (portés par l'API consommée) | Aucun secret embarqué dans le binaire ; stockage local chiffré (trousseau du système) ; signature du binaire et chaîne de publication en magasin tracée ; épinglage de certificat [SHOULD · C2+] ; obfuscation [SHOULD · C3] |
-| **P-SITE** — Site vitrine, CMS ou site statique | Site de contenu sans logique métier propre | Tests d'architecture en couches, SLO formalisés, catalogue SLI ; outbox si le site ne publie aucun événement asynchrone ; isolation multi-tenant et RLS si le site n'est pas multi-tenant | En-têtes de sécurité, mises à jour du CMS et de ses extensions sous les délais de `06-securite-developpeur.md` §4, sauvegardes, formulaires protégés contre l'abus |
+| **P-SITE** — Site vitrine, CMS ou site statique | Site de contenu sans logique métier propre | Tests d'architecture en couches, SLO formalisés, catalogue SLI ; outbox si le site ne publie aucun événement asynchrone ; isolation multi-tenant et RLS si le site n'est pas multi-tenant et relève de C1 ou C2 (en C3, la défense en profondeur à trois niveaux s'applique) | En-têtes de sécurité, mises à jour du CMS et de ses extensions sous les délais de `06-securite-developpeur.md` §4, sauvegardes, formulaires protégés contre l'abus |
 | **P-DATA** — Plateforme de données ou d'IA | Entrepôt, chaîne de traitement, modèle ou service d'IA | Tests E2E d'interface si aucune interface | Lignage et classification (15) renforcés ; contrôles IA et agents (19) ; qualité et fraîcheur des données en SLI |
 | **P-SIG** — Plateforme cartographique | Système d'information géographique, tuiles, données géolocalisées | Aucun | Une donnée géolocalisée rattachée à une personne est une donnée personnelle (15) ; contrôle des volumes d'export ; cache de tuiles cloisonné selon les droits (04 §10) |
 
@@ -91,7 +91,7 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 | **ASVS** (06 §1) | L1, complété par les exigences de protection des données de l'exception C1 (06 §1) | L2 | L2, L3 pour l'authentification, le paiement et les secrets |
 | **MASVS** — profil P-MOB (06 §1) | MAS-L1 | MAS-L2 | MAS-L2 + MAS-R (résilience) |
 | **Threat model** (06 §2) | Un threat model léger au cadrage | Par fonctionnalité majeure | Par fonctionnalité majeure, revu par la sécurité |
-| **Test de charge** (05) | [SHOULD] avant production | Jalon bloquant avant production | Jalon bloquant avant chaque release majeure |
+| **Test de charge** (05) | [SHOULD] avant production ; jalon bloquant pour tout module critique (05 §13) | Jalon bloquant avant production | Jalon bloquant avant chaque release majeure |
 | **Supervision** (08 §1) | Sondes de disponibilité (Uptime Kuma) + suivi d'erreurs (Sentry), hors de l'hôte de production | C1 + traces et métriques OpenTelemetry (SigNoz) | C2 + SIEM (Wazuh) |
 | **SLO et budget d'erreur** (08 §2, §10) | Disponibilité mesurée, sans budget formel | SLO contractuel + budget d'erreur | SLO + budget d'erreur à conséquences graduées |
 | **Astreinte** (08 §7) | Aucune ; heures ouvrées | Si le SLA couvre les heures non ouvrées | Obligatoire, rotation d'au moins trois personnes |
@@ -113,7 +113,7 @@ Un niveau qu'on ne peut pas tenir ne protège personne : il produit des preuves 
 
 - Si l'équipe minimale n'est pas disponible, **le niveau n'est pas abaissé** : le manque est inscrit comme risque au registre (`17-registre-risques-derogations.md`) avec un plan daté, et le sponsor décide en connaissance de cause du démarrage.
 - Plusieurs plateformes C1 **peuvent partager un même hôte de production** si chacune dispose de ses conteneurs, de son réseau interne, de ses secrets et de sa base de données distincts. Une plateforme C2 ou C3 ne partage jamais son hôte de production avec une plateforme d'un niveau inférieur.
-- Les **jobs de construction et de test** ne s'exécutent pas sur l'hôte de production, quel que soit le niveau (`07-cicd-supply-chain.md` §1 bis) : l'ordre de grandeur C1 inclut donc un runner managé par la plateforme CI ou un petit hôte de CI distinct.
+- Les **jobs de construction et de test** ne s'exécutent pas, par défaut, sur l'hôte de production, quel que soit le niveau (`07-cicd-supply-chain.md` §1 bis ; en C1 seulement, exception par ADR avec isolation démontrée) : l'ordre de grandeur C1 inclut donc un runner managé par la plateforme CI ou un petit hôte de CI distinct.
 
 ## 7. Contrôle associé
 

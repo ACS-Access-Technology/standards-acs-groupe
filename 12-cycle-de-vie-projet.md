@@ -22,7 +22,7 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 - Pas de développement sans dossier technique validé (J2). Si on te demande de coder avant, signale le risque en une phrase, puis trace la décision.
 - **On ne franchit pas une porte avec des critères non tenus** — on documente l'écart et le sponsor décide en connaissance de cause (dérogation écrite avec plan de résorption), ou on ne passe pas.
 - Le périmètre validé d'une porte franchie est **gelé** : un changement qui rouvre une porte franchie repasse par elle.
-- **Le niveau de criticité est revalidé à chaque porte** (`00-classification-plateformes.md` §3) : un reclassement vers le haut s'applique à la porte suivante, avec un plan de mise en conformité daté.
+- **Le niveau de criticité est revalidé à chaque porte** (`00-classification-plateformes.md` §3) : un reclassement vers le haut **constaté à une porte** s'applique à cette porte même — elle n'est franchie que si ses critères sont tenus au nouveau niveau, ou si chaque écart fait l'objet d'une dérogation ADR approuvée ; un reclassement **survenu entre deux portes** s'applique à la porte suivante, avec un plan de mise en conformité daté ; une fonctionnalité qui élève le niveau reste désactivée en production jusqu'à ses contrôles.
 
 ## 2. Definition of Ready d'un ticket (avant de coder)
 
