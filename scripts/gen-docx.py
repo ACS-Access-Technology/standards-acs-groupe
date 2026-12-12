@@ -19,10 +19,12 @@ SOURCES = (['README.md'] + sorted(p.name for p in RACINE.glob('[0-1][0-9]-*.md')
 SAUT = '\n\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
 
 def version_courante():
-    m = re.search(r'^##\s*v([\d.]+)\s*—\s*(.+)$', (RACINE / 'CHANGELOG.md').read_text(encoding='utf-8'), re.M)
-    if not m:
-        sys.exit('Version introuvable dans CHANGELOG.md')
-    return m.group(1), m.group(2).strip()
+    # Première ligne « ## vX.Y.Z — date » du changelog, découpée sans expression régulière.
+    for ligne in (RACINE / 'CHANGELOG.md').read_text(encoding='utf-8').splitlines():
+        if ligne.startswith('## v') and ' — ' in ligne:
+            version, _, date_version = ligne[4:].partition(' — ')
+            return version.strip(), date_version.strip()
+    sys.exit('Version introuvable dans CHANGELOG.md')
 
 def mettre_a_jour_champs_a_l_ouverture():
     """Demande à Word de calculer le sommaire à l'ouverture (w:updateFields) et corrige
