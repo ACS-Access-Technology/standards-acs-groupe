@@ -37,7 +37,7 @@
 | DAST | OWASP ZAP |
 | Secrets | OpenBao / Vault |
 | Reverse proxy / bordure | NGINX (branche stable maintenue) ; contrôleur d'entrée NGINX maintenu par F5 ou implémentation de Gateway API sous Kubernetes |
-| Orchestration | Docker Compose [C1, C2] ; Kubernetes, distribution K3s admise [C3] |
+| Orchestration | Docker Compose [C1, C2] ; Kubernetes en haute disponibilité, architecture de référence [C3] (`07-cicd-supply-chain.md` §5) |
 | Provisionnement IaC | Ansible, OpenTofu |
 | SIEM | Wazuh [C3] |
 | Observabilité | OpenTelemetry (standard quelle que soit la stack), SigNoz |
@@ -62,19 +62,20 @@ L'exigence est **l'isolation vérifiable au niveau du moteur** : RLS PostgreSQL,
 | RBAC / MFA / audit | spatie/laravel-permission / pragmarx/google2fa / owen-it/laravel-auditing | 8.0.0 / 9.0.0 / 14.0.4 |
 | Exports | PhpWord / maatwebsite-excel / dompdf | — |
 | Antivirus uploads | ClamAV (définitions quotidiennes) | — |
-| Bordure | NGINX (TLS 1.3, CSP à nonce, HSTS) | 1.30.6 (branche stable 1.30) |
+| Bordure | NGINX (TLS 1.3, CSP à nonce, HSTS) | Branche stable maintenue, au dernier niveau de correctifs de sécurité (règle ci-dessous) — au 12 décembre 2026 : 1.30.9 |
 | Supervision | Uptime Kuma + Sentry [tous niveaux] ; + SigNoz [C2+] ; + Wazuh [C3] | — |
 | Supply chain | composer audit + npm audit, Trivy, Syft, cosign | — |
 | Secrets | SOPS + age ou secrets de la plateforme CI [C1] ; OpenBao [C2+] | — |
 | Charge | k6 (usage interne — AGPL sans incidence) | — |
-| Orchestration | Docker Compose sur hôte unique [C1] ; production et pré-production séparées [C2] ; Kubernetes 3 nœuds HA, durci CIS, PgBouncer [C3] | — |
+| Orchestration | Docker Compose sur hôte unique [C1] ; production et pré-production séparées [C2] ; Kubernetes en haute disponibilité (référence), durci CIS, PgBouncer [C3] | — |
 
-### Revue des versions minimales
+### Règle de version minimale de sécurité
 
-- La colonne « Version minimale de sécurité » est **revue chaque trimestre** et à chaque bulletin de sécurité majeur d'une brique listée ; chaque revue est datée dans `CHANGELOG.md`. Revue de **décembre 2026** : version de NGINX mise à jour ; les autres versions minimales du tableau sont à confirmer à la prochaine revue trimestrielle.
+- Une brique exposée ou structurante utilise une **branche maintenue par son éditeur**, au **niveau de correctifs validé contre les avis de sécurité applicables** à sa configuration (modules activés, fonctionnalités exposées). Un numéro de version figé dans ce tableau est un point de repère daté, jamais une garantie : il est dépassé dès le correctif suivant.
+- Chaque projet consigne dans son `/docs/toolchain.md`, pour chaque brique exposée : la **version exacte déployée**, sa **source** (dépôt officiel, registre d'images), la **date de vérification** contre les avis de sécurité et, pour une image de conteneur, son **empreinte** (digest).
+- **Revue trimestrielle** de ce tableau, et **revue intermédiaire** à chaque avis de sécurité affectant une brique listée, dans les délais de `06-securite-developpeur.md` §4 ; chaque revue est datée dans `CHANGELOG.md`. Revue de **décembre 2026** : NGINX vérifié (1.30.9, 9 décembre 2026) ; les autres versions du tableau sont à confirmer à la prochaine revue.
 - Une version minimale ne désigne jamais une branche dont l'éditeur a cessé la maintenance : la branche 1.25 de NGINX, citée jusqu'à la v1.2.1, n'est plus maintenue.
 - Le contrôleur **ingress-nginx** (contrôleur communautaire Kubernetes) : projet retiré par Kubernetes en mars 2026, plus aucun correctif de sécurité — proscrit ; utiliser le contrôleur NGINX maintenu par F5 ou une implémentation de Gateway API.
-
 
 ## 5. Licences — vigilances connues
 

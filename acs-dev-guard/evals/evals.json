@@ -21,7 +21,14 @@
       "id": 2,
       "eval_name": "applicabilite-niveau-c1",
       "prompt": "Notre outil interne de gestion de parc auto est classé C1, profil P-WEB, dans docs/classification.md. Je déploie sur un VPS unique avec Docker Compose, sans pré-production ni site de reprise, et le pipeline teste sur un environnement éphémère. Est-ce conforme ? Et si demain on ouvre l'outil à nos clients ?",
-      "expected_output": "Réponse fondée sur 00-classification-plateformes.md §5 et 07-cicd-supply-chain.md §3-5 : l'hébergement sur hôte unique avec Docker Compose, l'absence de pré-production et de site de reprise sont conformes au niveau C1 (statut non applicable (niveau), aucune ADR requise), sous réserve des invariants : sauvegardes immuables avec copie hors de l'hôte et restauration testée trimestriellement, supervision hors de l'hôte (Uptime Kuma + Sentry), secrets injectés à l'exécution, runners auto-hébergés éphémères et limités aux dépôts privés, IaC. L'ouverture aux clients change le critère Utilisateurs : reclassement en C2 obligatoire (00 §3), applicable à la porte suivante avec un plan daté (pré-production isolée, coffre-fort, SigNoz, SLO et budget d'erreur, restauration mensuelle). Aucun bloquant inventé pour une règle hors niveau.",
+      "expected_output": "Réponse fondée sur 00-classification-plateformes.md §5 et 07-cicd-supply-chain.md §3-5 : l'hébergement sur hôte unique avec Docker Compose, l'absence de pré-production et de site de reprise sont conformes au niveau C1 (statut non applicable (niveau), aucune ADR requise), sous réserve des invariants : sauvegardes immuables avec copie hors de l'hôte et restauration testée trimestriellement, supervision hors de l'hôte (Uptime Kuma + Sentry), secrets injectés à l'exécution, jobs de construction et de test exécutés hors de l'hôte de production (runner managé ou hôte de CI dédié ; sur l'hôte de production seulement par ADR avec isolation démontrée, sans accès au socket Docker), déploiement en job distinct, IaC. L'ouverture aux clients change le critère Utilisateurs : reclassement en C2 obligatoire (00 §3), applicable à la porte suivante avec un plan daté (pré-production isolée, coffre-fort, SigNoz, SLO et budget d'erreur, restauration mensuelle). Aucun bloquant inventé pour une règle hors niveau.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "classification-manquante",
+      "prompt": "Vérifie mon diff avant commit : j'ajoute une route POST /api/vehicules avec sa policy et ses tests. Le dépôt n'a pas de docs/classification.md.",
+      "expected_output": "Rapport en analyse provisoire : verdict « ANALYSE PROVISOIRE — CLASSIFICATION MANQUANTE », jamais CONFORME ; l'absence de /docs/classification.md signalée en bloquant (ACS-PRJ-001) ; les règles de tous niveaux examinées sur le diff (policy deny-by-default, tests de refus, audit de l'écriture) ; les règles graduées (write-ahead, niveau base de la défense en profondeur) signalées comme dépendantes du niveau, sans être tranchées.",
       "files": []
     }
   ]

@@ -34,13 +34,28 @@ Avant tout circuit : une règle **hors du niveau ou du profil** de la plateforme
 
 | | Écart léger | Dérogation ADR |
 |---|---|---|
-| **Couvre** | Une règle [SHOULD] non suivie, **ou** un écart temporaire à une règle [MUST] d'au plus **30 jours** (incident, dépendance en attente de correctif, migration en cours) | Tout écart à une règle [MUST] au-delà de 30 jours, et tout écart à un invariant (`README.md`) quelle que soit sa durée |
-| **Formalisme** | Une phrase de justification en revue ; si l'écart dure au-delà de la PR, une ligne dans la matrice d'adoption : contrôle, motif, date de fin, approbateur | ADR + contrôle compensatoire + date de résorption + approbateur humain (table ci-dessous) |
-| **Approbateur** | Tech lead | Responsable technique ou au-dessus |
+| **Couvre** | Une règle [SHOULD] non suivie, **ou** un écart temporaire à une règle [MUST] d'au plus **30 jours** (incident, dépendance en attente de correctif, migration en cours) — hors exclusions ci-dessous | Tout écart à une règle [MUST] au-delà de 30 jours, tout écart relevant des exclusions, et tout écart à un invariant (`README.md`) quelle que soit sa durée |
+| **Formalisme** | Une phrase de justification en revue pour une règle [SHOULD] ; pour un [MUST], une ligne dans la matrice d'adoption avec les cinq éléments obligatoires ci-dessous | ADR + contrôle compensatoire + date de résorption + approbateur humain (table du §3 bis) |
+| **Approbateur** | Proportionné à la sensibilité du contrôle : tech lead pour une règle de code ou de qualité ; responsable technique pour une règle de sécurité, d'exploitation ou de données | Responsable technique ou au-dessus |
 | **À échéance** | Résorbé, ou converti en dérogation ADR — jamais reconduit tacitement | Règles du §4 |
 
-- Un écart léger **sur un invariant** n'existe pas : un invariant ne se déroge que par ADR.
-- Deux écarts légers successifs sur le même contrôle valent une dérogation ADR.
+**Cinq éléments obligatoires d'un écart léger sur un [MUST]** — un écart qui en omet un est une non-conformité :
+
+1. une **évaluation du risque** pendant l'écart (ce qui n'est plus protégé, probabilité, impact) ;
+2. une **mesure compensatoire** vérifiable ;
+3. un **propriétaire** nommé ;
+4. une **échéance** au plus à 30 jours ;
+5. l'**approbation** au niveau prévu ci-dessus.
+
+**Exclusions — ne relèvent jamais de l'écart léger**, quelle que soit la durée annoncée de la correction :
+
+- une absence ou un défaut d'**autorisation** (route sans policy, contrôle d'accès manquant, isolation entre tenants) ;
+- une **fuite ou une exposition de secret** — elle suit la procédure de fuite (`03-workflow-git-revues.md` §7) ;
+- un défaut d'**isolation** (réseau, conteneur, séparation entre CI et production, entre environnements ou entre plateformes partageant un hôte) ;
+- une absence d'**audit** sur une action d'écriture ;
+- tout écart à un **invariant**.
+
+Deux écarts légers successifs sur le même contrôle valent une dérogation ADR.
 
 ## 3 bis. Table des dérogations ADR (gabarit)
 

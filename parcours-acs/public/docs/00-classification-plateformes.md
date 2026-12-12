@@ -8,23 +8,30 @@
 - Une règle du corpus sans marquage de niveau s'applique **à tous les niveaux**. Une règle marquée **[C2+]** s'applique aux niveaux C2 et C3 ; une règle marquée **[C3]** ne s'applique qu'au niveau C3. Le marquage se combine avec le niveau d'exigence : `[MUST · C2+]`, `[SHOULD · C1]`.
 - Une règle non applicable au niveau ou au profil du projet porte le statut `non applicable (niveau)` ou `non applicable (profil)` dans la matrice d'adoption. **Ce n'est pas une dérogation** et elle n'exige aucune ADR.
 - Le niveau protège dans les deux sens : il interdit de soumettre un outil interne à la charge d'un système souverain, et il interdit de livrer un système souverain avec les exigences d'un outil interne.
+- **Terminologie** : pour une plateforme C1, qui n'a pas de pré-production (§5.2), toute mention de la « pré-production » dans le corpus désigne l'environnement éphémère créé par la CI ou la préview de la PR (`07-cicd-supply-chain.md` §3). Les données réelles n'y sont jamais copiées.
 
 ## 2. Les trois niveaux de criticité
 
 | Niveau | Définition | Exemples types |
 |---|---|---|
-| **C1 — Outil interne** | Utilisé par les collaborateurs d'ACS Groupe ou de l'une de ses entités, authentifiés ; données internes sans donnée personnelle sensible ; indisponibilité contournable pendant plusieurs jours ; aucun engagement de service contractuel. | Rapports hebdomadaires, gestion de parc, pointage de présence, site vitrine, outil de suivi interne |
-| **C2 — Plateforme client ou publique** | Livrée à un client ou ouverte au public ; traite des données personnelles ou des données métier d'un tiers ; indisponibilité qui interrompt l'activité d'un client ; engagement de service (SLA) contractuel. | Portail partenaire, plateforme métier d'un client, application mobile grand public, place de marché |
-| **C3 — Système critique ou souverain** | Service public, système régalien ou ministériel, système financier, données sensibles à grande échelle (santé, identité, finances, données de citoyens) ; indisponibilité ou fuite à conséquence légale, réglementaire ou nationale ; obligations de continuité renforcées. | ERP ministériel, guichet unique de l'administration, plateforme de paiement, registre national |
+| **C1 — Outil interne ou site à faible risque** | Utilisé par les collaborateurs authentifiés d'ACS Groupe ou de l'une de ses entités, ou site public consulté sans compte utilisateur ; au plus des données personnelles ordinaires et limitées (§3) ; indisponibilité contournable pendant plusieurs jours ; aucun engagement de service contractuel. | Rapports hebdomadaires, gestion de parc, pointage nominatif des collaborateurs, site vitrine avec formulaire de contact, outil de suivi interne |
+| **C2 — Plateforme client ou publique** | Livrée à un client, ou ouverte à des utilisateurs externes disposant d'un compte ; traite des données personnelles au-delà du périmètre ordinaire et limité, ou des données métier d'un tiers ; indisponibilité qui interrompt l'activité d'un client ; engagement de service (SLA) contractuel. | Portail partenaire, plateforme métier d'un client, application mobile grand public, place de marché |
+| **C3 — Système critique ou souverain** | Service public, système régalien ou ministériel, système financier, ou toute plateforme traitant des données sensibles (§3), quel que soit leur volume ; indisponibilité ou fuite à conséquence légale, réglementaire ou nationale ; obligations de continuité renforcées. | ERP ministériel, guichet unique de l'administration, plateforme de paiement, registre national |
 
 ## 3. Grille de classement
 
-Chaque critère est évalué indépendamment. **Le niveau retenu est le plus élevé atteint par un seul critère** (règle du maximum) : une plateforme interne qui traite des données de santé est C3, quel que soit son nombre d'utilisateurs.
+Chaque critère est évalué indépendamment. **Le niveau retenu est le plus élevé atteint par un seul critère** (règle du maximum) : une plateforme interne qui traite des données de santé est C3, quel que soit son nombre d'utilisateurs ou le volume des données.
+
+Définitions applicables à la grille :
+
+- **Données personnelles ordinaires et limitées** : identité professionnelle, coordonnées professionnelles, présence, affectation, véhicule de service, ou coordonnées saisies volontairement dans un formulaire de contact. Elles sont admises en C1 avec les contrôles de `15-gouvernance-des-donnees.md` (classification dans le schéma, finalité, rétention appliquée en code, accès restreint, droits des personnes).
+- **Données sensibles** : santé, biométrie, données génétiques, numéros d'identification nationaux, données bancaires ou financières détaillées, données relatives aux infractions, opinions ou appartenances que la loi protège spécialement. **Toute donnée sensible classe la plateforme en C3**, quel que soit son volume.
+- **Site public à faible risque** : consultation sans compte utilisateur, sans paiement, sans espace personnel ; le seul traitement de données admis est un formulaire de contact. Il relève de C1 au critère Utilisateurs. Un espace client, un compte utilisateur ou un paiement en fait une plateforme C2 au minimum.
 
 | Critère | C1 | C2 | C3 |
 |---|---|---|---|
-| **Données traitées** | Internes, sans donnée personnelle sensible | Données personnelles ou données métier d'un tiers | Données sensibles ou régaliennes à grande échelle (santé, identité, finances, données de citoyens) |
-| **Utilisateurs** | Collaborateurs authentifiés uniquement (même via internet) | Clients, partenaires ou public | Usagers d'un service public ou population à l'échelle nationale |
+| **Données traitées** | Internes ; au plus des données personnelles ordinaires et limitées | Données personnelles au-delà de ce périmètre, ou données métier d'un tiers | Toute donnée sensible, quel que soit le volume ; données régaliennes ou de citoyens |
+| **Utilisateurs** | Collaborateurs authentifiés (même via internet) ; ou public anonyme d'un site à faible risque | Clients, partenaires ou public disposant d'un compte | Usagers d'un service public ou population à l'échelle nationale |
 | **Impact d'une indisponibilité** | Contournable plusieurs jours | Interruption de l'activité d'un client en quelques heures | Interruption d'un service public ou d'un flux financier ; conséquence légale |
 | **Impact d'une fuite de données** | Gêne interne | Atteinte aux personnes ou au client, notification réglementaire | Atteinte grave aux personnes, à l'État ou à la sécurité nationale |
 | **Engagement contractuel ou réglementaire** | Aucun | SLA contractuel | SLA renforcé, obligation légale de continuité, audit externe imposé |
@@ -34,7 +41,8 @@ Règles de classement :
 - Le classement est **proposé par le responsable technique, approuvé par le sponsor** et consigné dans `/docs/classification.md` du projet (gabarit §8) au plus tard à **J0**.
 - Le client ou le contrat peut **imposer un niveau supérieur** ; il ne peut jamais en imposer un inférieur à celui de la grille.
 - Classer une plateforme **en dessous** de la grille exige une ADR approuvée par la direction technique — c'est une dérogation, pas un classement.
-- Le classement est **revalidé à chaque porte** (`12-cycle-de-vie-projet.md`) et **obligatoirement réexaminé** dès qu'un événement modifie un critère : ouverture au public, nouvelle catégorie de données, nouveau client, nouvel engagement contractuel. Un reclassement vers le haut s'applique à la porte suivante, avec un plan de mise en conformité daté.
+- Le classement est **revalidé à chaque porte** (`12-cycle-de-vie-projet.md`) et **obligatoirement réexaminé** dès qu'un événement modifie un critère : ouverture au public, nouvelle catégorie de données, nouveau client, nouvel engagement contractuel.
+- **Nouvel usage qui élève le niveau** (fonctionnalité qui collecte une donnée sensible, ouverture à des comptes externes, paiement…) : la fonctionnalité reste **désactivée en production** (feature flag, `04-regles-architecture.md` §8) tant que les contrôles du nouveau niveau qui la protègent ne sont pas en place et prouvés — autorisation, audit, chiffrement, isolation, sauvegarde, supervision. Tout contrôle manquant à l'activation suit le régime des dérogations ADR (`17-registre-risques-derogations.md` §3 bis), jamais celui de l'écart léger. Le reste de la mise en conformité au nouveau niveau s'applique à la porte suivante, avec un plan daté.
 
 ## 4. Profils de plateforme
 
@@ -60,7 +68,7 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 2. **Journalisation** : aucune action d'écriture sans trace d'audit, en journal append-only.
 3. **Chaîne d'approvisionnement maîtrisée** : lockfiles, audits bloquants, SBOM, quarantaine, signatures.
 4. **Sauvegardes immuables** : règle 3-2-1 avec une copie hors de l'hôte de production et verrouillée en écriture ; restauration réellement testée.
-5. **Secrets hors du code** : jamais dans le code, les images ou les fichiers versionnés ; injectés à l'exécution.
+5. **Secrets hors du code** : jamais en clair dans le code, les images ou les fichiers versionnés ; injectés à l'exécution. Un fichier chiffré versionné (SOPS + age) est admis : la clé de déchiffrement, elle, n'est jamais versionnée.
 6. **Supervision hors production** : la production est observée depuis l'extérieur d'elle-même.
 
 ### 5.2 Exigences graduées
@@ -68,12 +76,13 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 | Domaine | C1 — Outil interne | C2 — Client ou public | C3 — Critique ou souverain |
 |---|---|---|---|
 | **Environnements** (07 §3) | 2 : développement, production ; préview éphémère par PR [SHOULD] | 3 : développement, pré-production (données anonymisées), production | 4 : développement, pré-production, production, site de reprise |
-| **Hébergement et orchestration** (07 §5) | Hôte unique (VPS ou VM), conteneurs orchestrés par Docker Compose, provisionnés par IaC (Ansible ou OpenTofu) | Pré-production isolée de la production (hôte ou compte distinct) ; conteneurs ; Kubernetes [MAY] | Kubernetes 3 nœuds en haute disponibilité, durci selon le benchmark CIS |
+| **Hébergement et orchestration** (07 §5) | Hôte unique (VPS ou VM), conteneurs orchestrés par Docker Compose, provisionnés par IaC (Ansible ou OpenTofu) | Pré-production isolée de la production (hôte ou compte distinct) ; conteneurs ; Kubernetes [MAY] | Architecture de référence : Kubernetes en haute disponibilité (07 §5) ; alternative admise par ADR démontrant les mêmes objectifs |
+| **Exécution de la CI** (07 §1 bis) | Jobs de construction et de test hors de l'hôte de production (runner managé ou hôte dédié) ; mutualisation par ADR avec isolation démontrée | Hors de l'hôte de production | Hors de l'hôte de production |
 | **Pipeline** (07 §1) | 8 étapes ; l'étape 7 s'exécute sur un environnement éphémère créé par la CI | 8 étapes, étape 7 sur la pré-production | 8 étapes, étape 7 sur la pré-production |
 | **Déploiement en production** (07 §1) | Remplacement progressif des conteneurs + rollback en une commande, testé | Idem C1 ; fenêtre de déploiement annoncée au client si le contrat l'exige | Bleu/vert ou canary |
 | **Intégrité du build** (07 §1 bis) | SLSA Build L2 | SLSA Build L2 | SLSA Build L2, L3 en cible |
 | **Policy-as-code** (07 §1 bis) | Règles vérifiées dans le pipeline | Pipeline + vérification au déploiement | Contrôleur d'admission (Kyverno, OPA Gatekeeper ou équivalent) |
-| **Secrets** (07 §4) | Gestionnaire de secrets de la plateforme CI ou fichiers chiffrés (SOPS + age), injectés à l'exécution | Coffre-fort (OpenBao) | Coffre-fort (OpenBao), rotation automatisée |
+| **Secrets** (07 §4) | Gestionnaire de secrets de la plateforme CI, ou fichiers chiffrés (SOPS + age) dont la clé de déchiffrement n'est jamais versionnée ; injectés à l'exécution | Coffre-fort (OpenBao) | Coffre-fort (OpenBao), rotation automatisée |
 | **Outbox transactionnelle** (04 §3) | Obligatoire dès que la plateforme publie des événements asynchrones | Idem | Idem |
 | **Audit** (04 §6) | Journal append-only de toute action d'écriture ; write-ahead sur l'administration [SHOULD] | Write-ahead sur le périmètre d'administration et les actions sensibles ; copie WORM | Write-ahead sur toute action métier ; refus 503 si journal indisponible sur l'administration ; copie WORM |
 | **Défense en profondeur** (04 §7) | Bordure + application | Bordure + application ; base de données (RLS) [SHOULD] | Trois niveaux indépendants obligatoires |
@@ -101,7 +110,8 @@ Un niveau qu'on ne peut pas tenir ne protège personne : il produit des preuves 
 | **C3** | Un DevOps/SRE dédié, un référent sécurité, une astreinte d'au moins trois personnes | Grappe de trois nœuds au minimum + site de reprise + SIEM + supervision dédiée |
 
 - Si l'équipe minimale n'est pas disponible, **le niveau n'est pas abaissé** : le manque est inscrit comme risque au registre (`17-registre-risques-derogations.md`) avec un plan daté, et le sponsor décide en connaissance de cause du démarrage.
-- Plusieurs plateformes C1 **peuvent partager un même hôte** si chacune dispose de ses conteneurs, de son réseau interne, de ses secrets et de sa base de données distincts. Une plateforme C2 ou C3 ne partage jamais son hôte de production avec une plateforme d'un niveau inférieur.
+- Plusieurs plateformes C1 **peuvent partager un même hôte de production** si chacune dispose de ses conteneurs, de son réseau interne, de ses secrets et de sa base de données distincts. Une plateforme C2 ou C3 ne partage jamais son hôte de production avec une plateforme d'un niveau inférieur.
+- Les **jobs de construction et de test** ne s'exécutent pas sur l'hôte de production, quel que soit le niveau (`07-cicd-supply-chain.md` §1 bis) : l'ordre de grandeur C1 inclut donc un runner managé par la plateforme CI ou un petit hôte de CI distinct.
 
 ## 7. Contrôle associé
 
@@ -144,3 +154,14 @@ Un niveau qu'on ne peut pas tenir ne protège personne : il produit des preuves 
 | Date | Ancien niveau | Nouveau niveau | Motif | Approbateur |
 |---|---|---|---|---|
 ```
+
+## 9. Cas de référence
+
+Ces cas fixent l'interprétation de la grille. Un classement qui s'en écarte pour une situation comparable se justifie dans `/docs/classification.md`.
+
+| Cas | Critère déterminant | Classement | Conséquences principales |
+|---|---|---|---|
+| **Application web interne** : suivi de parc automobile utilisé par les collaborateurs authentifiés ; noms des conducteurs et affectations des véhicules | Données personnelles ordinaires et limitées ; collaborateurs uniquement | **C1**, P-WEB | Hôte de production partageable avec d'autres C1 ; Docker Compose + Ansible ; CI hors de l'hôte de production ; environnement éphémère en CI ; sauvegardes immuables externes, restauration trimestrielle ; Uptime Kuma + Sentry ; ASVS L1 |
+| **Site vitrine** : pages de présentation et formulaire de contact, sans compte utilisateur | Site public à faible risque | **C1**, P-SITE | Pas d'outbox, de RLS ni de tests d'architecture en couches ; en-têtes de sécurité, mises à jour du CMS dans les délais, formulaire protégé contre l'abus, rétention des messages de contact |
+| **API partenaire** : API consommée par les systèmes d'un client, données métier du client, SLA contractuel | Données métier d'un tiers ; engagement contractuel | **C2**, P-API | Pré-production isolée ; coffre-fort de secrets ; SigNoz ; SLO et budget d'erreur ; restauration mensuelle ; ASVS L2 ; tests de contrat et protections BOLA/BFLA renforcés |
+| **Système institutionnel** : guichet en ligne d'une administration, comptes d'usagers, pièces d'identité | Données de citoyens et données sensibles ; service public | **C3**, P-WEB + P-API | Architecture Kubernetes HA de référence ; site de reprise ; défense en profondeur à trois niveaux ; audit write-ahead avec refus 503 ; SIEM ; astreinte ; ASVS L2 et L3 sur l'authentification ; audit externe annuel |

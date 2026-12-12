@@ -6,7 +6,7 @@
 
 **Niveau de criticité** : C… **Profils** : P-… (source : `/docs/classification.md`, `00-classification-plateformes.md`)
 
-**Statuts autorisés** : `conforme` · `partiel` · `non conforme` · `non applicable (niveau)` · `non applicable (profil)` · `non applicable` (autre motif, justifié) · `écart léger` (motif + date de fin ≤ 30 jours + approbateur) · `dérogation ADR` (lien vers l'ADR + date de résorption — reportée dans `17-registre-risques-derogations.md`).
+**Statuts autorisés** : `conforme` · `partiel` · `non conforme` · `non applicable (niveau)` · `non applicable (profil)` · `non applicable` (autre motif, justifié) · `écart léger` (cinq éléments obligatoires et exclusions : `17-registre-risques-derogations.md` §3) · `dérogation ADR` (lien vers l'ADR + date de résorption — reportée dans `17-registre-risques-derogations.md`).
 
 **Colonne Niveaux** : niveaux auxquels le contrôle s'applique (`Tous`, `C2+`, `C3`) ; une mention entre parenthèses signale un seuil gradué par niveau (`00-classification-plateformes.md` §5).
 
@@ -101,15 +101,16 @@
 - [ ] `/docs/classification.md` approuvé (niveau et profils)
 - [ ] Environnements du niveau en place (`07-cicd-supply-chain.md` §3) : C1 développement + production + environnement éphémère de CI ; C2 + pré-production en données anonymisées exclusivement ; C3 + site de reprise
 - [ ] Hébergement conforme au niveau (`07-cicd-supply-chain.md` §5)
+- [ ] Jobs de construction et de test hors de l'hôte de production ; déploiement en job distinct, seul destinataire des secrets de production (`07-cicd-supply-chain.md` §1 bis)
 - [ ] Secrets injectés à l'exécution selon le niveau (C1 : secrets CI ou SOPS ; C2+ : coffre-fort) ; zéro secret versionné en clair
 - [ ] Feature flags opérationnels
 - [ ] Critères d'acceptation Given/When/Then exigés à la Definition of Ready
 
 ## Écarts légers actifs (≤ 30 jours)
 
-| Contrôle | Motif | Date de fin | Approbateur |
-|---|---|---|---|
-| | | | |
+| Contrôle | Évaluation du risque | Mesure compensatoire | Propriétaire | Échéance (≤ 30 j) | Approbateur |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ## Dérogations actives
 

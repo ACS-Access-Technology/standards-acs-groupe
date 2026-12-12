@@ -56,7 +56,7 @@ Un contrôle s'applique à tous les niveaux sauf marquage **[C2+]** ou **[C3]** 
 | ACS-ARC-002 | Dès que la plateforme publie des événements : outbox uniquement, schémas versionnés additifs | 04 §3 | patterns éprouvés | Test de contrat en CI | Dev | PR | 0 publication directe |
 | ACS-ARC-003 | Migrations expand/contract, testées sur dump anonymisé | 04 §4 | SSDF PW.9 | Log du test de migration | Dev | Release | 0 drop/rename destructif |
 | ACS-ARC-004 | Audit append-only de toute écriture ; write-ahead sur l'administration et copie WORM [C2+] ; refus 503 si journal indisponible [C3] | 04 §6 | ISO A.8.15 · SOC 2 CC7 | Test rejoué + config WORM | Sécurité | Trimestriel | Refus 503 si journal indisponible |
-| ACS-ARC-005 | Défense en profondeur : bordure + application ; niveau base de données [C3] et pour toute plateforme multi-tenant | 04 §7 | ASVS V4 · CSF PR | Preuves par niveau (config bordure, policies, RLS) | Sécurité | Trimestriel | 3/3 actifs |
+| ACS-ARC-005 | Défense en profondeur : bordure + application ; niveau base de données [C3] et pour toute plateforme multi-tenant | 04 §7 | ASVS V4 · CSF PR | Preuves par niveau (config bordure, policies, RLS) | Sécurité | Trimestriel (semestriel en C1) | Toutes les couches requises par le niveau actives : 2/2 (C1, C2 hors multi-tenant), 3/3 (C3, multi-tenant) |
 | ACS-API-001 | Toute route : policy deny-by-default + tests de permission deux sens | 04 §5, 11 §8 | ASVS V4 · API Top 10 BOLA/BFLA | Inventaire routes↔policies + tests | Dev | PR | 100 % des routes |
 | ACS-API-002 | Erreurs RFC 9457, pagination systématique, idempotence des écritures sensibles | 11 | ASVS V13 | Tests de contrat | Dev | PR | 100 % des collections paginées |
 

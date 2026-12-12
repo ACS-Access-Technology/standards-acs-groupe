@@ -109,7 +109,7 @@ Quand les trois niveaux s'appliquent, la compromission d'un niveau laisse les de
 ## 16. Dérogations
 
 - Une règle hors du niveau ou du profil du projet est `non applicable` (`00-classification-plateformes.md` §1) : ce n'est pas une dérogation.
-- Toute dérogation à une règle applicable exige une **ADR** (gabarit dans `10-gabarits.md`) approuvée par le responsable technique humain, versionnée dans `/docs/adr/`. L'agent IA propose, l'humain décide.
+- Toute dérogation à une règle applicable suit l'un des deux circuits de `17-registre-risques-derogations.md` §3 : l'**écart léger**, dans ses conditions strictes, ou l'**ADR** (gabarit dans `10-gabarits.md`) approuvée par le responsable technique humain, versionnée dans `/docs/adr/`. Une règle d'autorisation, d'isolation ou d'audit ne relève jamais de l'écart léger. L'agent IA propose, l'humain décide.
 
 ## Definition of Done — architecture
 

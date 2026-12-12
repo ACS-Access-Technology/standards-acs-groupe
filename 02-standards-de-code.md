@@ -107,4 +107,4 @@ L'analyse statique de sécurité (SAST) et l'analyse des dépendances (SCA) tour
 
 ## Definition of Done — code
 
-Un travail de code est terminé quand : le code est mergé sur `main` avec CI verte ; les tests couvrent le **comportement** (pas seulement les lignes) ; la documentation impactée est mise à jour **dans la même PR** (OpenAPI, ADR, runbook, lexique) ; l'observabilité est en place (logs structurés, métriques, traces sur le nouveau chemin) ; et le déploiement en pré-production est vérifié.
+Un travail de code est terminé quand : le code est mergé sur `main` avec CI verte ; les tests couvrent le **comportement** (pas seulement les lignes) ; la documentation impactée est mise à jour **dans la même PR** (OpenAPI, ADR, runbook, lexique) ; l'observabilité est en place (logs structurés, métriques, traces sur le nouveau chemin) ; et le déploiement en pré-production est vérifié (pour une plateforme C1 : sur l'environnement éphémère de la CI ou la préview, `00-classification-plateformes.md` §1).

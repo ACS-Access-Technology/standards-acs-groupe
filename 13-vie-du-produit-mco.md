@@ -4,7 +4,7 @@
 
 ## 1. Entrée en MCO : l'exploitation peut dire non
 
-L'exploitation **refuse** le transfert tant que ne sont pas livrés et vérifiés : documentation d'exploitation (architecture réelle, runbooks, procédures de sauvegarde/restauration/bascule), supervision active avec alerting **testé de bout en bout**, restauration réussie datée de moins de 30 jours, inventaire des comptes au moindre privilège, registre des dérogations et dettes avec dates de résorption, formation du client réalisée.
+L'exploitation **refuse** le transfert tant que ne sont pas livrés et vérifiés : documentation d'exploitation (architecture réelle, runbooks, procédures de sauvegarde/restauration/bascule), supervision active avec alerting **testé de bout en bout**, restauration réussie datée de moins de 30 jours au moment du transfert, quel que soit le niveau (preuve de départ ; la fréquence des restaurations suit ensuite le niveau, `08-exploitation-observabilite.md` §4), inventaire des comptes au moindre privilège, registre des dérogations et dettes avec dates de résorption, formation du client réalisée.
 
 ## 2. Versionnage et releases
 

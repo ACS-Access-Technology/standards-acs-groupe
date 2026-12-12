@@ -10,7 +10,7 @@
 - [ ] **MFA activée sur tous les comptes avant tout autre accès** — condition bloquante
 - [ ] Accès CI/CD en lecture ; accès aux environnements de dev et pré-production uniquement
 - [ ] **Aucun accès en écriture à la production** : les développeurs n'ont pas d'accès en écriture à la production. Point final.
-- [ ] Coffre-fort de secrets : accès au périmètre strictement nécessaire
+- [ ] Coffre-fort de secrets (pour une plateforme C1 : gestionnaire de secrets de la CI ou clé SOPS, `07-cicd-supply-chain.md` §4) : accès au périmètre strictement nécessaire
 - [ ] Outils de suivi (tickets, supervision en lecture)
 
 ### Lectures obligatoires de T1
@@ -60,7 +60,7 @@ Le poste de travail est le premier maillon de la chaîne de compromission : un p
 - [ ] **Chiffrement intégral du disque activé** (FileVault, BitLocker, LUKS ou équivalent) — vérifié, pas déclaré.
 - [ ] **Verrouillage automatique de session ≤ 5 minutes** d'inactivité, déverrouillage par authentification.
 - [ ] **Mises à jour automatiques de l'OS et du navigateur activées** ; un poste non patché est une porte d'entrée connue des attaquants.
-- [ ] **Accès au coffre-fort de secrets configuré et testé** : c'est le seul endroit où vivent les secrets.
+- [ ] **Accès au coffre-fort de secrets configuré et testé** : c'est le seul endroit où vivent les secrets (pour une plateforme C1 : le gestionnaire de secrets de la CI ou les fichiers chiffrés SOPS, dont la clé n'est jamais versionnée).
 - [ ] **Interdiction de secrets stockés localement** : aucun secret dans un fichier local, un `.env` commité, un gestionnaire de notes ou le trousseau personnel — le coffre-fort du projet est l'unique emplacement, car un secret hors coffre échappe à la rotation et à la révocation.
 
 Checklist signée par le développeur et le responsable technique, conservée dans le registre des accès.

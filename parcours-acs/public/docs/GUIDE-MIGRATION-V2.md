@@ -18,10 +18,11 @@
    - dérogation temporaire de moins de 30 jours sur un [MUST] : peut être convertie en écart léger ;
    - toute autre dérogation : inchangée.
 5. **Contrôler les nouvelles exigences applicables à tous** :
-   - runners auto-hébergés conformes à `07-cicd-supply-chain.md` §1 bis (éphémères, dépôts privés uniquement) ;
+   - jobs de construction et de test **hors de l'hôte de production** (runner managé ou hôte de CI dédié), sans accès au socket Docker, aux volumes, aux identifiants ni au réseau d'administration de la production ; déploiement en job distinct, seul destinataire des secrets de production ; runners auto-hébergés éphémères et limités aux dépôts privés (`07-cicd-supply-chain.md` §1 bis) ;
    - secrets hors du code (invariant), y compris pour les plateformes C1 ;
    - copie des sauvegardes hors de l'hôte de production ;
-   - NGINX en branche stable maintenue (`09-toolchain.md` §4) ; aucun contrôleur ingress-nginx communautaire.
+   - NGINX en branche stable maintenue, au dernier niveau de correctifs, version exacte, source, date de vérification et empreinte consignées dans `/docs/toolchain.md` (`09-toolchain.md` §4) ; aucun contrôleur ingress-nginx communautaire ;
+   - écarts légers en cours requalifiés selon les cinq éléments obligatoires et les exclusions (`17-registre-risques-derogations.md` §3).
 6. **Mettre à jour le dépôt** : copier la nouvelle `MATRICE-ADOPTION.md`, ajouter `/docs/classification.md`, mettre à jour la copie locale du skill `acs-dev-guard` (il lit désormais le niveau du projet).
 
 ## 3. Preuve de migration

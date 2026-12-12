@@ -12,7 +12,7 @@
 
 Ce corpus est **contractuel, pas indicatif** : un travail qui ne satisfait pas les Definition of Done n'est pas terminé, quel que soit le temps investi. En cas de conflit entre vitesse et standard, le standard gagne.
 
-**Niveaux d'exigence** : toute règle du corpus est **obligatoire [MUST]** sauf marquage explicite **[SHOULD]** (recommandée — l'écart se justifie en une phrase en revue) ou **[MAY]** (optionnelle). Une dérogation à un [MUST] exige une ADR approuvée, sauf écart temporaire d'au plus 30 jours (`17-registre-risques-derogations.md` §3).
+**Niveaux d'exigence** : toute règle du corpus est **obligatoire [MUST]** sauf marquage explicite **[SHOULD]** (recommandée — l'écart se justifie en une phrase en revue) ou **[MAY]** (optionnelle). Une dérogation à un [MUST] exige une ADR approuvée, sauf écart léger dans les conditions strictes de `17-registre-risques-derogations.md` §3.
 
 **Proportionnalité** : chaque plateforme est classée à J0 selon un **niveau de criticité** — C1 (outil interne), C2 (plateforme client ou publique), C3 (système critique ou souverain) — et un ou plusieurs **profils** (application web, API, client riche, mobile, site, données, SIG). Une règle sans marquage de niveau s'applique à tous les niveaux ; une règle marquée **[C2+]** s'applique aux niveaux C2 et C3, une règle marquée **[C3]** au seul niveau C3. Une règle hors du niveau ou du profil du projet est `non applicable` : ce n'est pas une dérogation. La référence d'applicabilité est `00-classification-plateformes.md`.
 
@@ -70,7 +70,7 @@ Ce corpus est **contractuel, pas indicatif** : un travail qui ne satisfait pas l
 2. **Journalisation** : aucune action d'écriture sans trace d'audit, en journal append-only.
 3. **Chaîne d'approvisionnement maîtrisée** : lockfiles, audits bloquants, SBOM, quarantaine, signatures.
 4. **Sauvegardes immuables anti-rançongiciel** : règle 3-2-1 avec verrou d'écriture et une copie hors de l'hôte de production ; c'est la restauration testée qui constitue la garantie.
-5. **Secrets hors du code** : jamais dans le code, les images ni les fichiers versionnés ; injectés à l'exécution.
+5. **Secrets hors du code** : jamais en clair dans le code, les images ni les fichiers versionnés ; injectés à l'exécution. Un fichier chiffré versionné (SOPS + age) est admis ; sa clé de déchiffrement n'est jamais versionnée.
 6. **Supervision hors production** : la production est observée depuis l'extérieur d'elle-même.
 
 Les exigences qui dépendent de la taille et de l'enjeu de la plateforme — défense en profondeur à trois niveaux, audit write-ahead, environnements, orchestration, site de reprise, astreinte — sont graduées par niveau dans `00-classification-plateformes.md` §5. L'outbox transactionnelle s'applique à toute plateforme qui publie des événements asynchrones.
@@ -103,7 +103,7 @@ La maturité mesure **la qualité de la preuve**, indépendamment du niveau de c
 
 ## Gouvernance du standard
 
-- Le **dossier d'architecture technique du projet est la loi**. Deux circuits de dérogation existent (`17-registre-risques-derogations.md` §3) : l'**écart léger**, justifié en revue et consigné dans la matrice d'adoption, pour une règle [SHOULD] ou un écart temporaire d'au plus 30 jours à une règle [MUST] ; l'**ADR**, approuvée par le responsable technique et versionnée dans `/docs/adr/`, pour toute dérogation plus longue à un [MUST] et pour toute dérogation à un invariant.
+- Le **dossier d'architecture technique du projet est la loi**. Deux circuits de dérogation existent (`17-registre-risques-derogations.md` §3) : l'**écart léger**, encadré (évaluation du risque, mesure compensatoire, propriétaire, échéance, approbateur proportionné), pour une règle [SHOULD] ou un écart temporaire d'au plus 30 jours à une règle [MUST] hors autorisation, secrets, isolation et audit ; l'**ADR**, approuvée par le responsable technique et versionnée dans `/docs/adr/`, pour toute dérogation plus longue à un [MUST] et pour toute dérogation à un invariant.
 - Un agent IA **propose**, un humain **décide** : aucun engagement public, aucune dérogation au standard n'est validé par un agent seul.
 - **Amélioration continue** : toute leçon apprise sur un projet est proposée en mise à jour du document concerné au responsable technique. Les modifications du corpus passent par PR revue et sont tracées dans `CHANGELOG.md` ; revue complète du corpus une fois par an.
 - **Évolution contrôlée** : le standard est un produit documentaire maintenu. Les audits, postmortems, CVE majeures, changements de loi, changements de stack et écarts récurrents déclenchent une proposition d'amendement. Une mise à jour du standard indique toujours son motif, son impact, sa date d'entrée en vigueur et les preuves attendues.

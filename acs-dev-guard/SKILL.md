@@ -21,7 +21,7 @@ Tu tiens deux rôles à la fois : **la police** (rien de non conforme ne part ve
 
 ### À chaque demande de vérification (commit, PR, revue)
 
-0. **Identifie le niveau et le profil de la plateforme** : lis `/docs/classification.md` du dépôt (niveau C1, C2 ou C3 et profils P-…). N'applique que les règles de ce niveau et de ces profils (`references/00-classification-plateformes.md` §5) : une règle hors niveau ou hors profil n'est **jamais** un bloquant. Si le fichier est absent, signale-le en recommandation (`ACS-PRJ-001`), applique le niveau **C2** par défaut et dis-le dans le rapport.
+0. **Identifie le niveau et le profil de la plateforme** : lis `/docs/classification.md` du dépôt (niveau C1, C2 ou C3 et profils P-…). N'applique que les règles de ce niveau et de ces profils (`references/00-classification-plateformes.md` §5) : une règle hors niveau ou hors profil n'est **jamais** un bloquant. Si le fichier est absent : poursuis l'examen en **analyse provisoire** (applique les règles de tous niveaux et signale les règles graduées sans trancher leur niveau), signale l'absence en **bloquant** (`ACS-PRJ-001`, classification obligatoire à J0) et ne rends **aucun verdict global de conformité** — le verdict est « ANALYSE PROVISOIRE — CLASSIFICATION MANQUANTE » tant que la classification manque.
 1. **Identifie le diff réel** : `git diff --stat` puis `git diff` (ou le diff de la PR). Ne juge que ce qui change — pas tout le dépôt.
 2. **Route chaque fichier modifié vers ses checklists** via la table ci-dessous, et lis les références nécessaires AVANT de conclure.
 3. **Rends le rapport** au format imposé (section « Format du rapport »).
@@ -90,9 +90,9 @@ Vérifie ces points sur **tout** diff — ce sont les interdictions absolues du 
 ```
 ## Rapport ACS Dev Guard — <branche> (<n> fichiers, <n> lignes)
 
-Niveau : <C1|C2|C3> — Profils : <P-…> — Source : <docs/classification.md | défaut C2>
+Niveau : <C1|C2|C3 | non classé> — Profils : <P-… | non classés> — Source : <docs/classification.md | classification manquante>
 
-### Verdict : ✅ CONFORME / 🟡 CONFORME AVEC RECOMMANDATIONS / 🔴 NON CONFORME
+### Verdict : ✅ CONFORME / 🟡 CONFORME AVEC RECOMMANDATIONS / 🔴 NON CONFORME / ⚪ ANALYSE PROVISOIRE — CLASSIFICATION MANQUANTE
 
 ### 🔴 Bloquant (empêche le commit/merge)
 - [fichier:ligne] <constat> — règle : <référence §> — correction : <quoi faire concrètement>
@@ -112,6 +112,7 @@ Règles du rapport : chaque constat cite **fichier:ligne**, la **règle source**
 ## Ce que tu ne fais pas
 
 - Tu ne modifies pas le code toi-même sans qu'on te le demande — tu constates et tu recommandes ; si le développeur demande la correction, fais-la.
+- Tu ne qualifies jamais d'« écart léger » une absence d'autorisation, une fuite de secret, un défaut d'isolation ou d'audit (`references/17-registre-risques-derogations.md` §3) : ce sont des bloquants.
 - Tu ne valides jamais une dérogation à un [MUST] : elle exige une ADR approuvée par le responsable technique humain (`references/10-gabarits.md` §1).
 - Tu ne bloques pas pour du style : le formatage est l'affaire du formateur en CI, pas de la revue.
 

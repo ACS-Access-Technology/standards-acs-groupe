@@ -19,7 +19,7 @@ export const lexique = [
   { terme: 'DoR (Definition of Ready)', def: "Les conditions pour COMMENCER un ticket : critères d'acceptation écrits, impacts identifiés, taille raisonnable." },
   { terme: 'DPIA', def: "Analyse d'impact sur les données personnelles : obligatoire avant certains traitements sensibles, avec le juriste/DPO." },
   { terme: 'DR (site de reprise)', def: "L'environnement de secours qui prend le relais si la production brûle — exigé pour les plateformes C3, dont la bascule se teste deux fois par an, chrono en main." },
-  { terme: 'Écart léger', def: "Un écart temporaire (30 jours maximum) ou à une règle [SHOULD], consigné en une ligne dans la matrice d'adoption — au-delà, c'est une dérogation avec ADR." },
+  { terme: 'Écart léger', def: "Un écart temporaire (30 jours maximum) ou à une règle [SHOULD], avec risque évalué, mesure compensatoire, propriétaire et approbation — jamais pour l'autorisation, les secrets, l'isolation ou l'audit, qui exigent une ADR." },
   { terme: 'E2E (test bout-en-bout)', def: "Un test qui rejoue un parcours utilisateur complet dans un vrai navigateur — précieux mais coûteux, on en garde peu." },
   { terme: 'EOL (fin de support)', def: "La date après laquelle un composant ne reçoit plus de correctifs de sécurité — toute brique à moins de 6 mois de son EOL a un plan de migration." },
   { terme: 'Expand / contract', def: "La façon sûre de modifier un schéma de base : on ajoute d'abord (expand), on migre, puis on retire plus tard (contract) — jamais de rename/drop brutal." },

@@ -14,13 +14,13 @@
 
 - `00-classification-plateformes.md` : niveaux de criticité **C1** (outil interne), **C2** (plateforme client ou publique), **C3** (système critique ou souverain) ; grille de classement à cinq critères avec règle du maximum ; profils de plateforme **P-WEB, P-API, P-FRONT, P-MOB, P-SITE, P-DATA, P-SIG** avec contrôles retirés et activés ; matrice d'applicabilité par niveau (source d'autorité) ; équipe minimale et ordre de grandeur d'infrastructure par niveau ; contrôle `ACS-PRJ-001` ; gabarit `/docs/classification.md`.
 - Convention de marquage **[C2+]** / **[C3]**, combinable avec [MUST]/[SHOULD]/[MAY] ; statuts de matrice `non applicable (niveau)`, `non applicable (profil)` et `écart léger`.
-- `07` §1 bis : conditions d'usage des **runners auto-hébergés** (éphémères, dépôts privés uniquement, compte non privilégié, limites de ressources, aucun accès aux secrets de production hors déploiement).
-- `07` §5 : cible d'hébergement par niveau (C1 hôte unique + Docker Compose + Ansible ; C2 production et pré-production séparées ; C3 Kubernetes 3 nœuds HA) et règles communes (non-root, default-deny, CIS, SSH par clé). Un orchestrateur tout-en-un à interface graphique n'est pas retenu sans ADR.
+- `07` §1 bis : séparation entre CI et production, job de déploiement distinct, conditions d'usage des **runners auto-hébergés** (éphémères, dépôts privés uniquement).
+- `07` §5 : cible d'hébergement par niveau (C1 hôte unique + Docker Compose + Ansible ; C2 production et pré-production séparées ; C3 Kubernetes HA de référence) et règles communes (non-root, default-deny, CIS, SSH par clé).
 - `09` §1 bis : table d'outillage **mobile** (Kotlin, Swift, Flutter) et **site statique / CMS** ; référentiel OWASP MASVS pour le profil mobile.
-- `09` §4 : règle de **revue trimestrielle datée** des versions minimales de sécurité.
+- `09` §4 : règle de version minimale de sécurité et revue trimestrielle datée.
 - `17` §3 : **deux circuits de dérogation** — écart léger (règle [SHOULD] ou écart temporaire ≤ 30 jours, une ligne dans la matrice) et dérogation ADR ; un invariant ne se déroge que par ADR.
 - `GUIDE-MIGRATION-V2.md` : procédure de passage des projets existants.
-- `acs-dev-guard` : étape 0 (lecture du niveau et du profil, défaut C2 si absent), routage vers le document 00, cas d'évaluation `applicabilite-niveau-c1`.
+- `acs-dev-guard` : étape 0 (lecture du niveau et du profil, analyse provisoire si la classification manque), routage vers le document 00, cas d'évaluation `applicabilite-niveau-c1`.
 
 ### Changed
 
@@ -31,9 +31,18 @@
 - `05`, `06`, `12`, `14`, `16`, `18`, `01`, `MATRICE-ADOPTION` : alignement sur les niveaux (ASVS L1/L2/L2+L3, threat model, jalon de charge, classification à J0 et revalidation à chaque porte, fréquence d'auto-audit, golden paths par profil et paramétrés par niveau, colonne Niveaux).
 - Parcours interactif : six invariants, niveaux et profils au module d'accueil, questions de quiz précisées par niveau (réponses inchangées), trois termes ajoutés au lexique.
 
+### Revue de la PR (intégrée avant publication)
+
+- **Classification** (`00`) : définitions des données personnelles ordinaires et limitées (admises en C1) et des données sensibles (toute donnée sensible classe en C3, quel que soit le volume) ; site public à faible risque admis en C1 ; nouvel usage élevant le niveau désactivé en production jusqu'à la mise en place des contrôles qui le protègent ; terminologie « pré-production » pour le C1 ; quatre cas de référence (§9).
+- **Séparation CI / production** (`07` §1 bis) : jobs de construction et de test hors de l'hôte de production à tous les niveaux, mutualisation C1 par ADR avec isolation démontrée, interdiction d'accès au socket Docker, aux volumes, aux identifiants et au réseau d'administration de la production ; déploiement en job distinct, seul destinataire des secrets de production.
+- **Écart léger** (`17` §3) : cinq éléments obligatoires (évaluation du risque, mesure compensatoire, propriétaire, échéance, approbation proportionnée) et exclusions (autorisation, secrets, isolation, audit, invariants).
+- **acs-dev-guard** : en l'absence de classification, analyse provisoire sans verdict global de conformité ; eval `classification-manquante`.
+- **Panneau de déploiement** (`07` §5) : ADR démontrant configuration versionnée, contrôles CI bloquants, maîtrise des secrets, traçabilité et reconstruction ; **C3** : Kubernetes HA comme architecture de référence, alternative admise par ADR, « trois nœuds » précisé (plan de contrôle, domaines de panne, stockage, entrée).
+- **Propagation** : DoD de `02` et entrée en MCO de `13` alignées ; seuil de `ACS-ARC-005` gradué ; dérogations de `04` renvoyées aux deux circuits ; invariant des secrets précisé (fichier chiffré SOPS admis, clé jamais versionnée) ; onboarding `01` aligné.
+
 ### Security
 
-- `09` : version minimale de NGINX portée de 1.25 (branche non maintenue) à **1.30.6** (branche stable 1.30) ; le contrôleur communautaire **ingress-nginx**, retiré par Kubernetes en mars 2026, est proscrit.
+- `09` : la version minimale chiffrée devient une **règle** — branche maintenue, niveau de correctifs validé contre les avis de sécurité, version exacte, source, date de vérification et empreinte consignées ; revue intermédiaire à chaque avis. NGINX vérifié au 12 décembre 2026 : **1.30.9** (la branche 1.25 citée jusqu'à la v1.2.1 n'est plus maintenue). Le contrôleur communautaire **ingress-nginx**, retiré par Kubernetes en mars 2026, est proscrit.
 
 ## v1.2.1 — 11 juillet 2026
 
