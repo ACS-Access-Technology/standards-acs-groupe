@@ -15,7 +15,7 @@
 | Unitaires | Développeurs | Règles métier, tous les cas limites des grilles/seuils | La base — majoritaires, rapides |
 | Intégration | Développeurs + QA | Contrats de modules, flux outbox → consommateur, autorisations + **isolation des données au niveau base** (une entité A ne lit jamais une donnée d'entité B, testé dans la base elle-même) | Le cœur de la confiance |
 | E2E | QA | Les parcours critiques du dossier fonctionnel uniquement | Peu nombreux, stables |
-| Non-fonctionnels | QA + DevOps | Charge (concurrence totale, **jalon bloquant** avant mise en production), sécurité (DAST), accessibilité, compatibilité | Selon l'analyse de risques |
+| Non-fonctionnels | QA + DevOps | Charge (concurrence totale, **jalon bloquant** avant mise en production [C2+], et pour tout module critique (§13) quel que soit le niveau ; [SHOULD · C1] sinon), sécurité (DAST), accessibilité, compatibilité | Selon l'analyse de risques |
 
 Règles :
 
@@ -38,7 +38,7 @@ Couvre au minimum : références directes non sécurisées (IDOR), contrôle d'a
 
 - **Entrée en test système** : build déployé en environnement de test, données chargées, tests unitaires et d'intégration verts, périmètre du lot gelé.
 - **Sortie de test système / entrée en recette** : 100 % des cas prévus exécutés, 0 anomalie bloquante ou majeure ouverte, mineures documentées et acceptées, régression verte.
-- **Sortie de recette** (= autorisation de mise en production) : PV de recette signé + résultats des tests de charge + rapport du test d'intrusion initial.
+- **Sortie de recette** (= autorisation de mise en production) : PV de recette signé + résultats des tests de charge lorsqu'ils sont bloquants (C2+, module critique) + rapport du test d'intrusion initial.
 - On ne « négocie » pas un critère en cours de phase : si un critère est intenable, on le change formellement (décision tracée), on ne le contourne pas.
 
 ## 6. Gestion des anomalies
@@ -86,6 +86,8 @@ Couvre au minimum : références directes non sécurisées (IDOR), contrôle d'a
 - **Rollback** : le scénario de retour arrière du release plan (`10-gabarits.md`) est **exécuté en pré-production avant chaque release majeure** — applicatif et données (expand/contract) : on prouve qu'on sait revenir, on ne l'espère pas.
 
 ## 13. Critères de sortie modulés par la criticité métier
+
+> La criticité métier d'un **module** (ci-dessous) est distincte du niveau de criticité de la **plateforme** (C1, C2, C3 — `00-classification-plateformes.md`). Le niveau de la plateforme fixe le plancher ; l'analyse de risques module par module le durcit à l'intérieur de la plateforme. Un module critique d'une plateforme C1 reçoit les exigences « Critique » ci-dessous. Le jalon de charge est bloquant **[C2+]** et recommandé **[SHOULD · C1]**.
 
 Les critères du §5 sont un **plancher commun** ; l'analyse de risques du §1 les durcit ou permet un allègement tracé — tester tout au même niveau gaspille l'effort là où le risque est faible et en manque là où il est critique.
 

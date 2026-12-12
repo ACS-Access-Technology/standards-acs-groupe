@@ -1,6 +1,6 @@
 # Attestation de fin de parcours
 
-Générée quand les 19 modules sont marqués terminés.
+Générée quand les 20 modules sont marqués terminés.
 
 ## Deux natures d'attestation — ne pas confondre
 

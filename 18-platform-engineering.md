@@ -10,9 +10,9 @@
   - le **scan de secrets** pre-commit + CI (`03-workflow-git-revues.md` §7) ;
   - la **protection de branche** et les règles de revue (CODEOWNERS, merge interdit CI rouge) ;
   - les **policies par défaut** : deny-by-default, en-têtes de sécurité, configuration durcie de l'écosystème choisi ;
-  - les **gabarits** du corpus pré-copiés : `/docs/adr/`, `/docs/toolchain.md`, `MATRICE-ADOPTION.md`, registres de risques et dérogations (doc 17), SECURITY.md ;
+  - les **gabarits** du corpus pré-copiés : `/docs/classification.md`, `/docs/adr/`, `/docs/toolchain.md`, `MATRICE-ADOPTION.md`, registres de risques et dérogations (doc 17), SECURITY.md ;
   - la structure de tests (unitaires, contrat, suite sécurité) avec au moins un test de chaque type qui passe.
-- Un template existe **par type de composant** récurrent (service API, frontend, batch/worker, bibliothèque interne). Pas de template « universel » flou : un golden path est étroit et opinionné, c'est sa valeur.
+- Un template existe **par profil de plateforme** (`00-classification-plateformes.md` §4 : application web, API, client riche, mobile, site, données, SIG) et par type de composant récurrent (batch/worker, bibliothèque interne). Chaque template est **paramétré par le niveau de criticité** : le même dépôt généré en C1 embarque Docker Compose, l'environnement éphémère et la supervision minimale ; généré en C3, il embarque les manifestes Kubernetes, la politique d'admission et la pré-production. Pas de template « universel » flou : un golden path est étroit et opinionné, c'est sa valeur.
 - **Tout écart au golden path est une ADR.** Pas un jugement — une trace : l'écart justifié d'aujourd'hui est soit le bug de conformité de demain, soit l'amélioration du template de demain. Les ADR d'écart sont revues périodiquement par l'équipe plateforme : trois projets qui dévient au même endroit signalent un template à corriger, pas trois équipes fautives.
 
 ## 2. Templates versionnés et propagés

@@ -8,13 +8,13 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 
 | Jalon | Livrable de sortie | Critère de passage |
 |---|---|---|
-| J0 — Lancement | Note de lancement (business case, gouvernance, périmètre) | Validée par le sponsor |
+| J0 — Lancement | Note de lancement (business case, gouvernance, périmètre) + classification de la plateforme (niveau C1/C2/C3, profils) | Validée par le sponsor |
 | J1 — Fonctionnel | Dossier d'architecture fonctionnelle | Validation métier client écrite |
 | J2 — Technique | Dossier d'architecture technique | Checklist passée ; veille sécurité fraîche ; validation responsable technique |
-| J3 — Fondations | Socle exécutable (CI/CD, environnements, squelette modulaire) | Pipeline 8 étapes vert ; règles d'architecture vérifiées au build |
+| J3 — Fondations | Socle exécutable (CI/CD, environnements du niveau, squelette modulaire) | Pipeline 8 étapes vert ; règles d'architecture vérifiées au build ; environnements et hébergement conformes au niveau |
 | J4..n — Incréments | Modules livrés par lots | Definition of Done ; démo client ; tests du lot verts |
 | J(n+1) — Recette | PV de recette signé | 0 anomalie bloquante/majeure ; critères de sortie atteints |
-| J(n+2) — Production | Plateforme en prod + SECURITY.md publié | Checklist de déploiement ; supervision active ; tests de charge tenus |
+| J(n+2) — Production | Plateforme en prod + SECURITY.md publié | Checklist de déploiement ; supervision active ; tests de charge tenus [C2+, et tout module critique] |
 | J(n+3) — Clôture | Bilan + bascule en MCO | Transfert accepté par l'exploitation ; leçons reversées au standard |
 
 **Conséquences pour le développeur :**
@@ -22,6 +22,7 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 - Pas de développement sans dossier technique validé (J2). Si on te demande de coder avant, signale le risque en une phrase, puis trace la décision.
 - **On ne franchit pas une porte avec des critères non tenus** — on documente l'écart et le sponsor décide en connaissance de cause (dérogation écrite avec plan de résorption), ou on ne passe pas.
 - Le périmètre validé d'une porte franchie est **gelé** : un changement qui rouvre une porte franchie repasse par elle.
+- **Le niveau de criticité est revalidé à chaque porte** (`00-classification-plateformes.md` §3) : un reclassement vers le haut **constaté à une porte** s'applique à cette porte même — elle n'est franchie que si ses critères sont tenus au nouveau niveau, ou si chaque écart fait l'objet d'une dérogation ADR approuvée ; un reclassement **survenu entre deux portes** s'applique à la porte suivante, avec un plan de mise en conformité daté ; une fonctionnalité qui élève le niveau reste désactivée en production jusqu'à ses contrôles.
 
 ## 2. Definition of Ready d'un ticket (avant de coder)
 
@@ -73,13 +74,13 @@ Franchir une porte produit un **paquet de preuves archivé** (evidence log du pr
 
 | Porte | Preuves minimales attendues |
 |---|---|
-| J0 | Note de lancement signée par le sponsor |
+| J0 | Note de lancement signée par le sponsor + `/docs/classification.md` approuvé (`ACS-PRJ-001`) |
 | J1 | Dossier fonctionnel + validation métier écrite (mail ou PV) |
 | J2 | Dossier technique + checklist passée + trace de la veille sécurité + validation du responsable technique |
 | J3 | Lien CI pipeline vert + rapport des règles d'architecture au build |
 | J4..n | DoD cochée par module + compte rendu de démo + rapport de tests du lot |
 | J(n+1) | PV de recette signé + liste des anomalies avec statut |
-| J(n+2) | Checklist de déploiement + captures supervision active + rapport de charge + SECURITY.md publié |
+| J(n+2) | Checklist de déploiement + captures supervision active + rapport de charge [C2+, et tout module critique ; C1 : si le test a été réalisé] + SECURITY.md publié |
 | J(n+3) | PV de transfert exploitation + bilan + leçons reversées au standard |
 
 - Chaque preuve est datée, rattachée à son auteur et **conservée dans l'evidence log** — pas dans une boîte mail personnelle.

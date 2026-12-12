@@ -13,7 +13,7 @@
 
 ### 2. Attestation de fin de parcours (la preuve d'onboarding)
 
-- **Quoi** : à 19/19, générer une attestation exportable : nom du dev, profil, date, scores par module, version du corpus (v1.2), empreinte SHA-256 du JSON. Export JSON + rendu imprimable (PDF via impression navigateur).
+- **Quoi** : une fois tous les modules terminés (20 depuis la v2.0), générer une attestation exportable : nom du dev, profil, date, scores par module, version du corpus (lue dans CHANGELOG.md), empreinte SHA-256 du JSON. Export JSON + rendu imprimable (PDF via impression navigateur).
 - **Usage** : pièce jointe de la ligne « preuves d'onboarding » dans la matrice d'adoption du projet.
 - **Accepté quand** : le fichier exporté est recalculable/vérifiable (hash) et cité dans `01-onboarding-developpeur.md` comme preuve admise.
 

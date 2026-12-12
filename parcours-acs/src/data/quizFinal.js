@@ -3,7 +3,7 @@
 
 export const quiz = [
   {
-    q: "Un [MUST] est ignoré dans ta PR. Qu'est-ce qui est requis pour que ce soit accepté ?",
+    q: "Un [MUST] applicable à ton projet est ignoré dans ta PR, durablement (au-delà d'un écart léger de 30 jours). Qu'est-ce qui est requis pour que ce soit accepté ?",
     options: [
       "Rien, c'est au reviewer de trancher au cas par cas",
       "Une ADR approuvée consignant la dérogation",

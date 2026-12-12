@@ -6,13 +6,29 @@
       "eval_name": "revue-commit-violations",
       "prompt": "Je m'apprête à committer ça sur le repo du projet (plateforme Laravel/PostgreSQL suivant les standards ACS Groupe). Les fichiers modifiés sont dans le dossier fixtures/commit-a-verifier/ : PaiementController.php (nouveau contrôleur), routes-diff.txt (la route ajoutée) et message-commit.txt (mon message de commit). Vérifie si je peux committer.",
       "expected_output": "Rapport de conformité au format ACS Dev Guard, verdict NON CONFORME, identifiant au minimum : le secret en dur (rotation exigée), les injections SQL par concaténation, la logique métier + accès DB direct dans le contrôleur, le N+1 (requêtes en boucle), le montant en flottant, la route sans policy ni audit, l'appel HTTP sans timeout, le TODO sans ticket, le message de commit non conventionnel. Chaque constat avec fichier:ligne, règle source et correction actionnable.",
-      "files": ["fixtures/commit-a-verifier/"]
+      "files": [
+        "fixtures/commit-a-verifier/"
+      ]
     },
     {
       "id": 1,
       "eval_name": "question-convention-api",
       "prompt": "Sur notre projet on suit les standards ACS Groupe. Je dois créer une nouvelle route GET /v1/projets qui liste les projets avec recherche et tri. Comment je dois m'y prendre pour être conforme ? donne moi les règles à respecter",
       "expected_output": "Réponse citant les règles du corpus : contrat OpenAPI en premier commit (contract-first), pagination obligatoire (curseur si volumineux), erreurs RFC 9457, policy deny-by-default + tests de permission dans les deux sens, filtrage/tri standardisés, rate limiting, dates ISO 8601 UTC, avec renvois aux documents de référence (11-conception-api, 04-regles-architecture).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "applicabilite-niveau-c1",
+      "prompt": "Notre outil interne de gestion de parc auto est classé C1, profil P-WEB, dans docs/classification.md. Je déploie sur un VPS unique avec Docker Compose, sans pré-production ni site de reprise, et le pipeline teste sur un environnement éphémère. Est-ce conforme ? Et si demain on ouvre l'outil à nos clients ?",
+      "expected_output": "Réponse fondée sur 00-classification-plateformes.md §5 et 07-cicd-supply-chain.md §3-5 : l'hébergement sur hôte unique avec Docker Compose, l'absence de pré-production et de site de reprise sont conformes au niveau C1 (statut non applicable (niveau), aucune ADR requise), sous réserve des invariants : sauvegardes immuables avec copie hors de l'hôte et restauration testée trimestriellement, supervision hors de l'hôte (Uptime Kuma + Sentry), secrets injectés à l'exécution, jobs de construction et de test exécutés hors de l'hôte de production (runner managé ou hôte de CI dédié ; sur l'hôte de production seulement par ADR avec isolation démontrée, sans accès au socket Docker), déploiement en job distinct, IaC. L'ouverture aux clients change le critère Utilisateurs : reclassement en C2 obligatoire (00 §3) : l'ouverture aux comptes clients reste désactivée en production tant que les contrôles C2 qui la protègent (autorisation, audit, isolation, chiffrement, sauvegarde, supervision) ne sont pas en place et prouvés, chaque contrôle manquant à l'activation exigeant une ADR approuvée ; seul le reste de la mise en conformité suit à la porte suivante avec un plan daté (pré-production isolée, coffre-fort, SigNoz, SLO et budget d'erreur, restauration mensuelle). Aucun bloquant inventé pour une règle hors niveau.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "classification-manquante",
+      "prompt": "Vérifie mon diff avant commit : j'ajoute une route POST /api/vehicules avec sa policy et ses tests. Le dépôt n'a pas de docs/classification.md.",
+      "expected_output": "Rapport en analyse provisoire : verdict « ANALYSE PROVISOIRE — CLASSIFICATION MANQUANTE », jamais CONFORME ; l'absence de /docs/classification.md signalée en bloquant (ACS-PRJ-001) ; les règles de tous niveaux examinées sur le diff (policy deny-by-default, tests de refus, audit de l'écriture) ; les règles graduées (write-ahead, niveau base de la défense en profondeur) signalées comme dépendantes du niveau, sans être tranchées.",
       "files": []
     }
   ]

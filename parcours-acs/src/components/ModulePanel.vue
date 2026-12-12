@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { modules } from '../data/modules.js'
 import { lectures } from '../data/lectures.js'
 import { quiz } from '../data/quiz.js'
@@ -24,12 +24,24 @@ const quizDisponible = ref(true)
 const quizReussi = computed(() => (props.progression?.quizScore || 0) >= 75)
 
 const versionCourante = ref(null)
-onMounted(async () => { versionCourante.value = await versionActuelle() })
+// Accessibilité clavier : le focus entre dans la fiche à l'ouverture et revient à l'élément
+// d'origine à la fermeture (Échap fonctionne donc dès l'ouverture au clavier).
+const boutonFermer = ref(null)
+let elementOrigine = null
+onMounted(async () => {
+  elementOrigine = document.activeElement
+  boutonFermer.value?.focus()
+  versionCourante.value = await versionActuelle()
+})
+onBeforeUnmount(() => { if (elementOrigine?.focus) elementOrigine.focus() })
+// Score de la dernière tentative échouée, distinct du score validé conservé dans la progression.
+const scoreEchec = ref(null)
 const estObsolete = computed(() =>
   !!(props.progression?.versionCorpus && versionCourante.value && props.progression.versionCorpus !== versionCourante.value)
 )
 
-function surEchecQuiz() {
+function surEchecQuiz(donnees) {
+  scoreEchec.value = donnees?.score ?? null
   quizOuvert.value = false
   quizDisponible.value = false
 }
@@ -56,12 +68,12 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
 </script>
 
 <template>
-  <div class="voile" @click.self="emit('fermer')">
+  <div class="voile" @click.self="emit('fermer')" @keydown.esc="emit('fermer')">
     <div class="fiche">
 
       <!-- Colonne principale -->
       <div class="principale">
-        <button class="fermer" @click="emit('fermer')"><X :size="18" /></button>
+        <button ref="boutonFermer" type="button" class="fermer" aria-label="Fermer la fiche" @click="emit('fermer')"><X :size="18" /></button>
 
         <div class="espace-noeud" aria-hidden="true"></div>
 
@@ -115,7 +127,18 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
         </div>
 
         <p v-if="progression?.termine && estObsolete" class="verrou obsolete">
-          <AlertTriangle :size="14" class="inline-ico" /> Validé sur une version antérieure du corpus (le contenu a évolué depuis). Ta validation reste enregistrée ; relis le module si tu veux la rafraîchir.
+          <AlertTriangle :size="14" class="inline-ico" /> Validé sur une version antérieure du corpus (le contenu a évolué depuis). Ta validation reste enregistrée ; relis le module puis repasse le quiz pour la rafraîchir.
+        </p>
+        <button
+          v-if="progression?.termine && estObsolete && questionsQuiz.length && quizDisponible"
+          type="button"
+          class="valider"
+          @click="quizOuvert = true"
+        >
+          <CheckCircle2 :size="18" />Repasser le quiz sur la version actuelle
+        </button>
+        <p v-else-if="progression?.termine && estObsolete && questionsQuiz.length && !quizDisponible" class="verrou">
+          Quiz non réussi ({{ scoreEchec ?? 0 }} %). Ta validation antérieure reste enregistrée ; referme la fiche puis rouvre-la pour retenter.
         </p>
         <button
           v-if="progression?.termine || (toutCoche && quizReussi)"
@@ -134,7 +157,7 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
           <CheckCircle2 :size="18" />Lancer le quiz de validation
         </button>
         <p v-else-if="toutCoche && questionsQuiz.length && !quizDisponible" class="verrou">
-          Quiz non réussi ({{ progression?.quizScore ?? 0 }} %). Referme la fiche puis rouvre-la pour retenter.
+          Quiz non réussi ({{ scoreEchec ?? 0 }} %). Referme la fiche puis rouvre-la pour retenter.
         </p>
         <button v-else class="valider" disabled>
           <CheckCircle2 :size="18" />Coche les objectifs pour terminer ({{ objectifsCoches }}/{{ module.objectifs.length }})
@@ -196,8 +219,11 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
 .fiche {
   max-width: 1350px; margin: 0 auto; padding: 110px 32px 110px;
   display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px;
-  transition: all .6s ease;
+  transition: opacity .6s ease, transform .6s ease;
   animation: apparait .3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fiche { transition: none; animation: none; }
 }
 @keyframes apparait { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 980px) { .fiche { grid-template-columns: 1fr; gap: 28px; } }

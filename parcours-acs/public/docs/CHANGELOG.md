@@ -1,5 +1,60 @@
 # Changelog du corpus
 
+## v2.0.0 — 12 décembre 2026
+
+> **Motif** : la v1.x imposait les mêmes exigences à toutes les plateformes. Un outil interne hébergé sur un hôte unique se retrouvait hors standard dès sa conception (Kubernetes trois nœuds, site de reprise, quatre environnements, write-ahead généralisé), et chaque projet de petite taille ouvrait des dérogations en série — ce que le corpus qualifie lui-même de sujet de refonte (`17-registre-risques-derogations.md` §4). La v2.0 rend le standard **proportionné au niveau de criticité et au type de plateforme**, sans affaiblir les invariants.
+>
+> **Impact** : changement majeur. Aucune exigence n'est retirée pour les plateformes C3 ; des exigences deviennent non applicables aux niveaux C1 et C2 ; de nouvelles exigences s'appliquent à tous (classification, runners auto-hébergés, secrets hors du code comme invariant, profils mobile et site).
+>
+> **Entrée en vigueur** : immédiate pour tout nouveau projet. Projets existants : classification et mise à jour de la matrice d'adoption à la **prochaine porte** (`GUIDE-MIGRATION-V2.md`).
+>
+> **Décision** : `docs/adr/ADR-001-standard-v2-proportionnalite.md` (publiée aussi sur le site du parcours) — trace de chaque exigence [MUST] rendue non applicable à un niveau et de la mesure qui la remplace.
+>
+> **Preuve attendue** : `/docs/classification.md` approuvé (`ACS-PRJ-001`) et matrice d'adoption au format v2.0 (colonne Niveaux, statuts `non applicable (niveau)` / `non applicable (profil)` / `écart léger`).
+
+### Added
+
+- `00-classification-plateformes.md` : niveaux de criticité **C1** (outil interne), **C2** (plateforme client ou publique), **C3** (système critique ou souverain) ; grille de classement à cinq critères avec règle du maximum ; profils de plateforme **P-WEB, P-API, P-FRONT, P-MOB, P-SITE, P-DATA, P-SIG** avec contrôles retirés et activés ; matrice d'applicabilité par niveau (source d'autorité) ; équipe minimale et ordre de grandeur d'infrastructure par niveau ; contrôle `ACS-PRJ-001` ; gabarit `/docs/classification.md`.
+- Convention de marquage **[C2+]** / **[C3]**, combinable avec [MUST]/[SHOULD]/[MAY] ; statuts de matrice `non applicable (niveau)`, `non applicable (profil)` et `écart léger`.
+- `07` §1 bis : séparation entre CI et production, job de déploiement distinct, conditions d'usage des **runners auto-hébergés** (éphémères, dépôts privés uniquement).
+- `07` §5 : cible d'hébergement par niveau (C1 hôte unique + Docker Compose + Ansible ; C2 production et pré-production séparées ; C3 Kubernetes HA de référence) et règles communes (non-root, default-deny, CIS, SSH par clé).
+- `09` §1 bis : table d'outillage **mobile** (Kotlin, Swift, Flutter) et **site statique / CMS** ; référentiel OWASP MASVS pour le profil mobile.
+- `09` §4 : règle de version minimale de sécurité et revue trimestrielle datée.
+- `17` §3 : **deux circuits de dérogation** — écart léger (règle [SHOULD] ou écart temporaire ≤ 30 jours, une ligne dans la matrice) et dérogation ADR ; un invariant ne se déroge que par ADR.
+- `GUIDE-MIGRATION-V2.md` : procédure de passage des projets existants.
+- `acs-dev-guard` : étape 0 (lecture du niveau et du profil, analyse provisoire si la classification manque), routage vers le document 00, cas d'évaluation `applicabilite-niveau-c1`.
+
+### Changed
+
+- **Invariants** (README) : ramenés à six règles valables à toute taille — Zero Trust, journalisation, chaîne d'approvisionnement, sauvegardes immuables (avec copie hors de l'hôte), **secrets hors du code** (nouvel invariant), supervision hors production. La défense en profondeur à trois niveaux et l'audit write-ahead deviennent des exigences graduées ; l'outbox s'applique dès qu'une plateforme publie des événements.
+- `04` : outbox conditionnée à l'existence d'événements asynchrones ; audit gradué (append-only partout, write-ahead + WORM en C2+, refus 503 en C3) ; niveau base de la défense en profondeur obligatoire en C3 et pour tout multi-tenant.
+- `07` : environnements par niveau (2 / 3 / 4) ; étape 7 du pipeline sur environnement éphémère en C1 ; bleu/vert ou canary réservé au C3 ; SLSA L2 à tous les niveaux, L3 en cible C3 ; policy-as-code graduée ; secrets C1 par la plateforme CI ou SOPS + age.
+- `08` : pile de supervision graduée ; SLO et budget d'erreur en C2+ ; RPO/RTO de référence par niveau ; restauration trimestrielle en C1 ; reconstruction de l'hôte par IaC exercée annuellement en C1/C2 à la place de la bascule DR ; astreinte par niveau.
+- `05`, `06`, `12`, `14`, `16`, `18`, `01`, `MATRICE-ADOPTION` : alignement sur les niveaux (ASVS L1/L2/L2+L3, threat model, jalon de charge, classification à J0 et revalidation à chaque porte, fréquence d'auto-audit, golden paths par profil et paramétrés par niveau, colonne Niveaux).
+- Parcours interactif : six invariants, niveaux et profils au module d'accueil, questions de quiz précisées par niveau (réponses inchangées), trois termes ajoutés au lexique.
+
+### Revue de la PR (intégrée avant publication)
+
+- **Classification** (`00`) : définitions des données personnelles ordinaires et limitées (admises en C1) et des données sensibles (toute donnée sensible classe en C3, quel que soit le volume) ; site public à faible risque admis en C1 ; nouvel usage élevant le niveau désactivé en production jusqu'à la mise en place des contrôles qui le protègent ; terminologie « pré-production » pour le C1 ; quatre cas de référence (§9).
+- **Séparation CI / production** (`07` §1 bis) : jobs de construction et de test hors de l'hôte de production à tous les niveaux, mutualisation C1 par ADR avec isolation démontrée, interdiction d'accès au socket Docker, aux volumes, aux identifiants et au réseau d'administration de la production ; déploiement en job distinct, seul destinataire des secrets de production.
+- **Écart léger** (`17` §3) : cinq éléments obligatoires (évaluation du risque, mesure compensatoire, propriétaire, échéance, approbation proportionnée) et exclusions (autorisation, secrets, isolation, audit, invariants).
+- **acs-dev-guard** : en l'absence de classification, analyse provisoire sans verdict global de conformité ; eval `classification-manquante`.
+- **Panneau de déploiement** (`07` §5) : ADR démontrant configuration versionnée, contrôles CI bloquants, maîtrise des secrets, traçabilité et reconstruction ; **C3** : Kubernetes HA comme architecture de référence, alternative admise par ADR, « trois nœuds » précisé (plan de contrôle, domaines de panne, stockage, entrée).
+- **Revue CodeRabbit** : seuils C1 alignés (restauration < 120 jours, comparaison avec l'auto-audit précédent, revue de service trimestrielle, game day semestriel réservé au C3), jalon de charge gradué dans `05`, policy-as-code [MUST] en C1, question de quiz précisée par profil, indices d'objectifs du parcours préservés, lexique ASVS aligné, ADR-001 du corpus.
+- **Relecture CodeRabbit (seconde passe)** : marquage de niveau limité à la clause qu'il suit (`16`) ; périmètre write-ahead complet dans `ACS-ARC-004` ; threat model C1 dans `ACS-SEC-003` ; jalon de charge gradué aux portes (`12`, `ACS-TST-004`) ; outbox et isolation conservées pour un P-SITE qui publie des événements ou est multi-tenant ; reclassement constaté à une porte applicable à cette porte ; MASVS v2 par niveau (MAS-L1, MAS-L2, MAS-L2 + MAS-R) ; secrets exclus des sorties `--diff` Ansible (`diff: false`, `no_log: true`) ; RTO C1 en heures ouvrées ; invariants et exclusions exigeant une ADR au passage de porte ; guide de migration complété (exigences C3 renforcées, report des preuves de la matrice) ; ADR-001 complétée (cadences C1, risques acceptés) ; parcours : quiz et lectures alignés, possibilité de repasser le quiz d'un module validé sur une version antérieure.
+- **Relecture finale** : ASVS — **exception C1** explicite (L1 complété par les exigences de niveau 2 des chapitres *Authorization* et *Data Protection* pour les données personnelles ordinaires) ; invariant **Zero Trust** reformulé (toute ressource protégée authentifiée et autorisée, accès anonymes déclarés et limités aux ressources publiques) ; restauration exprimée en **intervalle maximal** entre deux restaurations (30 jours C2+, 120 jours C1 — choix assumé), identique dans `00`, `08`, `14`, `16` et la matrice.
+- **Toolchain** (`09` §4) : versions vérifiées le 12 décembre 2026 contre les sources officielles, avec état du support — PHP 8.4 (8.3 admis jusqu'au 31/12/2027), Laravel 13 (Laravel 12 en fin de sécurité le 24/02/2027), Livewire 4, PostgreSQL 16.16 (support jusqu'au 09/11/2028), **Valkey 9 en remplacement de Redis 7.2** (fin de vie annoncée au 28/02/2026), NGINX 1.30.9 ; lignes non revérifiées marquées comme telles.
+- **Parcours** : module **« Niveaux et profils »** (document 00) avec quatre objectifs et quatre questions de quiz ; le parcours compte 20 modules, l'attestation exige désormais ce module (progressions existantes conservées) ; publication par **liste explicite** des documents (`sync-docs.mjs`), copies non publiées retirées du site (fichier de consignes d'assistant, revue de complétude, directives d'implémentation).
+- **Édition Word** : `Standards-Developpement-ACS-Groupe.docx` régénérée en v2.0.0 par `scripts/gen-docx.py` (24 documents, contrôle documentaire avec version, empreinte des sources et visa d'approbation à apposer) ; le générateur est désormais versionné dans le dépôt.
+- **Relecture CodeRabbit (troisième passe)** : reclassement constaté à une porte appliqué à cette porte dans `12` et la matrice (dérogation ADR par écart) ; niveau base exigé en C3 pour tout profil avec base de données, et pour tout multi-tenant y compris P-SITE ; jalon de charge pour module critique reporté dans `00`, `16` et la matrice ; exception CI C1 par ADR reprise partout ; calendrier de sécurité de `06` aligné sur l'intervalle de restauration ; RTO C2 précisé (heures ouvrées sauf SLA étendu, alors astreinte) ; alerte obligatoire sur tout échec de sauvegarde planifiée ; auto-audit C1 couvrant toute la période depuis l'audit précédent ; revue de service C1 sur toute la période ; acs-dev-guard vérifie l'approbation de la classification ; guide de migration (exception CI C1, Gateway API) ; ADR-001 publiée sur le site ; parcours : ASVS, sites publics, quiz d'audit par niveau, focus clavier de la fiche, score de la tentative échouée, revalidation conservée lors de la fusion au login.
+- **Fichier de consignes d'assistant (CLAUDE.md)** : retiré du dépôt et du site ; le site ne publie plus que la liste explicite des documents du standard.
+- **Propagation** : DoD de `02` et entrée en MCO de `13` alignées ; seuil de `ACS-ARC-005` gradué ; dérogations de `04` renvoyées aux deux circuits ; invariant des secrets précisé (fichier chiffré SOPS admis, clé jamais versionnée) ; onboarding `01` aligné.
+
+### Security
+
+- `09` : versions de toutes les briques vérifiées le 12 décembre 2026 contre les sources des éditeurs (paquets Laravel, exports, ClamAV, Uptime Kuma, SigNoz, Wazuh, SOPS, OpenBao, Docker Engine, Kubernetes), Sentry auto-hébergé et age restant à confirmer.
+- `09` : la version minimale chiffrée devient une **règle** — branche maintenue, niveau de correctifs validé contre les avis de sécurité, version exacte, source, date de vérification et empreinte consignées ; revue intermédiaire à chaque avis. NGINX vérifié au 12 décembre 2026 : **1.30.9** (la branche 1.25 citée jusqu'à la v1.2.1 n'est plus maintenue). Le contrôleur communautaire **ingress-nginx**, retiré par Kubernetes en mars 2026, est proscrit.
+
 ## v1.2.1 — 11 juillet 2026
 
 > **Motif** : le repère calendaire (Jour 1 / Semaine 1 / Mois 1) dans le parcours d'onboarding suggérait un rythme imposé, alors que le principe du corpus est un parcours auto-rythmé (voir `parcours-acs`, terminaison conditionnée aux objectifs, pas à une date). **Impact** : terminologie uniquement, aucune règle [MUST]/[SHOULD]/[MAY] modifiée. **Entrée en vigueur** : immédiate. **Preuve attendue** : aucune (changement rédactionnel).

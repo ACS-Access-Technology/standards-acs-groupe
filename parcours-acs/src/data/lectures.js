@@ -12,15 +12,27 @@ export const profils = [
 export const lectures = {
   accueil: {
     junior: {
-      simple: "Le corpus, c'est le règlement du jeu : 7 règles jamais négociables et des documents qui expliquent comment on travaille ici. Tu n'as pas à tout retenir d'un coup — le parcours te les fait découvrir dans le bon ordre.",
+      simple: "Le corpus, c'est le règlement du jeu : 6 règles jamais négociables et des documents qui expliquent comment on travaille ici. Chaque plateforme reçoit un niveau (C1 outil interne, C2 client ou public, C3 critique) qui dit quelles règles s'appliquent à elle. Tu n'as pas à tout retenir d'un coup — le parcours te les fait découvrir dans le bon ordre.",
       analogie: "C'est le code de la route avant de conduire : tu n'apprends pas toutes les routes par cœur, tu apprends les règles qui évitent l'accident.",
       exemple: "Avant ta première PR, tu sauras déjà pourquoi on ne pousse jamais sur main et pourquoi un secret ne va jamais dans le code.",
     },
     intermediaire: {
-      resume: "Les 7 invariants (Zero Trust, défense en profondeur, journalisation totale, outbox, sauvegardes immuables, supervision hors production, supply chain maîtrisée), la convention [MUST]/[SHOULD] et la gouvernance du standard vivant.",
+      resume: "Les 6 invariants (Zero Trust, journalisation, supply chain maîtrisée, sauvegardes immuables, secrets hors du code, supervision hors production), les niveaux de criticité C1/C2/C3 et les profils de plateforme (doc 00), la convention [MUST]/[SHOULD] et la gouvernance du standard vivant.",
       piege: "Traiter le standard comme de la documentation indicative — il est contractuel : une Definition of Done non satisfaite = travail non terminé.",
     },
-    senior: { regle: "Tout est [MUST] sauf marquage contraire ; dérogation = ADR approuvée ; 7 invariants non négociables. Le README est la table d'orientation du corpus." },
+    senior: { regle: "Tout est [MUST] sauf marquage contraire, au niveau [C2+]/[C3] indiqué ; hors niveau = non applicable, pas une dérogation ; dérogation = écart léger ≤ 30 j ou ADR ; 6 invariants non négociables. Le README est la table d'orientation du corpus." },
+  },
+  classification: {
+    junior: {
+      simple: "Toutes les plateformes ne courent pas les mêmes risques. Avant de coder, on classe la plateforme : C1 pour un outil interne, C2 pour une plateforme livrée à un client ou ouverte à des utilisateurs avec un compte (un simple site vitrine public, sans compte ni paiement, reste C1), C3 pour un système critique ou de l'État. Ce niveau, avec le profil (web, API, mobile, site…), dit quelles règles du corpus s'appliquent.",
+      analogie: "C'est le permis de conduire : la même route, mais on n'exige pas le même permis pour une voiture, un camion et un bus de passagers.",
+      exemple: "Un outil interne de gestion de parc est C1. S'il traite un jour des données de santé, il devient C3, même avec trois utilisateurs : le critère le plus exigeant l'emporte.",
+    },
+    intermediaire: {
+      resume: "Grille à cinq critères et règle du maximum, données personnelles ordinaires admises en C1, site public sans compte ni paiement admis en C1, toute donnée sensible en C3, profils P-WEB à P-SIG qui retirent ou activent des contrôles, matrice d'applicabilité par niveau, équipe minimale, reclassement à chaque porte, nouvel usage désactivé jusqu'à ses contrôles.",
+      piege: "Croire qu'une règle hors niveau est une dérogation : elle est « non applicable », sans ADR. À l'inverse, classer en dessous de la grille est une dérogation, qui exige une ADR de la direction technique.",
+    },
+    senior: { regle: "Classement à J0 dans /docs/classification.md (ACS-PRJ-001), règle du maximum, revalidé à chaque porte ; reclassement constaté à une porte applicable à cette porte ; marquage [C2+]/[C3] limité à la clause qu'il suit ; la matrice du doc 00 §5 prévaut." },
   },
   onboarding: {
     junior: {
@@ -80,7 +92,7 @@ export const lectures = {
       resume: "Couches strictes vérifiées en CI, frontières de modules par contrat/événement, transactional outbox, migrations expand/contract, contract-first, audit write-ahead, défense en profondeur, doctrines de résilience et de cache, corrélation.",
       piege: "Publier un événement directement sur le bus — tout passe par la table outbox, écrite dans la même transaction que la donnée métier.",
     },
-    senior: { regle: "Couches + frontières vérifiées CI (refus souverain), outbox obligatoire, expand/contract, write-ahead 503, 3 niveaux d'autorisation, timeouts partout, retries idempotents, cache jamais source de vérité." },
+    senior: { regle: "Couches + frontières vérifiées CI (refus souverain), outbox dès qu'il y a événements, expand/contract, audit append-only (write-ahead C2+, 503 en C3), niveau base de l'autorisation en C3 et multi-tenant, timeouts partout, retries idempotents, cache jamais source de vérité." },
   },
   api: {
     junior: {
@@ -125,10 +137,10 @@ export const lectures = {
       exemple: "Tu veux ajouter un package trouvé sur un forum ? Justification, santé du projet, licence, scan, puis 7 jours de quarantaine. Pas d'exception.",
     },
     intermediaire: {
-      resume: "Revue bloquante sur zones sensibles avec grille explicite, threat model STRIDE versionné avant développement, ASVS L2 par défaut, veille CVE quotidienne scorée (CVSS + EPSS + exposition SBOM), SLA 72 h/7 j/30 j, security champions.",
+      resume: "Revue bloquante sur zones sensibles avec grille explicite, threat model STRIDE versionné avant développement, ASVS par niveau (L1 en C1 avec l'exception C1, L2 en C2, L2 et L3 sur l'authentification, le paiement et les secrets en C3), veille CVE quotidienne scorée (CVSS + EPSS + exposition SBOM), SLA 72 h/7 j/30 j, security champions.",
       piege: "Valider le type MIME déclaré par le client — c'est la signature de contenu qui fait foi, jamais ce que déclare le navigateur.",
     },
-    senior: { regle: "ASVS L2 défaut (L3 auth/paiement), revue sécurité bloquante ≤ 24 h ouvrées, SLA 72 h/7 j/30 j, exposition CVE < 1 h via SBOM, threat models dans /docs/threat-models/ liés aux PR." },
+    senior: { regle: "ASVS L1 en C1 (+ L2 Authorization et Data Protection si données personnelles ordinaires), L2 en C2, L2 + L3 auth/paiement/secrets en C3, revue sécurité bloquante ≤ 24 h ouvrées, SLA 72 h/7 j/30 j, exposition CVE < 1 h via SBOM, threat models dans /docs/threat-models/ liés aux PR." },
   },
   donnees: {
     junior: {
@@ -156,15 +168,15 @@ export const lectures = {
   },
   exploitation: {
     junior: {
-      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes tous les mois, pour de vrai.",
+      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes pour de vrai — au plus 30 jours d'écart entre deux restaurations en C2 et C3, au plus 120 jours en C1.",
       analogie: "Les caméras d'une banque ne sont pas stockées dans le coffre : si le coffre saute, les images restent.",
       exemple: "Une alerte te réveille à 3 h du matin sans que tu puisses rien faire ? C'est un bug d'alerting — elle sera corrigée ou supprimée sous 7 jours.",
     },
     intermediaire: {
-      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables restauration mensuelle réelle, rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
+      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables avec restauration réelle (intervalle maximal 30 jours en C2+, 120 jours en C1), rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
       piege: "Croire la sauvegarde « faite » parce que le fichier existe — seule la restauration testée (démarrage + intégrité applicative) compte.",
     },
-    senior: { regle: "Supervision hors prod non négociable, error budget appliqué, 3-2-1 object-lock + restau mensuelle consignée, DR semestrielle chronométrée vs RTO, actions postmortem prioritaires backlog." },
+    senior: { regle: "Supervision hors prod non négociable (pile graduée C1→C3), error budget en C2+, 3-2-1 object-lock + restau consignée (intervalle max. 30 j C2+, 120 j C1), DR semestrielle en C3, reconstruction IaC annuelle en C1/C2, actions postmortem prioritaires backlog." },
   },
   projet: {
     junior: {

@@ -16,9 +16,35 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "Une dérogation à un [MUST] exige :",
+      q: "Une dérogation durable (plus de 30 jours) à un [MUST], ou toute dérogation à un invariant, exige :",
       options: ["Un commentaire de code expliquant le choix", "Une ADR approuvée", "L'accord oral du tech lead", "Rien, si le délai presse"],
       correct: 1,
+    },
+  ],
+  classification: [
+    {
+      q: "Un outil interne, utilisé par trois collaborateurs, enregistre des données de santé. Son niveau est :",
+      options: ["C1, car il est interne", "C2, car il traite des données personnelles", "C3, car toute donnée sensible classe en C3", "Au choix de l'équipe"],
+      correct: 2,
+      explication: "Règle du maximum : le critère le plus exigeant l'emporte, et toute donnée sensible classe en C3 quel que soit le volume.",
+    },
+    {
+      q: "Une plateforme C1 n'a pas de site de reprise. Dans la matrice d'adoption, ce contrôle est :",
+      options: ["Une dérogation avec ADR", "Non applicable (niveau), sans ADR", "Non conforme", "Un écart léger de 30 jours"],
+      correct: 1,
+      explication: "Une règle hors du niveau de la plateforme est non applicable : ce n'est pas une dérogation.",
+    },
+    {
+      q: "Une nouvelle fonctionnalité va collecter des données sensibles sur une plateforme C1. Que fait-on ?",
+      options: ["On l'active et on reclasse à la porte suivante", "Elle reste désactivée en production tant que les contrôles du nouveau niveau qui la protègent ne sont pas en place", "On l'active si le client est d'accord", "Rien, le classement est figé à J0"],
+      correct: 1,
+      explication: "Un nouvel usage qui élève le niveau reste derrière un feature flag désactivé jusqu'à ses contrôles ; tout manque à l'activation exige une ADR.",
+    },
+    {
+      q: "Un site vitrine public avec un simple formulaire de contact, sans compte utilisateur, relève :",
+      options: ["Du niveau C1, profil P-SITE", "Du niveau C2, car il est public", "Du niveau C3", "D'aucun niveau"],
+      correct: 0,
+      explication: "Un site public à faible risque, sans compte ni paiement, relève de C1 ; un espace client ou un paiement le ferait passer en C2.",
     },
   ],
   onboarding: [
@@ -96,17 +122,17 @@ export const quiz = {
   ],
   archi: [
     {
-      q: "Un événement métier doit être publié :",
+      q: "Sur une plateforme qui publie des événements, un événement métier doit être publié :",
       options: ["Directement sur le bus dès qu'il se produit", "Via un transactional outbox, écrit dans la transaction métier", "Par un cron nocturne", "Seulement si l'event bus est disponible"],
       correct: 1,
     },
     {
-      q: "L'autorisation dans le standard est vérifiée :",
+      q: "Sur une application web de niveau C3 (profil P-WEB, avec base de données), l'autorisation est vérifiée :",
       options: ["Une seule fois, côté API gateway", "À trois niveaux indépendants : bordure, application, base de données", "Uniquement côté frontend", "Seulement pour les rôles admin"],
       correct: 1,
     },
     {
-      q: "Une action d'administration doit être journalisée :",
+      q: "Sur une plateforme de niveau C3, une action d'administration doit être journalisée :",
       options: ["Après exécution, si elle réussit", "Avant l'action (write-ahead) ; l'indisponibilité de l'audit refuse la requête", "Seulement en cas d'incident", "Uniquement pour les suppressions"],
       correct: 1,
     },
@@ -208,8 +234,8 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "Le standard exige combien d'environnements, au minimum ?",
-      options: ["Deux (dev, prod)", "Trois", "Quatre, jamais moins", "Un seul avec des feature flags"],
+      q: "Pour une plateforme de niveau C3, combien d'environnements le standard exige-t-il ?",
+      options: ["Deux (dev, prod)", "Trois", "Quatre, dont le site de reprise", "Un seul avec des feature flags"],
       correct: 2,
     },
     {
@@ -225,8 +251,8 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "La règle de sauvegarde retenue par le standard est :",
-      options: ["3-2-1 avec verrou d'écriture, restauration testée mensuellement", "Une copie quotidienne suffit", "Sauvegarde manuelle avant chaque déploiement", "Aucune règle formelle, au cas par cas"],
+      q: "Pour une plateforme de niveau C2 ou C3, la règle de sauvegarde retenue par le standard est :",
+      options: ["3-2-1 avec verrou d'écriture, restauration testée au plus tous les 30 jours", "Une copie quotidienne suffit", "Sauvegarde manuelle avant chaque déploiement", "Aucune règle formelle, au cas par cas"],
       correct: 0,
     },
     {
@@ -271,7 +297,7 @@ export const quiz = {
   ],
   audit: [
     {
-      q: "L'auto-audit du corpus se fait à quelle fréquence ?",
+      q: "Pour une plateforme de niveau C2 ou C3, l'auto-audit se fait à quelle fréquence ?",
       options: ["Annuelle uniquement", "Trimestrielle", "Une seule fois, à la mise en production", "Mensuelle sur tous les contrôles"],
       correct: 1,
     },

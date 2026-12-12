@@ -1,5 +1,7 @@
 # 04 — Règles d'architecture (bloquantes, vérifiées en CI)
 
+> **Applicabilité** : les règles de ce document s'appliquent selon le niveau de criticité et le profil de la plateforme (`00-classification-plateformes.md` §4-5). Les profils P-FRONT et P-MOB n'appliquent pas les règles serveur (§1, §3, §4, §7.3, §14), portées par l'API qu'ils consomment ; le profil P-SITE n'applique le §3 que s'il publie des événements asynchrones (webhook différé, file), et le §14 que s'il est multi-tenant.
+>
 > Ces règles sont vérifiées mécaniquement par l'outil de tests d'architecture de la stack (Deptrac, dependency-cruiser, ArchUnit… — voir `09-toolchain.md`). Une violation fait échouer la CI : **la CI est souveraine**, une PR fonctionnellement correcte mais en violation d'architecture est refusée.
 
 ## 1. Découpage en couches contrôlées
@@ -16,8 +18,9 @@
 2. Lectures inter-modules : **read model dédié ou méthode batch du contrat**. Un appel de contrat dans une boucle = PR refusée.
 3. Les modules sont des périmètres fonctionnels **activables par configuration**, contrôlés sur chaque route par un middleware dédié — masquer une entrée de menu sans couper/protéger la route ne protège rien.
 
-## 3. Événements : transactional outbox obligatoire
+## 3. Événements : transactional outbox (dès que la plateforme publie des événements)
 
+- La règle s'applique **à tout niveau**, dès que la plateforme publie un événement asynchrone (bus, file, webhook sortant différé). Une plateforme sans événement asynchrone n'a pas d'outbox : elle n'en crée pas par principe, et elle en crée une dans la PR qui introduit son premier événement.
 - Publication d'événements **uniquement** via la table outbox, écrite **dans la transaction métier**. Publication directe sur le bus = PR refusée. Valable quel que soit le bus (Redis Streams, Kafka, RabbitMQ, NATS…).
 - Le relais outbox → bus est une commande planifiée avec reprise sur incident et plafond de tentatives.
 - Tout événement a un **schéma versionné** (JSON Schema, Avro ou Protobuf selon la stack) ; toute évolution est **additive** ; toute rupture crée `EventV2` avec double publication transitoire.
@@ -36,19 +39,23 @@
 - Chaque route sensible cumule : authentification, MFA, rôle, module actif.
 - Les comptes de service (outils tiers, agents IA) traversent les **mêmes couches de défense** que les humains et sont audités à l'identique : toute porte de service est proscrite.
 
-## 6. Audit write-ahead
+## 6. Audit (gradué par niveau)
 
-- Toute action métier écrit son entrée d'audit **avant** exécution (write-ahead) ; sur le périmètre d'administration, l'indisponibilité du journal **refuse la requête** (503). Le middleware d'audit est en tête de chaîne de priorité.
-- Ajouter une action sans audit est un **bug de sécurité**, pas un oubli.
-- Journal append-only, rétention distincte et prolongée, copie sur stockage WORM ; la consultation des adresses IP d'audit est réservée au rôle technique par permission dédiée.
+- **Tous niveaux** : toute action d'écriture produit une entrée d'audit (qui, quoi, quand, depuis où) dans un journal **append-only**. Ajouter une action sans audit est un **bug de sécurité**, pas un oubli.
+- **[C1]** Écriture de l'audit dans la même transaction que l'action ; write-ahead sur le périmètre d'administration [SHOULD]. Le journal est inclus dans les sauvegardes immuables.
+- **[C2+]** Write-ahead (audit écrit **avant** exécution) sur le périmètre d'administration et les actions sensibles ; copie du journal sur stockage WORM.
+- **[C3]** Write-ahead sur **toute action métier** ; sur le périmètre d'administration, l'indisponibilité du journal **refuse la requête** (503). Le middleware d'audit est en tête de chaîne de priorité.
+- Rétention distincte et prolongée ; la consultation des adresses IP d'audit est réservée au rôle technique par permission dédiée.
 
-## 7. Défense en profondeur (trois niveaux indépendants)
+## 7. Défense en profondeur
+
+**Tous niveaux** : bordure et application (1 et 2 ci-dessous). **Niveau base (3)** : obligatoire **[C3]** pour toute plateforme qui possède sa propre base de données (profil P-SITE compris), et pour toute plateforme multi-tenant quel que soit son niveau ou son profil (§14) ; [SHOULD] pour les autres plateformes C2 ; non applicable aux profils P-FRONT et P-MOB (portée par l'API consommée) et aux sites C1 et C2 mono-tenant.
 
 1. **Bordure** (reverse proxy) : TLS, en-têtes de sécurité, CSP à nonce par requête, limitation de débit, analyse antivirale des uploads avant stockage.
 2. **Application** : policies deny-by-default, middlewares de rôle/MFA/module.
 3. **Base de données** : isolation au niveau du moteur (Row-Level Security ou équivalent du SGBD) en refus par défaut.
 
-La compromission d'un niveau laisse les deux autres intacts. La RLS est une couche **supplémentaire**, jamais la seule (leçon CVE-2025-8713).
+Quand les trois niveaux s'appliquent, la compromission d'un niveau laisse les deux autres intacts. La RLS est une couche **supplémentaire**, jamais la seule (leçon CVE-2025-8713).
 
 ## 8. Feature flags
 
@@ -101,8 +108,9 @@ La compromission d'un niveau laisse les deux autres intacts. La RLS est une couc
 
 ## 16. Dérogations
 
-- Toute dérogation à ces règles exige une **ADR** (gabarit dans `10-gabarits.md`) approuvée par le responsable technique humain, versionnée dans `/docs/adr/`. L'agent IA propose, l'humain décide.
+- Une règle hors du niveau ou du profil du projet est `non applicable` (`00-classification-plateformes.md` §1) : ce n'est pas une dérogation.
+- Toute dérogation à une règle applicable suit l'un des deux circuits de `17-registre-risques-derogations.md` §3 : l'**écart léger**, dans ses conditions strictes, ou l'**ADR** (gabarit dans `10-gabarits.md`) approuvée par le responsable technique humain, versionnée dans `/docs/adr/`. Une règle d'autorisation, d'isolation ou d'audit ne relève jamais de l'écart léger. L'agent IA propose, l'humain décide.
 
 ## Definition of Done — architecture
 
-DoD commune (`02-standards-de-code.md`) + : tests d'architecture verts ; tests de permission des deux côtés (accès accordé ET refusé) ; schéma d'événement versionné si événement touché ; feature flag documenté ; aucune requête N+1 introduite (vérifié au profiler sur la pré-prod) ; diagrammes C4/data-flow mis à jour si l'architecture change ; registre des dépendances externes mis à jour si un appel sortant est ajouté.
+DoD commune (`02-standards-de-code.md`) + : tests d'architecture verts ; tests de permission des deux côtés (accès accordé ET refusé) ; schéma d'événement versionné si événement touché ; feature flag documenté ; aucune requête N+1 introduite (vérifié au profiler sur la pré-production, ou sur l'environnement éphémère en C1) ; diagrammes C4/data-flow mis à jour si l'architecture change ; registre des dépendances externes mis à jour si un appel sortant est ajouté.

@@ -119,14 +119,22 @@ function fusionner(distante) {
     const fusionne = { ...base }
     const autreEstServeur = autre?.scoreSource === 'server'
     const baseEstServeur = fusionne?.scoreSource === 'server'
-    const autreGagne = autreEstServeur && !baseEstServeur
-      ? true
-      : (autreEstServeur === baseEstServeur && (autre?.quizScore ?? -1) > (fusionne.quizScore ?? -1))
+    // Revalidation sur une version plus récente du corpus : quand les deux scores portent sur
+    // des versions différentes, la tentative la plus récente l'emporte, avec sa provenance
+    // d'origine (un score client reste « client » et sera revalidé par le hook serveur à
+    // l'envoi de la file) — sinon l'ancien score serveur effacerait la revalidation.
+    const versionsDifferentes = !!(autre?.versionCorpus && fusionne?.versionCorpus && autre.versionCorpus !== fusionne.versionCorpus)
+    const autreGagne = versionsDifferentes
+      ? new Date(autre?.quizDate || 0).getTime() > new Date(fusionne?.quizDate || 0).getTime()
+      : autreEstServeur && !baseEstServeur
+        ? true
+        : (autreEstServeur === baseEstServeur && (autre?.quizScore ?? -1) > (fusionne.quizScore ?? -1))
     if (autreGagne) {
       fusionne.quizScore = autre.quizScore
       fusionne.quizDate = autre.quizDate
       fusionne.versionCorpus = autre.versionCorpus
       fusionne.scoreSource = autre.scoreSource
+      if (autre.reponses) fusionne.reponses = autre.reponses
     }
     locale[module] = fusionne
   }
@@ -185,7 +193,7 @@ function reinitialiser() {
         />
         <span v-else class="logo-texte"><b class="a">A</b><b class="c">C</b><b class="s">S</b> <b class="c">GROUP</b></span>
         <div>
-          <h1>Parcours développeur <span>Standards ACS Groupe v1.2</span></h1>
+          <h1>Parcours développeur <span>Standards ACS Groupe v2.0</span></h1>
           <p>Suis le chemin, ouvre chaque module, coche les objectifs. Un module se débloque quand ses prérequis sont terminés.</p>
         </div>
       </div>

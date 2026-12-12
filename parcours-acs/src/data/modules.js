@@ -1,15 +1,27 @@
-// Carte du parcours — chaque module = un document du corpus ACS Groupe v1.1
+// Carte du parcours — chaque module = un document du corpus ACS Groupe v2.0
 // Positions en % du canevas (flux diagonal bas-gauche → haut-droite, façon cursus Grafikart)
 
 export const modules = [
   {
     id: 'accueil', doc: 'README.md', titre: 'Le standard ACS', icone: 'Landmark', couleur: '#1b2a9e', x: 7, y: 84,
     etape: 'Départ', prerequis: [], essentiel: true,
-    resume: "Pourquoi ce corpus existe, les 7 invariants non négociables, la convention [MUST]/[SHOULD] et le parcours de lecture.",
+    resume: "Pourquoi ce corpus existe, les 6 invariants non négociables, les niveaux C1/C2/C3 et les profils de plateforme, la convention [MUST]/[SHOULD] et le parcours de lecture.",
     objectifs: [
-      'Connaître les 7 invariants non négociables',
+      'Connaître les 6 invariants non négociables',
       'Comprendre la convention [MUST]/[SHOULD]/[MAY]',
       'Savoir où vit chaque document du corpus',
+      'Savoir lire le niveau et le profil de sa plateforme (doc 00)',
+    ],
+  },
+  {
+    id: 'classification', doc: '00-classification-plateformes.md', titre: 'Niveaux et profils', icone: 'Scale', couleur: '#e8262d', x: 6, y: 64,
+    etape: 'Départ', prerequis: ['accueil'], essentiel: true,
+    resume: "Classer une plateforme (C1 outil interne, C2 client ou public, C3 critique ou souverain) et son profil : c'est ce classement qui décide quelles règles du corpus s'appliquent.",
+    objectifs: [
+      'Appliquer la grille de classement et sa règle du maximum',
+      'Distinguer données personnelles ordinaires et données sensibles',
+      'Savoir quel profil retire ou active quels contrôles',
+      'Distinguer « non applicable » et dérogation',
     ],
   },
   {
@@ -57,7 +69,7 @@ export const modules = [
     etape: 'Construction', prerequis: ['git'],
     resume: "Les règles bloquantes vérifiées en CI : couches, outbox, migrations expand/contract, audit write-ahead, résilience, cache, corrélation.",
     objectifs: [
-      'Publier un événement via l’outbox (jamais en direct)',
+      'Publier un événement via l’outbox (jamais en direct) dès que la plateforme en publie',
       'Écrire une migration expand/contract',
       'Mettre timeout + retry idempotent sur un appel réseau',
     ],

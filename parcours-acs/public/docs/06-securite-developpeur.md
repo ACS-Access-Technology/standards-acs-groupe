@@ -18,9 +18,9 @@ Revue **obligatoire et bloquante** sur toute PR touchant : authentification, per
 - [ ] Dépendance nouvelle justifiée et passée par la quarantaine ?
 - [ ] Erreur gérée sans fuite d'information ?
 
-**Threat model léger et versionné** (STRIDE, 30 minutes) à chaque fonctionnalité majeure ou nouveau flux de données — **avant** le développement, pas après. Il est **versionné** dans `/docs/threat-models/<feature>.md` (gabarit dans `10-gabarits.md`) et lié depuis la PR : un threat model oral n'existe pas. Il est relu quand la fonctionnalité change de périmètre, et le modèle de menace global est revu annuellement.
+**Threat model léger et versionné** (STRIDE, 30 minutes) — **[C1]** un threat model de la plateforme au cadrage, relu à chaque nouveau flux de données ; **[C2+]** à chaque fonctionnalité majeure ou nouveau flux de données — **avant** le développement, pas après. Il est **versionné** dans `/docs/threat-models/<feature>.md` (gabarit dans `10-gabarits.md`) et lié depuis la PR : un threat model oral n'existe pas. Il est relu quand la fonctionnalité change de périmètre, et le modèle de menace global est revu annuellement.
 
-**Niveau cible OWASP ASVS par criticité** : L1 pour toute application ; **L2 pour toute plateforme traitant des données personnelles ou métier sensibles (le défaut ACS)** ; L3 pour les composants d'authentification, de paiement ou à haute valeur d'attaque. Le niveau cible du projet est fixé au dossier d'architecture ; l'auto-audit (doc 14) et le pentest annuel vérifient contre ce niveau.
+**Niveau cible OWASP ASVS par criticité** (aligné sur `00-classification-plateformes.md` §5) : **L1 [C1]** — y compris pour les données personnelles ordinaires et limitées admises en C1 (`00-classification-plateformes.md` §3) : c'est l'**exception C1**, qui ajoute à L1 les exigences de niveau 2 des chapitres *Authorization* et *Data Protection* de l'ASVS, pour protéger ce périmètre limité sans imposer le reste du niveau 2 ; **L2 [C2]**, et pour toute plateforme traitant des données personnelles au-delà de ce périmètre ou des données métier d'un tiers, quel que soit son niveau ; **L2 [C3]** avec **L3** pour les composants d'authentification, de paiement, de gestion des secrets ou à haute valeur d'attaque. Profil P-MOB : référentiel **OWASP MASVS v2**, profils de test **MAS-L1 [C1]**, **MAS-L2 [C2]**, **MAS-L2 + MAS-R [C3]** (résilience contre la rétro-ingénierie et la falsification). Le niveau cible du projet est fixé au dossier d'architecture ; l'auto-audit (doc 14) et le pentest annuel vérifient contre ce niveau.
 
 **Security champions** : chaque équipe nomme un développeur relais sécurité — il n'est pas responsable de la sécurité à la place des autres, il porte les rituels (revue de la grille sur les PR sensibles, préparation du comité sécurité, diffusion des leçons de veille) et sert de premier contact du rôle Sécurité.
 
@@ -69,7 +69,7 @@ Toujours : lockfiles commités ; scripts post-installation **désactivés par d�
 |---|---|
 | Quotidien | Triage CVE ; revue des alertes SIEM (intrusion, intégrité, comportements rançongiciel) |
 | Hebdomadaire | Revue des échecs d'authentification et accès hors horaires ; état des quarantaines ; revue des appels d'agents IA |
-| Mensuel | Vérification d'intégrité de la piste d'audit (chaînage) ; scan complet ; revue des exceptions/dérogations actives ; **test de restauration réel** |
+| Mensuel | Vérification d'intégrité de la piste d'audit (chaînage) ; scan complet ; revue des exceptions/dérogations actives ; **test de restauration réel** à la cadence du niveau (intervalle maximal 30 jours en C2+, 120 jours en C1 — `08-exploitation-observabilite.md` §4) |
 | Trimestriel | Revue des accès (tous rôles, comptes de service et jetons API inclus) — tout accès non justifié est révoqué ; comité sécurité |
 | Annuel | Pentest externe ; exercice rançongiciel + compromission d'un terminal/compte ; revue du modèle de menace ; DPIA mise à jour si données personnelles |
 
