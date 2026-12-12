@@ -10,8 +10,13 @@
   - niveau base de la défense en profondeur [C1, C2 hors multi-tenant] → bordure + application (`04` §7) ;
   - bleu/vert ou canary [C1, C2] → remplacement progressif + rollback testé (`07` §1) ;
   - outbox → obligatoire dès qu'un événement asynchrone existe (`04` §3) ;
-  - SLO formels, astreinte, SIEM, cadences mensuelles [C1] → mesure de disponibilité, heures ouvrées, Uptime Kuma + Sentry, cadences trimestrielles ou semestrielles (`08`, `14`).
+  - SLO formels, astreinte, SIEM [C1] → mesure de disponibilité, heures ouvrées avec RTO de 24 heures ouvrées, Uptime Kuma + Sentry (`08`) ;
+  - restauration mensuelle [C1] → restauration trimestrielle, compensée par l'immuabilité des sauvegardes, leur copie hors de l'hôte et l'exercice annuel de reconstruction (`08` §4) ;
+  - auto-audit trimestriel [C1] → semestriel, compensé par les contrôles de conformité automatisés en CI (`18` §4) (`14`) ;
+  - jalon de charge bloquant [C1] → recommandé, sauf module critique (`05` §13) ;
+  - threat model par fonctionnalité [C1] → threat model de la plateforme au cadrage, relu à chaque nouveau flux (`06` §2).
   Les invariants (`README.md`) restent universels ; les exigences du niveau C3 sont inchangées.
 - **Alternatives écartées** : maintenir le corpus unique et traiter les écarts par dérogation (dérogations permanentes, perte d'autorité du standard) ; créer un standard allégé distinct (deux corpus divergents, double maintenance).
+- **Risques acceptés** : pour les plateformes C1, une indisponibilité hors heures ouvrées peut durer jusqu'à la reprise ; une perte de données peut atteindre 24 heures ; une défaillance de sauvegarde peut rester inaperçue jusqu'à un trimestre. Ces risques sont proportionnés à la définition du niveau C1 (indisponibilité contournable plusieurs jours, pas de donnée sensible, pas d'engagement contractuel) ; tout dépassement de ces conditions reclasse la plateforme (`00` §3).
 - **Conséquences** : chaque projet produit `/docs/classification.md` (`ACS-PRJ-001`) et migre sa matrice à la prochaine porte (`GUIDE-MIGRATION-V2.md`) ; le classement sous la grille exige une ADR de la direction technique ; les jobs de construction et de test quittent l'hôte de production (`07` §1 bis), ce qui ajoute un runner managé ou un hôte de CI au coût d'infrastructure C1.
 - **Statut / date / approbateur** : proposée / 12 décembre 2026 / [responsable technique — approbation à la revue de la PR]

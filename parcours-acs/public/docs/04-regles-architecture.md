@@ -1,6 +1,6 @@
 # 04 — Règles d'architecture (bloquantes, vérifiées en CI)
 
-> **Applicabilité** : les règles de ce document s'appliquent selon le niveau de criticité et le profil de la plateforme (`00-classification-plateformes.md` §4-5). Les profils P-FRONT et P-MOB n'appliquent pas les règles serveur (§1, §3, §4, §7.3, §14), portées par l'API qu'ils consomment ; le profil P-SITE n'applique ni §3 ni §14.
+> **Applicabilité** : les règles de ce document s'appliquent selon le niveau de criticité et le profil de la plateforme (`00-classification-plateformes.md` §4-5). Les profils P-FRONT et P-MOB n'appliquent pas les règles serveur (§1, §3, §4, §7.3, §14), portées par l'API qu'ils consomment ; le profil P-SITE n'applique le §3 que s'il publie des événements asynchrones (webhook différé, file), et le §14 que s'il est multi-tenant.
 >
 > Ces règles sont vérifiées mécaniquement par l'outil de tests d'architecture de la stack (Deptrac, dependency-cruiser, ArchUnit… — voir `09-toolchain.md`). Une violation fait échouer la CI : **la CI est souveraine**, une PR fonctionnellement correcte mais en violation d'architecture est refusée.
 

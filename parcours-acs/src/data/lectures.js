@@ -156,12 +156,12 @@ export const lectures = {
   },
   exploitation: {
     junior: {
-      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes tous les mois, pour de vrai.",
+      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes pour de vrai — tous les mois en C2 et C3, tous les trimestres en C1.",
       analogie: "Les caméras d'une banque ne sont pas stockées dans le coffre : si le coffre saute, les images restent.",
       exemple: "Une alerte te réveille à 3 h du matin sans que tu puisses rien faire ? C'est un bug d'alerting — elle sera corrigée ou supprimée sous 7 jours.",
     },
     intermediaire: {
-      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables restauration mensuelle réelle, rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
+      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables avec restauration réelle (mensuelle en C2+, trimestrielle en C1), rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
       piege: "Croire la sauvegarde « faite » parce que le fichier existe — seule la restauration testée (démarrage + intégrité applicative) compte.",
     },
     senior: { regle: "Supervision hors prod non négociable (pile graduée C1→C3), error budget en C2+, 3-2-1 object-lock + restau consignée (mensuelle C2+, trimestrielle C1), DR semestrielle en C3, reconstruction IaC annuelle en C1/C2, actions postmortem prioritaires backlog." },

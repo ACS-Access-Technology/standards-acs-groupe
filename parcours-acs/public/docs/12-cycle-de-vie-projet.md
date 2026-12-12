@@ -14,7 +14,7 @@ Le projet se pilote **par la valeur et les résultats, pas par l'avancement d'ac
 | J3 — Fondations | Socle exécutable (CI/CD, environnements du niveau, squelette modulaire) | Pipeline 8 étapes vert ; règles d'architecture vérifiées au build ; environnements et hébergement conformes au niveau |
 | J4..n — Incréments | Modules livrés par lots | Definition of Done ; démo client ; tests du lot verts |
 | J(n+1) — Recette | PV de recette signé | 0 anomalie bloquante/majeure ; critères de sortie atteints |
-| J(n+2) — Production | Plateforme en prod + SECURITY.md publié | Checklist de déploiement ; supervision active ; tests de charge tenus |
+| J(n+2) — Production | Plateforme en prod + SECURITY.md publié | Checklist de déploiement ; supervision active ; tests de charge tenus [C2+, et tout module critique] |
 | J(n+3) — Clôture | Bilan + bascule en MCO | Transfert accepté par l'exploitation ; leçons reversées au standard |
 
 **Conséquences pour le développeur :**
@@ -80,7 +80,7 @@ Franchir une porte produit un **paquet de preuves archivé** (evidence log du pr
 | J3 | Lien CI pipeline vert + rapport des règles d'architecture au build |
 | J4..n | DoD cochée par module + compte rendu de démo + rapport de tests du lot |
 | J(n+1) | PV de recette signé + liste des anomalies avec statut |
-| J(n+2) | Checklist de déploiement + captures supervision active + rapport de charge + SECURITY.md publié |
+| J(n+2) | Checklist de déploiement + captures supervision active + rapport de charge [C2+, et tout module critique ; C1 : si le test a été réalisé] + SECURITY.md publié |
 | J(n+3) | PV de transfert exploitation + bilan + leçons reversées au standard |
 
 - Chaque preuve est datée, rattachée à son auteur et **conservée dans l'evidence log** — pas dans une boîte mail personnelle.

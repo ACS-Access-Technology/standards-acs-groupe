@@ -43,6 +43,7 @@ Règles de classement :
 - Classer une plateforme **en dessous** de la grille exige une ADR approuvée par la direction technique — c'est une dérogation, pas un classement.
 - Le classement est **revalidé à chaque porte** (`12-cycle-de-vie-projet.md`) et **obligatoirement réexaminé** dès qu'un événement modifie un critère : ouverture au public, nouvelle catégorie de données, nouveau client, nouvel engagement contractuel.
 - **Nouvel usage qui élève le niveau** (fonctionnalité qui collecte une donnée sensible, ouverture à des comptes externes, paiement…) : la fonctionnalité reste **désactivée en production** (feature flag, `04-regles-architecture.md` §8) tant que les contrôles du nouveau niveau qui la protègent ne sont pas en place et prouvés — autorisation, audit, chiffrement, isolation, sauvegarde, supervision. Tout contrôle manquant à l'activation suit le régime des dérogations ADR (`17-registre-risques-derogations.md` §3 bis), jamais celui de l'écart léger. Le reste de la mise en conformité au nouveau niveau s'applique à la porte suivante, avec un plan daté.
+- **Reclassement constaté lors d'une revalidation de porte** : le nouveau niveau s'applique **à la porte en cours**. La porte n'est franchie que si ses critères sont tenus au nouveau niveau, ou si chaque écart fait l'objet d'une dérogation ADR approuvée (`17-registre-risques-derogations.md` §3 bis). Une plateforme n'entre jamais en production (J(n+2)) au niveau inférieur à celui constaté.
 
 ## 4. Profils de plateforme
 
@@ -54,7 +55,7 @@ Le profil décrit **la nature technique** de la plateforme ; il active ou retire
 | **P-API** — API ou service backend | Service exposé à d'autres systèmes, sans interface utilisateur propre | Accessibilité de l'interface (02 §11) ; tests E2E d'interface | Contract-first, BOLA/BFLA, limitation de débit, idempotence (11) renforcés ; tests de contrat obligatoires |
 | **P-FRONT** — Client riche (SPA) | Interface servie statiquement, consommant des API | Couches serveur, migrations, outbox, RLS (portés par l'API consommée) | CSP stricte, aucun secret embarqué, gestion des jetons côté client, budget de performance |
 | **P-MOB** — Application mobile | Application iOS, Android ou multiplateforme | Couches serveur, migrations, outbox, RLS (portés par l'API consommée) | Aucun secret embarqué dans le binaire ; stockage local chiffré (trousseau du système) ; signature du binaire et chaîne de publication en magasin tracée ; épinglage de certificat [SHOULD · C2+] ; obfuscation [SHOULD · C3] |
-| **P-SITE** — Site vitrine, CMS ou site statique | Site de contenu sans logique métier propre | Outbox, multi-tenant, RLS, tests d'architecture en couches, SLO formalisés, catalogue SLI | En-têtes de sécurité, mises à jour du CMS et de ses extensions sous les délais de `06-securite-developpeur.md` §4, sauvegardes, formulaires protégés contre l'abus |
+| **P-SITE** — Site vitrine, CMS ou site statique | Site de contenu sans logique métier propre | Tests d'architecture en couches, SLO formalisés, catalogue SLI ; outbox si le site ne publie aucun événement asynchrone ; isolation multi-tenant et RLS si le site n'est pas multi-tenant | En-têtes de sécurité, mises à jour du CMS et de ses extensions sous les délais de `06-securite-developpeur.md` §4, sauvegardes, formulaires protégés contre l'abus |
 | **P-DATA** — Plateforme de données ou d'IA | Entrepôt, chaîne de traitement, modèle ou service d'IA | Tests E2E d'interface si aucune interface | Lignage et classification (15) renforcés ; contrôles IA et agents (19) ; qualité et fraîcheur des données en SLI |
 | **P-SIG** — Plateforme cartographique | Système d'information géographique, tuiles, données géolocalisées | Aucun | Une donnée géolocalisée rattachée à une personne est une donnée personnelle (15) ; contrôle des volumes d'export ; cache de tuiles cloisonné selon les droits (04 §10) |
 
@@ -88,13 +89,14 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 | **Défense en profondeur** (04 §7) | Bordure + application | Bordure + application ; base de données (RLS) [SHOULD] | Trois niveaux indépendants obligatoires |
 | **Isolation au niveau base** (04 §14) | Obligatoire si multi-tenant | Obligatoire si multi-tenant | Obligatoire |
 | **ASVS** (06 §1) | L1 | L2 | L2, L3 pour l'authentification, le paiement et les secrets |
+| **MASVS** — profil P-MOB (06 §1) | MAS-L1 | MAS-L2 | MAS-L2 + MAS-R (résilience) |
 | **Threat model** (06 §2) | Un threat model léger au cadrage | Par fonctionnalité majeure | Par fonctionnalité majeure, revu par la sécurité |
 | **Test de charge** (05) | [SHOULD] avant production | Jalon bloquant avant production | Jalon bloquant avant chaque release majeure |
 | **Supervision** (08 §1) | Sondes de disponibilité (Uptime Kuma) + suivi d'erreurs (Sentry), hors de l'hôte de production | C1 + traces et métriques OpenTelemetry (SigNoz) | C2 + SIEM (Wazuh) |
 | **SLO et budget d'erreur** (08 §2, §10) | Disponibilité mesurée, sans budget formel | SLO contractuel + budget d'erreur | SLO + budget d'erreur à conséquences graduées |
 | **Astreinte** (08 §7) | Aucune ; heures ouvrées | Si le SLA couvre les heures non ouvrées | Obligatoire, rotation d'au moins trois personnes |
 | **Restauration de sauvegarde testée** (08 §4) | Trimestrielle | Mensuelle | Mensuelle |
-| **RPO / RTO de référence** (08 §4) | 24 h / 24 h | 24 h / 8 h (contractualisés) | 1 h / 4 h (contractualisés) |
+| **RPO / RTO de référence** (08 §4) | 24 h / 24 heures ouvrées | 24 h / 8 h (contractualisés) | 1 h / 4 h (contractualisés) |
 | **Bascule sur site de reprise** (08 §4) | Non applicable | Non applicable | Semestrielle, chronométrée |
 | **Exercices** (08 §12) | Restauration + reconstruction de l'hôte par l'IaC (annuelle) | C1 + game day annuel | Programme complet (08 §12) |
 | **Auto-audit** (14) | Semestriel | Trimestriel | Trimestriel + audit externe annuel |

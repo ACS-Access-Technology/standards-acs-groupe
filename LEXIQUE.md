@@ -8,7 +8,7 @@
 | **ADR** | Architecture Decision Record : une note de 10 lignes qui garde la trace d'une décision technique — le contexte, le choix, ce qu'on a écarté et pourquoi. |
 | **Analyse statique** | Un outil qui lit ton code sans l'exécuter et signale les erreurs probables (types, null, code mort) — comme un correcteur orthographique du code. |
 | **ASVS** | Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1, L2 en C2 et pour toute donnée personnelle ou métier sensible, L2 avec L3 sur l'authentification et le paiement en C3. |
-| **Audit write-ahead** | La trace d'audit est écrite AVANT d'exécuter l'action : sur l'administration à partir de C2 ; en C3, si le journal est indisponible, l'action est refusée. |
+| **Audit write-ahead** | La trace d'audit est écrite AVANT d'exécuter l'action : sur l'administration et les actions sensibles en C2, sur toute action métier en C3 ; en C3, une action d'administration est refusée (503) si le journal est indisponible. |
 | **BOLA / IDOR** | Accéder aux données de quelqu'un d'autre en changeant un identifiant dans l'URL ou l'API — la faille n° 1 des API, testée systématiquement chez nous. |
 | **Budget d'erreur (error budget)** | La marge d'indisponibilité qu'on s'autorise sur un SLO ; quand elle est consommée, on gèle les nouveautés et on répare la fiabilité. |
 | **CI / CD** | La chaîne automatique qui vérifie (CI) puis déploie (CD) ton code à chaque changement — chez nous, 8 étapes toutes bloquantes. |
@@ -22,7 +22,7 @@
 | **DoR (Definition of Ready)** | Les conditions pour COMMENCER un ticket : critères d'acceptation écrits, impacts identifiés, taille raisonnable. |
 | **DPIA** | Analyse d'impact sur les données personnelles : obligatoire avant certains traitements sensibles, avec le juriste/DPO. |
 | **DR (site de reprise)** | L'environnement de secours qui prend le relais si la production brûle — exigé pour les plateformes C3, dont la bascule se teste deux fois par an, chrono en main. |
-| **Écart léger** | Un écart temporaire (30 jours maximum) ou à une règle [SHOULD], avec risque évalué, mesure compensatoire, propriétaire et approbation — jamais pour l'autorisation, les secrets, l'isolation ou l'audit, qui exigent une ADR. |
+| **Écart léger** | Un écart temporaire (30 jours maximum) ou à une règle [SHOULD], avec risque évalué, mesure compensatoire, propriétaire et approbation — jamais pour un invariant, l'autorisation, les secrets, l'isolation ou l'audit, qui exigent une ADR ; deux écarts légers successifs sur un même contrôle valent une ADR. |
 | **E2E (test bout-en-bout)** | Un test qui rejoue un parcours utilisateur complet dans un vrai navigateur — précieux mais coûteux, on en garde peu. |
 | **EOL (fin de support)** | La date après laquelle un composant ne reçoit plus de correctifs de sécurité — toute brique à moins de 6 mois de son EOL a un plan de migration. |
 | **Expand / contract** | La façon sûre de modifier un schéma de base : on ajoute d'abord (expand), on migre, puis on retire plus tard (contract) — jamais de rename/drop brutal. |
@@ -38,7 +38,7 @@
 | **Migration** | Un script versionné qui modifie le schéma de la base — c'est le SEUL moyen de toucher aux données de production. |
 | **Mutation testing** | Un outil qui introduit volontairement des bugs pour vérifier que tes tests les attrapent — un test qui ne tue pas de mutant ne prouve rien. |
 | **N+1** | Le piège de performance classique : une requête par élément d'une liste au lieu d'une seule pour tout charger — une requête dans une boucle = PR refusée. |
-| **Niveau de criticité (C1 / C2 / C3)** | Le niveau d'exigence de ta plateforme : C1 outil interne, C2 plateforme client ou publique, C3 système critique ou souverain — il décide quelles règles s'appliquent. |
+| **Niveau de criticité (C1 / C2 / C3)** | Le niveau d'exigence de ta plateforme : C1 outil interne, C2 plateforme client ou publique, C3 système critique ou souverain ; le critère le plus exigeant l'emporte (un outil interne qui traite des données de santé est C3) — il décide quelles règles s'appliquent. |
 | **Outbox (transactional)** | Pattern qui garantit qu'un événement n'est publié QUE si la donnée est bien enregistrée : l'événement s'écrit dans la même transaction, puis un relais le publie. |
 | **Pentest** | Test d'intrusion mené par des experts externes qui attaquent la plateforme pour de vrai — avant la mise en production, puis chaque année. |
 | **Pipeline** | La suite d'étapes automatiques que traverse ton code du commit au déploiement — si une étape échoue, tout s'arrête. |

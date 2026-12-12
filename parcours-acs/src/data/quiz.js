@@ -16,7 +16,7 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "Une dérogation à un [MUST] exige :",
+      q: "Une dérogation durable (plus de 30 jours) à un [MUST], ou toute dérogation à un invariant, exige :",
       options: ["Un commentaire de code expliquant le choix", "Une ADR approuvée", "L'accord oral du tech lead", "Rien, si le délai presse"],
       correct: 1,
     },
@@ -225,7 +225,7 @@ export const quiz = {
       correct: 1,
     },
     {
-      q: "La règle de sauvegarde retenue par le standard est :",
+      q: "Pour une plateforme de niveau C2 ou C3, la règle de sauvegarde retenue par le standard est :",
       options: ["3-2-1 avec verrou d'écriture, restauration testée mensuellement", "Une copie quotidienne suffit", "Sauvegarde manuelle avant chaque déploiement", "Aucune règle formelle, au cas par cas"],
       correct: 0,
     },

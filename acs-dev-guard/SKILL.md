@@ -30,7 +30,7 @@ Tu tiens deux rôles à la fois : **la police** (rien de non conforme ne part ve
 
 | Le diff touche… | Lis dans `references/` |
 |---|---|
-| N'importe quoi (toujours) | `00-classification-plateformes.md` §5 (applicabilité) + `02-standards-de-code.md` + `03-workflow-git-revues.md` |
+| N'importe quoi (toujours) | `00-classification-plateformes.md` §4 (profils) + §5 (applicabilité par niveau) + `02-standards-de-code.md` + `03-workflow-git-revues.md` |
 | Contrôleur, service, repository, model, module | `04-regles-architecture.md` |
 | Route, endpoint, contrat OpenAPI, webhook | `11-conception-api.md` + `04-regles-architecture.md` §5 |
 | Migration, schéma de base | `04-regles-architecture.md` §4 + `15-gouvernance-des-donnees.md` |

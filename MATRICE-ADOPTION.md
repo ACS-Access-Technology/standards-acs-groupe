@@ -10,7 +10,7 @@
 
 **Colonne Niveaux** : niveaux auxquels le contrôle s'applique (`Tous`, `C2+`, `C3`) ; une mention entre parenthèses signale un seuil gradué par niveau (`00-classification-plateformes.md` §5).
 
-**Règle de passage de porte** : tout [MUST] applicable au niveau et au profil, en `non conforme` ou `partiel` sans dérogation ADR approuvée ni écart léger en cours de validité = critère de non-passage.
+**Règle de passage de porte** : tout [MUST] applicable au niveau et au profil, en `non conforme` ou `partiel` sans dérogation ADR approuvée ni écart léger en cours de validité = critère de non-passage. Un écart sur un **invariant** ou sur une exclusion de l'écart léger (autorisation, secrets, isolation, audit) ne passe la porte qu'avec une **dérogation ADR approuvée**.
 
 ## Projet
 

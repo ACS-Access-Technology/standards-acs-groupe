@@ -40,6 +40,7 @@ Règles :
 - Toute ressource (hôte, cluster, réseau, pare-feu, DNS, structure des secrets, alertes, dashboards) est déclarée en code versionné, à tous les niveaux : un hôte unique C1 se provisionne par Ansible ou OpenTofu, jamais à la main.
 - **Une modification à la main en production est un incident, pas un raccourci** — détectée par drift-detection et annulée.
 - Revue obligatoire des plans (`tofu plan`, `ansible-playbook --check --diff`, diff Helm) avant apply ; apply uniquement par le pipeline.
+- **Aucun secret dans les sorties de revue** : toute tâche Ansible qui manipule un secret (gabarit de configuration, variable chiffrée) porte `diff: false` et `no_log: true` ; un plan OpenTofu marque les valeurs secrètes `sensitive`. La revue des différences non sensibles est conservée.
 
 ## 3. Environnements (selon le niveau)
 

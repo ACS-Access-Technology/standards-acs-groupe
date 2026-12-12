@@ -115,7 +115,17 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
         </div>
 
         <p v-if="progression?.termine && estObsolete" class="verrou obsolete">
-          <AlertTriangle :size="14" class="inline-ico" /> Validé sur une version antérieure du corpus (le contenu a évolué depuis). Ta validation reste enregistrée ; relis le module si tu veux la rafraîchir.
+          <AlertTriangle :size="14" class="inline-ico" /> Validé sur une version antérieure du corpus (le contenu a évolué depuis). Ta validation reste enregistrée ; relis le module puis repasse le quiz pour la rafraîchir.
+        </p>
+        <button
+          v-if="progression?.termine && estObsolete && questionsQuiz.length && quizDisponible"
+          class="valider"
+          @click="quizOuvert = true"
+        >
+          <CheckCircle2 :size="18" />Repasser le quiz sur la version actuelle
+        </button>
+        <p v-else-if="progression?.termine && estObsolete && questionsQuiz.length && !quizDisponible" class="verrou">
+          Quiz non réussi ({{ progression?.quizScore ?? 0 }} %). Ta validation antérieure reste enregistrée ; referme la fiche puis rouvre-la pour retenter.
         </p>
         <button
           v-if="progression?.termine || (toutCoche && quizReussi)"
