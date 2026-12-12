@@ -56,7 +56,7 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
 </script>
 
 <template>
-  <div class="voile" @click.self="emit('fermer')">
+  <div class="voile" @click.self="emit('fermer')" @keydown.esc="emit('fermer')">
     <div class="fiche">
 
       <!-- Colonne principale -->
@@ -207,8 +207,11 @@ const toutCoche = computed(() => objectifsCoches.value === props.module.objectif
 .fiche {
   max-width: 1350px; margin: 0 auto; padding: 110px 32px 110px;
   display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px;
-  transition: all .6s ease;
+  transition: opacity .6s ease, transform .6s ease;
   animation: apparait .3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fiche { transition: none; animation: none; }
 }
 @keyframes apparait { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 980px) { .fiche { grid-template-columns: 1fr; gap: 28px; } }
