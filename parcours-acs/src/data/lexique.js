@@ -4,7 +4,7 @@
 export const lexique = [
   { terme: 'ADR', def: "Architecture Decision Record : une note de 10 lignes qui garde la trace d'une décision technique — le contexte, le choix, ce qu'on a écarté et pourquoi." },
   { terme: 'Analyse statique', def: "Un outil qui lit ton code sans l'exécuter et signale les erreurs probables (types, null, code mort) — comme un correcteur orthographique du code." },
-  { terme: 'ASVS', def: "Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1, L2 en C2 et pour toute donnée personnelle ou métier sensible, L2 avec L3 sur l'authentification et le paiement en C3." },
+  { terme: 'ASVS', def: "Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1 (renforcé sur l'autorisation et la protection des données quand des données personnelles ordinaires sont traitées), L2 en C2 et au-delà de ce périmètre, L2 avec L3 sur l'authentification et le paiement en C3." },
   { terme: 'Audit write-ahead', def: "La trace d'audit est écrite AVANT d'exécuter l'action : sur l'administration et les actions sensibles en C2, sur toute action métier en C3 ; en C3, une action d'administration est refusée (503) si le journal est indisponible." },
   { terme: 'BOLA / IDOR', def: "Accéder aux données de quelqu'un d'autre en changeant un identifiant dans l'URL ou l'API — la faille n° 1 des API, testée systématiquement chez nous." },
   { terme: "Budget d'erreur (error budget)", def: "La marge d'indisponibilité qu'on s'autorise sur un SLO ; quand elle est consommée, on gèle les nouveautés et on répare la fiabilité." },
@@ -63,5 +63,5 @@ export const lexique = [
   { terme: 'Trunk-based', def: "Travailler en branches très courtes fusionnées vite sur main, plutôt qu'en longues branches qui divergent pendant des semaines." },
   { terme: 'WORM', def: "Write Once Read Many : un stockage où rien ne peut être modifié ni effacé après écriture — utilisé pour les sauvegardes et la piste d'audit." },
   { terme: 'XSS', def: "Injecter du script dans une page vue par d'autres utilisateurs — parade : encoder toute sortie et une CSP stricte." },
-  { terme: 'Zero Trust', def: "Ne jamais faire confiance par défaut : chaque requête est authentifiée, autorisée et journalisée, même à l'intérieur du réseau, même pour les admins." },
+  { terme: 'Zero Trust', def: "Ne jamais faire confiance par défaut, même à l'intérieur du réseau, même pour les admins : tout accès à une ressource protégée est authentifié, autorisé et journalisé ; les accès anonymes sont déclarés et limités aux ressources publiques." },
 ]

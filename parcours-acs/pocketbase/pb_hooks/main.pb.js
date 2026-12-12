@@ -75,7 +75,7 @@ onRecordCreateRequest((e) => {
     throw new Error("dev de l'attestation ne correspond pas au compte authentifié")
   }
 
-  // Limite explicite (> 19 modules possibles) — la sémantique de limite 0 de
+  // Limite explicite (> 20 modules possibles) — la sémantique de limite 0 de
   // $app.findRecordsByFilter n'est pas assez fiable pour un contrôle contractuel. Pas de tri
   // par date ("-updated" n'est pas un nom de champ de tri valide dans ce contexte — testé,
   // rejeté avec GoError) : on itère tout et on garde la première occurrence par module

@@ -22,6 +22,18 @@ export const lectures = {
     },
     senior: { regle: "Tout est [MUST] sauf marquage contraire, au niveau [C2+]/[C3] indiqué ; hors niveau = non applicable, pas une dérogation ; dérogation = écart léger ≤ 30 j ou ADR ; 6 invariants non négociables. Le README est la table d'orientation du corpus." },
   },
+  classification: {
+    junior: {
+      simple: "Toutes les plateformes ne courent pas les mêmes risques. Avant de coder, on classe la plateforme : C1 pour un outil interne, C2 pour une plateforme livrée à un client ou ouverte au public, C3 pour un système critique ou de l'État. Ce niveau, avec le profil (web, API, mobile, site…), dit quelles règles du corpus s'appliquent.",
+      analogie: "C'est le permis de conduire : la même route, mais on n'exige pas le même permis pour une voiture, un camion et un bus de passagers.",
+      exemple: "Un outil interne de gestion de parc est C1. S'il traite un jour des données de santé, il devient C3, même avec trois utilisateurs : le critère le plus exigeant l'emporte.",
+    },
+    intermediaire: {
+      resume: "Grille à cinq critères et règle du maximum, données personnelles ordinaires admises en C1, toute donnée sensible en C3, profils P-WEB à P-SIG qui retirent ou activent des contrôles, matrice d'applicabilité par niveau, équipe minimale, reclassement à chaque porte, nouvel usage désactivé jusqu'à ses contrôles.",
+      piege: "Croire qu'une règle hors niveau est une dérogation : elle est « non applicable », sans ADR. À l'inverse, classer en dessous de la grille est une dérogation, qui exige une ADR de la direction technique.",
+    },
+    senior: { regle: "Classement à J0 dans /docs/classification.md (ACS-PRJ-001), règle du maximum, revalidé à chaque porte ; reclassement constaté à une porte applicable à cette porte ; marquage [C2+]/[C3] limité à la clause qu'il suit ; la matrice du doc 00 §5 prévaut." },
+  },
   onboarding: {
     junior: {
       simple: "Ton arrivée est balisée : accès avec MFA obligatoire, environnement local, puis une première petite PR accompagnée — à ton rythme, mais dans cet ordre. Les 6 interdictions absolues sont à connaître par cœur — elles protègent la plateforme, et toi avec.",
@@ -156,15 +168,15 @@ export const lectures = {
   },
   exploitation: {
     junior: {
-      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes pour de vrai — tous les mois en C2 et C3, tous les trimestres en C1.",
+      simple: "Une fois en production, la plateforme est surveillée depuis un autre serveur — si un attaquant entre, il ne voit pas qu'on l'observe. Chaque alerte a sa procédure pas-à-pas (le runbook), et on s'entraîne à restaurer les sauvegardes pour de vrai — au plus 30 jours d'écart entre deux restaurations en C2 et C3, au plus 120 jours en C1.",
       analogie: "Les caméras d'une banque ne sont pas stockées dans le coffre : si le coffre saute, les images restent.",
       exemple: "Une alerte te réveille à 3 h du matin sans que tu puisses rien faire ? C'est un bug d'alerting — elle sera corrigée ou supprimée sous 7 jours.",
     },
     intermediaire: {
-      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables avec restauration réelle (mensuelle en C2+, trimestrielle en C1), rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
+      resume: "Supervision hors production, catalogue SLI/SLO avec budget d'erreur (épuisé = gel des features), alertes 100 % runbookées, sauvegardes 3-2-1 immuables avec restauration réelle (intervalle maximal 30 jours en C2+, 120 jours en C1), rôles de crise, postmortems sans blâme ≤ 5 j, FinOps mensuel.",
       piege: "Croire la sauvegarde « faite » parce que le fichier existe — seule la restauration testée (démarrage + intégrité applicative) compte.",
     },
-    senior: { regle: "Supervision hors prod non négociable (pile graduée C1→C3), error budget en C2+, 3-2-1 object-lock + restau consignée (mensuelle C2+, trimestrielle C1), DR semestrielle en C3, reconstruction IaC annuelle en C1/C2, actions postmortem prioritaires backlog." },
+    senior: { regle: "Supervision hors prod non négociable (pile graduée C1→C3), error budget en C2+, 3-2-1 object-lock + restau consignée (intervalle max. 30 j C2+, 120 j C1), DR semestrielle en C3, reconstruction IaC annuelle en C1/C2, actions postmortem prioritaires backlog." },
   },
   projet: {
     junior: {

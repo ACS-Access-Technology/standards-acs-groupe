@@ -14,6 +14,17 @@ export const modules = [
     ],
   },
   {
+    id: 'classification', doc: '00-classification-plateformes.md', titre: 'Niveaux et profils', icone: 'Scale', couleur: '#e8262d', x: 6, y: 64,
+    etape: 'Départ', prerequis: ['accueil'], essentiel: true,
+    resume: "Classer une plateforme (C1 outil interne, C2 client ou public, C3 critique ou souverain) et son profil : c'est ce classement qui décide quelles règles du corpus s'appliquent.",
+    objectifs: [
+      'Appliquer la grille de classement et sa règle du maximum',
+      'Distinguer données personnelles ordinaires et données sensibles',
+      'Savoir quel profil retire ou active quels contrôles',
+      'Distinguer « non applicable » et dérogation',
+    ],
+  },
+  {
     id: 'onboarding', doc: '01-onboarding-developpeur.md', titre: 'Onboarding', icone: 'Rocket', couleur: '#f28c1f', x: 16, y: 74,
     etape: 'Départ', prerequis: ['accueil'], essentiel: true,
     resume: "Accès, MFA, environnement, et les 6 interdictions absolues à connaître par cœur avant la première ligne de code.",

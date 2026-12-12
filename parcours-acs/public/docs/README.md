@@ -66,7 +66,7 @@ Ce corpus est **contractuel, pas indicatif** : un travail qui ne satisfait pas l
 
 ## Les invariants non négociables (tous niveaux, tous profils, tous projets)
 
-1. **Zero Trust** : chaque requête est authentifiée, autorisée et journalisée — y compris celles des rôles techniques et des outils tiers.
+1. **Zero Trust** : tout accès à une ressource protégée est authentifié, autorisé et journalisé — y compris ceux des rôles techniques et des outils tiers. Les accès anonymes sont explicitement déclarés et limités aux ressources publiques ; ils restent journalisés et soumis à limitation de débit.
 2. **Journalisation** : aucune action d'écriture sans trace d'audit, en journal append-only.
 3. **Chaîne d'approvisionnement maîtrisée** : lockfiles, audits bloquants, SBOM, quarantaine, signatures.
 4. **Sauvegardes immuables anti-rançongiciel** : règle 3-2-1 avec verrou d'écriture et une copie hors de l'hôte de production ; c'est la restauration testée qui constitue la garantie.

@@ -11,7 +11,7 @@
   - bleu/vert ou canary [C1, C2] → remplacement progressif + rollback testé (`07` §1) ;
   - outbox → obligatoire dès qu'un événement asynchrone existe (`04` §3) ;
   - SLO formels, astreinte, SIEM [C1] → mesure de disponibilité, heures ouvrées avec RTO de 24 heures ouvrées, Uptime Kuma + Sentry (`08`) ;
-  - restauration mensuelle [C1] → restauration trimestrielle, compensée par l'immuabilité des sauvegardes, leur copie hors de l'hôte et l'exercice annuel de reconstruction (`08` §4) ;
+  - restauration mensuelle [C1] → intervalle maximal de 120 jours entre deux restaurations réelles (choix assumé, un peu plus long qu'un trimestre), compensée par l'immuabilité des sauvegardes, leur copie hors de l'hôte et l'exercice annuel de reconstruction (`08` §4) ;
   - auto-audit trimestriel [C1] → semestriel, compensé par les contrôles de conformité automatisés en CI (`18` §4) (`14`) ;
   - jalon de charge bloquant [C1] → recommandé, sauf module critique (`05` §13) ;
   - threat model par fonctionnalité [C1] → threat model de la plateforme au cadrage, relu à chaque nouveau flux (`06` §2).

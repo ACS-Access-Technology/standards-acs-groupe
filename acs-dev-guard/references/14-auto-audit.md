@@ -45,7 +45,7 @@ Une preuve est **datée, reproductible et rejouable** par un tiers — sinon ce 
 
 ### Sauvegardes et continuité
 
-- [ ] Dernière restauration **réelle** testée < 30 jours (< 120 jours en C1 : une restauration par trimestre civil), résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
+- [ ] Intervalle entre deux restaurations **réelles** consécutives, sur toute la période auditée, et ancienneté de la dernière restauration : ≤ 30 jours [C2+], ≤ 120 jours [C1] (`08-exploitation-observabilite.md` §4) ; résultat consigné (démarrage + intégrité applicative, pas seulement « le fichier existe »).
 - [ ] Immuabilité vérifiée : tentative de suppression d'une sauvegarde par un compte admin → refusée.
 - [ ] **[C3]** Dernier exercice de bascule DR < 6 mois, chronométré vs RTO. **[C1, C2]** Dernière reconstruction de l'hôte par l'IaC avec restauration < 12 mois, chronométrée vs RTO.
 

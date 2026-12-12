@@ -76,7 +76,7 @@
 | ACS-CIC-001 | Pipeline 8 étapes bloquantes | Tous (gradué) | | | | | |
 | ACS-CIC-002 | IaC exclusive, drift nul | Tous | | | | | |
 | ACS-CIC-003 | Rollback testé à chaque release majeure | Tous | | | | | |
-| ACS-EXP-001 | Restauration réelle testée < 30 jours | Tous (gradué) | | | | | |
+| ACS-EXP-001 | Restauration réelle : intervalle max. 30 j (C2+), 120 j (C1) | Tous (gradué) | | | | | |
 | ACS-EXP-002 | Supervision hors prod, alerting testé | Tous (gradué) | | | | | |
 | ACS-EXP-003 | 100 % des alertes avec runbook | Tous | | | | | |
 | ACS-EXP-004 | Budget d'erreur appliqué | C2+ | | | | | |

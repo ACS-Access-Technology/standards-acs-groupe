@@ -7,7 +7,7 @@
 |---|---|
 | **ADR** | Architecture Decision Record : une note de 10 lignes qui garde la trace d'une décision technique — le contexte, le choix, ce qu'on a écarté et pourquoi. |
 | **Analyse statique** | Un outil qui lit ton code sans l'exécuter et signale les erreurs probables (types, null, code mort) — comme un correcteur orthographique du code. |
-| **ASVS** | Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1, L2 en C2 et pour toute donnée personnelle ou métier sensible, L2 avec L3 sur l'authentification et le paiement en C3. |
+| **ASVS** | Référentiel OWASP qui liste les exigences de sécurité d'une application web, par niveaux (L1 à L3) — chez ACS : L1 en C1 (renforcé sur l'autorisation et la protection des données quand des données personnelles ordinaires sont traitées), L2 en C2 et au-delà de ce périmètre, L2 avec L3 sur l'authentification et le paiement en C3. |
 | **Audit write-ahead** | La trace d'audit est écrite AVANT d'exécuter l'action : sur l'administration et les actions sensibles en C2, sur toute action métier en C3 ; en C3, une action d'administration est refusée (503) si le journal est indisponible. |
 | **BOLA / IDOR** | Accéder aux données de quelqu'un d'autre en changeant un identifiant dans l'URL ou l'API — la faille n° 1 des API, testée systématiquement chez nous. |
 | **Budget d'erreur (error budget)** | La marge d'indisponibilité qu'on s'autorise sur un SLO ; quand elle est consommée, on gèle les nouveautés et on répare la fiabilité. |
@@ -66,4 +66,4 @@
 | **Trunk-based** | Travailler en branches très courtes fusionnées vite sur main, plutôt qu'en longues branches qui divergent pendant des semaines. |
 | **WORM** | Write Once Read Many : un stockage où rien ne peut être modifié ni effacé après écriture — utilisé pour les sauvegardes et la piste d'audit. |
 | **XSS** | Injecter du script dans une page vue par d'autres utilisateurs — parade : encoder toute sortie et une CSP stricte. |
-| **Zero Trust** | Ne jamais faire confiance par défaut : chaque requête est authentifiée, autorisée et journalisée, même à l'intérieur du réseau, même pour les admins. |
+| **Zero Trust** | Ne jamais faire confiance par défaut, même à l'intérieur du réseau, même pour les admins : tout accès à une ressource protégée est authentifié, autorisé et journalisé ; les accès anonymes sont déclarés et limités aux ressources publiques. |

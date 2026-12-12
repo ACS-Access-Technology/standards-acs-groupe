@@ -65,7 +65,7 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 
 ### 5.1 Invariants universels (tous niveaux, tous profils)
 
-1. **Zero Trust** : chaque requête est authentifiée, autorisée et journalisée.
+1. **Zero Trust** : tout accès à une ressource protégée est authentifié, autorisé et journalisé. Les accès anonymes sont explicitement déclarés et limités aux ressources publiques ; ils restent journalisés et soumis à limitation de débit.
 2. **Journalisation** : aucune action d'écriture sans trace d'audit, en journal append-only.
 3. **Chaîne d'approvisionnement maîtrisée** : lockfiles, audits bloquants, SBOM, quarantaine, signatures.
 4. **Sauvegardes immuables** : règle 3-2-1 avec une copie hors de l'hôte de production et verrouillée en écriture ; restauration réellement testée.
@@ -88,14 +88,14 @@ Cette matrice est la **source d'autorité** de l'applicabilité. Les documents d
 | **Audit** (04 §6) | Journal append-only de toute action d'écriture ; write-ahead sur l'administration [SHOULD] | Write-ahead sur le périmètre d'administration et les actions sensibles ; copie WORM | Write-ahead sur toute action métier ; refus 503 si journal indisponible sur l'administration ; copie WORM |
 | **Défense en profondeur** (04 §7) | Bordure + application | Bordure + application ; base de données (RLS) [SHOULD] | Trois niveaux indépendants obligatoires |
 | **Isolation au niveau base** (04 §14) | Obligatoire si multi-tenant | Obligatoire si multi-tenant | Obligatoire |
-| **ASVS** (06 §1) | L1 | L2 | L2, L3 pour l'authentification, le paiement et les secrets |
+| **ASVS** (06 §1) | L1, complété par les exigences de protection des données de l'exception C1 (06 §1) | L2 | L2, L3 pour l'authentification, le paiement et les secrets |
 | **MASVS** — profil P-MOB (06 §1) | MAS-L1 | MAS-L2 | MAS-L2 + MAS-R (résilience) |
 | **Threat model** (06 §2) | Un threat model léger au cadrage | Par fonctionnalité majeure | Par fonctionnalité majeure, revu par la sécurité |
 | **Test de charge** (05) | [SHOULD] avant production | Jalon bloquant avant production | Jalon bloquant avant chaque release majeure |
 | **Supervision** (08 §1) | Sondes de disponibilité (Uptime Kuma) + suivi d'erreurs (Sentry), hors de l'hôte de production | C1 + traces et métriques OpenTelemetry (SigNoz) | C2 + SIEM (Wazuh) |
 | **SLO et budget d'erreur** (08 §2, §10) | Disponibilité mesurée, sans budget formel | SLO contractuel + budget d'erreur | SLO + budget d'erreur à conséquences graduées |
 | **Astreinte** (08 §7) | Aucune ; heures ouvrées | Si le SLA couvre les heures non ouvrées | Obligatoire, rotation d'au moins trois personnes |
-| **Restauration de sauvegarde testée** (08 §4) | Trimestrielle | Mensuelle | Mensuelle |
+| **Restauration de sauvegarde testée** (08 §4) — intervalle maximal entre deux restaurations réelles | 120 jours | 30 jours | 30 jours |
 | **RPO / RTO de référence** (08 §4) | 24 h / 24 heures ouvrées | 24 h / 8 h (contractualisés) | 1 h / 4 h (contractualisés) |
 | **Bascule sur site de reprise** (08 §4) | Non applicable | Non applicable | Semestrielle, chronométrée |
 | **Exercices** (08 §12) | Restauration + reconstruction de l'hôte par l'IaC (annuelle) | C1 + game day annuel | Programme complet (08 §12) |
@@ -163,7 +163,7 @@ Ces cas fixent l'interprétation de la grille. Un classement qui s'en écarte po
 
 | Cas | Critère déterminant | Classement | Conséquences principales |
 |---|---|---|---|
-| **Application web interne** : suivi de parc automobile utilisé par les collaborateurs authentifiés ; noms des conducteurs et affectations des véhicules | Données personnelles ordinaires et limitées ; collaborateurs uniquement | **C1**, P-WEB | Hôte de production partageable avec d'autres C1 ; Docker Compose + Ansible ; CI hors de l'hôte de production ; environnement éphémère en CI ; sauvegardes immuables externes, restauration trimestrielle ; Uptime Kuma + Sentry ; ASVS L1 |
+| **Application web interne** : suivi de parc automobile utilisé par les collaborateurs authentifiés ; noms des conducteurs et affectations des véhicules | Données personnelles ordinaires et limitées ; collaborateurs uniquement | **C1**, P-WEB | Hôte de production partageable avec d'autres C1 ; Docker Compose + Ansible ; CI hors de l'hôte de production ; environnement éphémère en CI ; sauvegardes immuables externes, restauration trimestrielle ; Uptime Kuma + Sentry ; ASVS L1 avec l'exception C1 (06 §1) |
 | **Site vitrine** : pages de présentation et formulaire de contact, sans compte utilisateur | Site public à faible risque | **C1**, P-SITE | Pas d'outbox, de RLS ni de tests d'architecture en couches ; en-têtes de sécurité, mises à jour du CMS dans les délais, formulaire protégé contre l'abus, rétention des messages de contact |
 | **API partenaire** : API consommée par les systèmes d'un client, données métier du client, SLA contractuel | Données métier d'un tiers ; engagement contractuel | **C2**, P-API | Pré-production isolée ; coffre-fort de secrets ; SigNoz ; SLO et budget d'erreur ; restauration mensuelle ; ASVS L2 ; tests de contrat et protections BOLA/BFLA renforcés |
 | **Système institutionnel** : guichet en ligne d'une administration, comptes d'usagers, pièces d'identité | Données de citoyens et données sensibles ; service public | **C3**, P-WEB + P-API | Architecture Kubernetes HA de référence ; site de reprise ; défense en profondeur à trois niveaux ; audit write-ahead avec refus 503 ; SIEM ; astreinte ; ASVS L2 et L3 sur l'authentification ; audit externe annuel |

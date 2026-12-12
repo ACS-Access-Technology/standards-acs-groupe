@@ -88,7 +88,7 @@ Un contrôle s'applique à tous les niveaux. Un marquage **[C2+]** ou **[C3]** d
 | ACS-CIC-001 | Pipeline 8 étapes bloquantes ; échec = arrêt, pas de re-run sans correction ; étapes 7-8 selon le niveau | 07 §1 | SSDF PO.4 | Config pipeline + historique | DevOps | Continu | 0 contournement |
 | ACS-CIC-002 | IaC exclusive ; modification manuelle en prod = incident ; drift nul | 07 §2 | CIS · SOC 2 CC8 | Rapport de drift mensuel | DevOps | Mensuel | Drift = 0 |
 | ACS-CIC-003 | Rollback une commande, testé à chaque release majeure | 07 §1 | SRE | Compte rendu du test | DevOps | Release majeure | Testé avant release |
-| ACS-EXP-001 | Sauvegardes 3-2-1 immuables, copie hors de l'hôte ; restauration réelle testée mensuellement [C2+], trimestriellement [C1] | 08 §4 | CSF RC · ISO A.8.13 | Compte rendu daté de restauration | DevOps | Mensuel (trimestriel en C1) | < 30 jours (< 120 jours en C1) |
+| ACS-EXP-001 | Sauvegardes 3-2-1 immuables, copie hors de l'hôte ; restauration réelle à intervalle maximal de 30 jours [C2+], 120 jours [C1] entre deux restaurations consécutives | 08 §4 | CSF RC · ISO A.8.13 | Comptes rendus datés de chaque restauration sur la période | DevOps | À chaque restauration ; vérifié à l'auto-audit | Aucun intervalle ni ancienneté au-delà de 30 jours (C2+) ou 120 jours (C1) |
 | ACS-EXP-002 | Supervision hors production, alerting testé de bout en bout | 08 §1 | CSF DE | Preuve d'alerte de test reçue | DevOps | Semestriel | Testé |
 | ACS-EXP-003 | Chaque alerte a un runbook ; alerte non actionnable traitée ≤ 7 j | 08 §3 | SRE | Inventaire alertes↔runbooks | DevOps | Trimestriel | 100 % |
 | ACS-EXP-004 | [C2+] Budget d'erreur : épuisé ⇒ gel des features | 08 §2 | SRE | Suivi SLO + décisions tracées | DevOps | Mensuel | Règle appliquée |

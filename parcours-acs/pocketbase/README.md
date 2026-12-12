@@ -66,7 +66,7 @@
 
 **Contrainte de ce runtime JS (goja, pool de runtimes prewarmés)** : un callback de hook ne peut fermer sur aucune variable/fonction déclarée en dehors de lui (échec silencieux, HTTP 400 sans détail dans les logs) — `require()` du barème et toute la logique sont donc réévalués à l'intérieur de chaque callback, jamais factorisés en haut de fichier. Piège rencontré deux fois de suite en écrivant ce hook. Autre piège vécu : `$app.findRecordsByFilter(..., '-updated', ...)` échoue (`GoError: invalid sort field "updated"`) — pas de tri par date dans ce contexte, l'index unique `(dev, module)` du schéma suffit à garantir un seul enregistrement par module.
 
-Testé en local (sandbox) : score triché sans réponses → ignoré, mauvaises réponses → 0 recalculé, bonnes réponses avec score client mensonger → 100 recalculé (score client écrasé), attestation refusée à 2/19 modules validés puis acceptée à 19/19.
+Testé en local (sandbox) : score triché sans réponses → ignoré, mauvaises réponses → 0 recalculé, bonnes réponses avec score client mensonger → 100 recalculé (score client écrasé), attestation refusée à 2/19 modules validés puis acceptée à 19/19 (test réalisé en v1.2 ; le parcours compte 20 modules depuis la v2.0).
 
 ## Comportement de synchronisation (implémenté dans `src/services/synchro.js`)
 
