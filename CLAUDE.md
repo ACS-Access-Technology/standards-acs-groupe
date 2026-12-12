@@ -21,6 +21,7 @@ A rule outside a project's level or profile is `non applicable`, not a deviation
 - `acs-dev-guard/` — Claude Code **skill** (`SKILL.md` + `references/*.md`, a synced copy of the root docs, + `evals/evals.json`); `acs-dev-guard.skill` is its packaged archive (README, SKILL.md, references).
 - `parcours-acs/` — Vue 3 + Vite SPA presenting the corpus as an interactive course (`src/App.vue`, `src/components/`, `src/data/`), with a PocketBase backend (`pocketbase/`).
 - `CHANGELOG.md` — versioned history of corpus changes (required for any edit to the standard).
+- `Standards-Developpement-ACS-Groupe.docx` — Word edition of the corpus, **generated** by `python3 scripts/gen-docx.py` (pandoc, styles from `scripts/gabarit-reference.docx`). Never edit it by hand; regenerate it once the corpus is stable for a release, and commit it with the release.
 
 ## Working on the corpus (docs 00–19, MATRICE, registers)
 
